@@ -118,6 +118,51 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #rot{display:none;position:fixed;inset:0;z-index:9;background:#0d1114;place-items:center;text-align:center;padding:30px;font-size:18px}
 @media (orientation:portrait) and (max-width:700px){body:not(.anyway) #rot{display:grid}}
 #rot .btn{font-size:16px;padding:10px 22px;margin-top:14px}
+
+/* team chat window */
+.tw{position:absolute;top:96px;width:880px;height:720px;display:flex;flex-direction:column;background:#1f1f1f;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid #3a3a3a;font-family:"Segoe UI","Nunito Sans",system-ui,sans-serif;color:#e6e6e6}
+.ti{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tw-top{height:52px;flex:none;display:flex;align-items:center;gap:16px;padding:0 16px;background:#141414;border-bottom:1px solid #2c2c2c}
+.tw-dots{display:flex;gap:8px}.tw-dots i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.tw-dots i:nth-child(2){background:#febc2e}.tw-dots i:nth-child(3){background:#28c840}
+.tw-srch{flex:1;display:flex;align-items:center;gap:10px;height:34px;margin:0 30px;padding:0 14px;border-radius:8px;background:#2b2b2b;color:#9a9a9a;font-size:18px}.tw-srch .ti{width:20px;height:20px}
+.tw-me{position:relative}.tw-me img{width:36px;height:36px;border-radius:50%;display:block;object-fit:cover}
+.pr{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#6bb700;border:3px solid #1f1f1f}
+.tw-body{flex:1;display:flex;min-height:0}
+.tw-rail{width:78px;flex:none;background:#141414;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+.tw-rail span{display:flex;flex-direction:column;align-items:center;gap:3px;width:70px;padding:9px 0;border-radius:8px;color:#a8a8a8;position:relative}
+.tw-rail small{font-size:12px}
+.tw-rail .on{color:#a6a9ff;background:#232323}.tw-rail .on:before{content:"";position:absolute;left:-4px;top:12px;bottom:12px;width:4px;border-radius:3px;background:#7f85f5}
+.tw-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tw-hd{display:flex;align-items:center;gap:14px;padding:12px 20px 6px}
+.tw-grp{position:relative;width:62px;height:48px;flex:none}.tw-grp img{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid #1f1f1f;object-fit:cover}.tw-grp img+img{left:20px;top:8px}
+.tw-ttl{flex:1;min-width:0}.tw-ttl b{display:block;font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tw-ttl small{font-size:16px;color:#a8a8a8}
+.tw-act{display:flex;gap:16px;color:#cfcfcf}
+.tw-tabs{display:flex;gap:26px;padding:0 20px 0 96px;border-bottom:1px solid #2c2c2c;font-size:17px;color:#a8a8a8}
+.tw-tabs span{padding:8px 0 10px}.tw-tabs .on{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #7f85f5}
+.tw-msgs{flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 22px 6px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.tw-msgs::-webkit-scrollbar{display:none}
+.tw-msgs>:first-child{margin-top:auto}
+.tw-day{text-align:center;font-size:14px;color:#8a8a8a;position:relative}.tw-day:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #333}.tw-day span{position:relative;background:#1f1f1f;padding:0 12px}
+.tm{display:flex;gap:12px;align-items:flex-start;max-width:88%}
+.tm.cont{margin-top:-8px}
+.tm-av{width:42px;height:42px;flex:none;position:relative}.tm-av img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}
+.tm-av.bot{border-radius:10px;background:#c4314b;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}.tm-av.bot.calm{background:#5b5fc7}
+.tm-b{background:#292929;border-radius:6px;padding:8px 16px 11px;font-size:21px;line-height:1.42}
+.tm-b p{margin:0}
+.tm-h{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#a8a8a8;margin-bottom:2px}.tm-h b{color:#e6e6e6;font-size:16px}
+.tm-h em{font-style:normal;font-size:11px;font-weight:800;border:1px solid #666;border-radius:4px;padding:0 5px;color:#bbb}
+.tm.me{align-self:flex-end}.tm.me .tm-b{background:#2f2f4a}.tm.me .tm-h{justify-content:flex-end}
+.seen{display:block;text-align:right;font-size:13px;color:#8a8a8a;margin-top:2px}
+.tm-card{border:1px solid #3d3d3d;border-left:5px solid #c4314b;border-radius:6px;padding:8px 14px;background:#242424;font-size:19px}.tm-card.calm{border-left-color:#7f85f5}
+.tm-card b{display:block;color:#ff8a9d;font-size:16px;text-transform:uppercase;letter-spacing:1px}.tm-card.calm b{color:#a6a9ff}
+.tw-typing{height:28px;flex:none;padding:0 26px;font-size:15px;color:#a8a8a8;display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#a8a8a8;animation:td 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.tw-cmp{display:flex;align-items:center;gap:12px;margin:0 20px 16px;padding:8px 8px 8px 18px;background:#292929;border-radius:6px;box-shadow:inset 0 -2px 0 #7f85f5}
+.tw-in{flex:1;color:#8a8a8a;font-size:18px}.tw-ic{display:flex;gap:12px;color:#a8a8a8}
+.tw-send,.tw-skip{border:0;border-radius:6px;padding:10px 20px;font-size:19px;font-weight:700;font-family:inherit}
+.tw-send{background:#5b5fc7;color:#fff}.tw-skip{background:transparent;color:#c8c8c8;border:1px solid #555}
+.tw-send:hover,.tw-send:focus-visible{background:#7f85f5;outline:2px solid #fff;outline-offset:2px}.tw-skip:hover,.tw-skip:focus-visible{background:#333;outline:2px solid #fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -420,15 +465,23 @@ function intro(){const sv=load(),has=sv&&sv.lv>=0;
  <div class="trail" style="position:relative;margin:34px 0 30px;width:760px">${PIN("#f0524f")}<span class="dash"></span>${PIN("#f6a23a")}<span class="dash"></span>${PIN("#24bfe0")}<span class="dash"></span>${PIN("#3ccf6e")}</div>
  <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">Pagdandi</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">20 checkpoints, 20 system design concepts.</b></div>
  <div style="display:flex;gap:16px;margin-top:26px">${has?`<button class="btn" id="go">Continue at checkpoint ${Math.min(sv.lv+1,20)}</button><button class="btn g" id="rs">Start over</button>`:`<button class="btn" id="go">Start the trail ▸</button>`}</div></div>`}
-function storyScreen(c,end){const side=SIDE[c.bg],L0=side==="l"?40:740,lines=c.d.slice(0,S.ln+1),sp=lines[lines.length-1][0];
- const top=end?`Summit · ${esc(c.t)}`:`Checkpoint ${S.lv+1} · ${esc(c.t)}`;
- let h=`<div class="pill" style="left:${side==="l"?40:740}px;top:104px;max-width:820px"><img class="av" src="${AVS[sp]}" alt=""><div><h1>${top}</h1><p>${esc(c.y)} · ${esc(c.w)}</p></div></div>`;
- h+=`<div class="col dl" style="left:${L0}px;top:250px;width:820px">`;
- if(c.al)h+=`<div class="card alert${c.k===0||c.k===6?" calm":""}"><i></i><span>${esc(c.al)}</span></div>`;
- lines.forEach((l,i)=>{h+=`<div class="card ln ${l[0]}${i===S.ln?" nw":""}"><img class="av" src="${AVS[l[0]]}" alt=""><div><b>${NAME[l[0]]}</b><p>${esc(l[1])}</p></div></div>`});
- h+=`</div>`;
- const more=S.ln+1<c.d.length;
- h+=`<div class="bar">${end?(more?`<button class="btn" id="nx">Next ▸</button>`:`<button class="btn" id="fin">See your trail ▸</button>`):more?`<button class="btn" id="nx">Next ▸</button><button class="btn g" id="sk">Skip to challenge</button>`:`<button class="btn" id="nx">Face the challenge ▸</button>`}<span class="hint">Enter ↵</span></div>`;
+const TI={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',vid:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>',ph:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',clip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'};
+const ti=(k,c="")=>`<svg class="ti ${c}" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
+function clock(lv,i){const t=(lv<0?20:lv)*37%180+i*3+(20*60+2);let h=Math.floor(t/60)%24,m=t%60;const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`}
+function storyScreen(c,end){const side=SIDE[c.bg],L0=side==="l"?40:680,lines=c.d.slice(0,S.ln+1),more=S.ln+1<c.d.length,lv=end?20:S.lv;
+ const top=end?`Summit · ${esc(c.t)}`:`Checkpoint ${S.lv+1} · ${esc(c.t)}`,calm=end||c.k===0||c.k===6;
+ let h=`<section class="tw" style="left:${L0}px" aria-label="Team chat"><div class="tw-top"><span class="tw-dots"><i></i><i></i><i></i></span><span class="tw-srch">${ti("srch")}Search Pagdandi HQ</span><span class="tw-me"><img src="${AVS.a}" alt=""><i class="pr"></i></span></div>
+ <div class="tw-body"><nav class="tw-rail" aria-hidden="true">${[["bell","Activity"],["chat","Chat",1],["team","Teams"],["cal","Calendar"],["file","Files"]].map(([k,l,on])=>`<span class="${on?"on":""}">${ti(k)}<small>${l}</small></span>`).join("")}</nav>
+ <div class="tw-main"><header class="tw-hd"><span class="tw-grp"><img src="${AVS.r}" alt=""><img src="${AVS.a}" alt=""></span><div class="tw-ttl"><b>${top}</b><small>${esc(c.y)} · ${esc(c.w)}</small></div><span class="tw-act">${ti("vid")}${ti("ph")}</span></header>
+ <div class="tw-tabs"><span class="on">Chat</span><span>Files</span><span>Incidents</span><span>+</span></div>
+ <div class="tw-msgs" id="msgs"><div class="tw-day"><span>${esc(c.y)}</span></div>`;
+ if(c.al)h+=`<div class="tm bot"><span class="tm-av bot${calm?" calm":""}">${calm?"✓":"!"}</span><div class="tm-b"><div class="tm-h"><b>Pagdandi Monitor</b><em>APP</em><time>${clock(lv,0)}</time></div><div class="tm-card${calm?" calm":""}"><b>${calm?"Update":"Alert"}</b>${esc(c.al)}</div></div></div>`;
+ lines.forEach((l,i)=>{const me=l[0]==="a",nw=i===S.ln?" nw":"",cont=i>0&&lines[i-1][0]===l[0];
+  h+=me?`<div class="tm me${nw}"><div class="tm-b"><div class="tm-h"><time>${clock(lv,i+1)}</time></div><p>${esc(l[1])}</p>${i===lines.length-1?`<span class="seen">Seen</span>`:""}</div></div>`
+   :`<div class="tm${nw}${cont?" cont":""}"><span class="tm-av">${cont?"":`<img src="${AVS[l[0]]}" alt=""><i class="pr"></i>`}</span><div class="tm-b">${cont?"":`<div class="tm-h"><b>${NAME[l[0]]}</b><time>${clock(lv,i+1)}</time></div>`}<p>${esc(l[1])}</p></div></div>`});
+ h+=`</div><div class="tw-typing">${more?`<span class="dots"><i></i><i></i><i></i></span>${NAME[c.d[S.ln+1][0]]} is typing…`:""}</div>
+ <div class="tw-cmp"><span class="tw-in">Type a message</span><span class="tw-ic">${ti("smile")}${ti("clip")}</span>${end?(more?`<button class="tw-send" id="nx">Next ▸</button>`:`<button class="tw-send" id="fin">See your trail ▸</button>`):more?`<button class="tw-skip" id="sk">Skip to challenge</button><button class="tw-send" id="nx">Next ▸</button>`:`<button class="tw-send" id="nx">Face the challenge ▸</button>`}</div>
+ </div></div></section>`;
  return h}
 function decideScreen(c){curOrder=order(4,S.lv*7+3);const pts=PTS[Math.min(S.tried.length,3)];
  let h=`<div class="pill" style="left:40px;top:104px;right:40px"><img class="av" src="${MENT[S.lv%2]}" alt=""><div><h1>${esc(c.q)}</h1><p><span class="k">Challenge · ${esc(TOPICS[c.k])}</span> · pick the best fix for ${pts} points</p></div></div><div class="grid" style="top:250px">`;
@@ -448,9 +501,9 @@ function render(){const m=$("main");
  if(S.lv<0){setBg("cliff");m.innerHTML=intro()}
  else if(S.lv>=L.length){setBg(S.ln>=END.d.length?"cliff":END.bg);m.innerHTML=S.ln>=END.d.length?results():storyScreen(END,true)}
  else{const c=L[S.lv];setBg(c.bg);m.innerHTML=S.ph==="story"?storyScreen(c):S.ph==="decide"?decideScreen(c):learnScreen(c)}
- const col=m.querySelector(".col.dl");if(col){let n;while(col.offsetTop+col.offsetHeight>800&&(n=col.querySelectorAll(".ln")).length>1)n[0].remove()}
+ const ms=$("msgs");if(ms)ms.scrollTop=ms.scrollHeight;
  shadeFor();hud();AU.mode=S.lv>=0&&S.lv<L.length&&S.ph!=="learn"&&L[S.lv].k!==0&&L[S.lv].k!==6?"tense":"calm";
- if(S.lv>=0)save();const f=m.querySelector(".btn,.op:not(:disabled)");if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
+ if(S.lv>=0)save();const f=m.querySelector(".tw-send,.btn,.op:not(:disabled)");if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
 
 /* ---------- title card ---------- */
 let tcT;
