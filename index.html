@@ -239,6 +239,52 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .ir{display:flex;gap:12px;align-items:flex-start;background:#262630;border:1px solid #33333f;border-radius:8px;padding:9px 12px;margin-bottom:7px}
 .ir b{display:block;font-size:16px}.ir small{display:block;font-size:14px;color:#d0d0da}.ir em{display:block;font-style:normal;font-size:13px;color:#a0a0b0}
 .ib{flex:none;font-size:12px;font-weight:800;border-radius:10px;padding:2px 9px;margin-top:2px}.ir.ok .ib{background:#1d3325;color:#8fe8ab}.ir.open .ib{background:#3a1d22;color:#ff9b9b}
+
+.vz-tb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vz-tabs{display:flex!important;gap:4px;background:#22252c;border-radius:10px;padding:3px;margin:0!important}
+.vz-tabs button{border:0;background:none;color:#b8bcc6;font:inherit;font-size:15px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer}
+.vz-tabs button.on{background:#5b5fc7;color:#fff}.vz-tabs button:hover:not(.on){color:#fff;background:#2f333c}
+.vz-cv.vz-web,.vz-cv.vz-be{padding:12px 14px;overflow:hidden}
+.wb{height:100%;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;color:#1d1d24;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wb-top{display:flex;align-items:center;gap:6px;background:#e9eaee;padding:8px 10px}.wb-top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.wb-top i+i{background:#febc2e}.wb-top i+i+i{background:#28c840}
+.wb-url{flex:1;margin-left:8px;background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-pg{flex:1;min-height:0;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:9px;font-family:"Nunito Sans",sans-serif}
+.wb-nav{display:flex;align-items:center;gap:12px;font-size:13px;color:#555}.wb-nav b{font-family:Lexend,sans-serif;color:#0d5c3b;font-size:16px;margin-right:auto}.wb-u{background:#eef7f1;color:#0d5c3b;border-radius:10px;padding:2px 8px;font-weight:800}.wb-s{color:#3b5bdb;font-weight:800}
+.wb-ban{border-radius:8px;padding:7px 10px;font-size:14px;font-weight:800}.wb-ban.r{background:#fde8e8;color:#b42318}.wb-ban.g{background:#e7f7ec;color:#0f7a3a}
+.wb-hero{height:150px;border-radius:10px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.65)}
+.wb-hero b{font-family:Lexend,sans-serif;font-size:19px}.wb-hero small{font-size:13px}
+.wb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.wb-card{border:1px solid #e3e5ea;border-radius:10px;overflow:hidden;font-size:12.5px;padding-bottom:6px}.wb-card span{display:block;height:70px;background-size:cover;background-position:center;margin-bottom:5px}
+.wb-card b,.wb-card small,.wb-card em{display:block;padding:0 8px}.wb-card b{font-size:14px}.wb-card small{color:#666}.wb-card em{font-style:normal;font-weight:800;color:#0d5c3b}
+.wb-box{border:1px solid #e3e5ea;border-radius:10px;padding:10px 12px;background:#fafbfc}.wb-box h5{margin:0 0 8px;font-family:Lexend,sans-serif;font-size:15px}
+.wb-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dashed #e3e5ea}.wb-row b.g{color:#0f7a3a}.wb-row b.r{color:#b42318}
+.wb-btn{display:block;width:100%;margin-top:8px;border:0;border-radius:8px;padding:9px;background:#0d5c3b;color:#fff;font:inherit;font-weight:800;font-size:14px}
+.wb-btn.ok{background:#0f7a3a}.wb-btn.wait{background:#9aa0a6}.wb-btn.dim{background:#c9ccd1;color:#555}.wb-btn.sec{background:#3b5bdb}
+.wb-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:90px 90px;gap:6px}.wb-gal span{border-radius:8px;background-size:cover;background-position:center;display:grid;place-items:center;font-size:12px;color:#888}.wb-gal span:first-child{grid-row:span 2}
+.wb-gal span.ld{background:linear-gradient(90deg,#eceef1,#f7f8fa,#eceef1);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.wb-trip{display:flex;gap:10px;align-items:center}.wb-trip span{width:60px;height:46px;border-radius:8px;background-size:cover}.wb-trip small{display:block;color:#0f7a3a;font-size:13px}
+.wb-empty{text-align:center;color:#777;font-size:15px;padding:12px 0}.wb-empty small{display:block;font-size:12px}
+.wb-ok,.wb-bad{border-radius:8px;padding:10px;font-weight:800;font-size:15px}.wb-ok{background:#e7f7ec;color:#0f7a3a}.wb-bad{background:#fde8e8;color:#b42318}.wb-ok small,.wb-bad small{display:block;font-weight:600;font-size:12.5px;margin-top:2px}
+.wb-down{text-align:center;padding:26px 10px;background:#fde8e8;border-radius:10px;color:#b42318;font-size:34px}.wb-down b{display:block;font-size:18px}.wb-down small{display:block;font-size:13px;color:#7a2a22}
+.wb-li{font-size:14px;padding:5px 0;border-bottom:1px dashed #e3e5ea}.wb-ms{display:block;margin-top:6px;font-size:12.5px;color:#666;font-weight:700}.wb-ms.g{color:#0f7a3a}.wb-ms.r{color:#b42318}
+.wb-bar{height:12px;border-radius:6px;background:#eceef1;overflow:hidden}.wb-bar i{display:block;height:100%}.wb-bar i.g{background:#2fa85a}.wb-bar i.r{background:#e5484d}
+.wb-sr{border:2px solid #3b5bdb;border-radius:20px;padding:6px 12px;font-size:14px;margin-bottom:6px}
+.wb-step{font-size:14px;padding:4px 0;color:#888}.wb-step.d{color:#0f7a3a;font-weight:700}.wb-step.x{color:#b42318;font-weight:800}
+.wb-map{position:relative;height:200px;border-radius:10px;background:linear-gradient(135deg,#dfeee0 0,#cfe3d2 40%,#e8e1cf 100%);overflow:hidden}
+.wb-map::before{content:"";position:absolute;left:10%;top:60%;width:80%;height:4px;background:#f5f5f5;transform:rotate(-12deg);box-shadow:0 0 0 2px #d6d6d6}
+.wb-map .dot{position:absolute;left:46%;top:44%;width:18px;height:18px;border-radius:50%;background:#9aa0a6;border:3px solid #fff}.wb-map .dot.on{background:#1f7aed;box-shadow:0 0 0 8px rgba(31,122,237,.25);animation:pu 1.2s infinite}
+.wb-map span{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:800}
+.wb-phone{align-self:center;width:210px;height:380px;border-radius:30px;background:#111;padding:12px}.wb-scr{height:100%;border-radius:20px;background:#fff;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.wb-scr>b{font-family:Lexend,sans-serif;color:#0d5c3b}.wb-pt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.wb-pt span{width:44px;height:38px;border-radius:8px;background-size:cover}.wb-pt em{margin-left:auto;font-style:normal;color:#0d5c3b}
+.wb-crash{margin:auto;text-align:center;font-size:40px}.wb-crash b{display:block;font-size:17px}.wb-crash small{display:block;font-size:12px;color:#b42318}
+.be{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.be-l{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center;background:#1b1f26;border:1px solid #2c313a;border-radius:10px;padding:8px 10px}
+.be-l>b{font-family:Lexend,sans-serif;font-size:15px}.be-l>div{display:flex;flex-wrap:wrap;gap:6px}
+.be-c{position:relative;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;border-radius:8px;padding:5px 9px}
+.be-c.nw{outline:3px solid #ffd166;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.be-c em{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:10px;font-weight:800;background:#ffd166;color:#2a1e00;border-radius:6px;padding:0 5px}
+.be-lock,.be-none{font-size:13px;color:#8b909a;border:1px dashed #444a55;border-radius:8px;padding:4px 8px}
+.be-a{text-align:center;color:#5b5fc7;font-size:16px;line-height:1;margin:-2px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1435,11 +1481,70 @@ function vizSVG(v,T){const X=c=>70+(+c)*160,Y=r=>50+(+r)*105,W=124,H=58,vis=(on,
   (h?`<circle cx="${x+W/2-4}" cy="${y-H/2+4}" r="11" class="vb"/><text x="${x+W/2-4}" y="${y-H/2+5}" class="vbt">!</text>`:"")+
   (nw?`<rect x="${x-W/2+8}" y="${y-H/2-11}" width="42" height="20" rx="10" class="vnew"/><text x="${x-W/2+29}" y="${y-H/2}" class="vnewt">NEW</text>`:"")+`</g>`});
  return s+"</svg>"}
+/* ---------- right panel tabs: Live fix · Website · Backend ---------- */
+let VZT="arch";
+const TREKS=[["Hampta Pass","cliff","8,500","5 days","⭐ 4.8"],["Kedarkantha","summit","7,200","6 days","⭐ 4.9"],["Valley of Flowers","falls","9,800","6 days","⭐ 4.7"],["Brahmatal","ridge","8,900","6 days","⭐ 4.8"]];
+/* website widget per topic k: [url path, widget kind] */
+const WEBK={0:["/book/hampta-pass","form"],1:["/checkout","checkout"],2:["/","home"],3:["/treks/hampta-pass","gallery"],4:["/my-trips","mytrips"],5:["/","status"],6:["/booking/HT-1042","receipt"],
+7:["/treks/roopkund","seats"],8:["/my-trips","mytrips"],9:["/guide/bookings","guide"],10:["/checkout/done","sms"],11:["/","home"],12:["app://home","phone"],13:["app://home","phone"],14:["/sale/everest-base-camp","sale"],
+15:["/","home"],16:["/permits/HT-1042","permit"],17:["/checkout/pay","pay"],18:["status.himalayantreks.in","status"],19:["/checkout","checkout"],20:["/trips/HT-1042/upload","upload"],21:["/search?q=hamta","search"],
+22:["/treks/valley-of-flowers","seats"],23:["/trips/HT-1042/certificate","cert"],24:["/trips/HT-1042/live","live"],25:["/near-me","near"],26:["/trips/HT-1042/cancel","cancel"],27:["/wallet","wallet"]};
+function cardsHTML(n){return `<div class="wb-cards">${TREKS.slice(0,n||4).map(t=>`<div class="wb-card"><span style="background-image:url(img/${t[1]}.jpg)"></span><b>${t[0]}</b><small>${t[3]} · ${t[4]}</small><em>₹${t[2]}</em></div>`).join("")}</div>`}
+function widget(kind,ok,k){const B=(t,c)=>`<button class="wb-btn ${c||""}" tabindex="-1">${t}</button>`,row=(a,b,c)=>`<div class="wb-row"><span>${a}</span><b class="${c||""}">${b}</b></div>`;
+ switch(kind){
+ case "form":return `<div class="wb-box"><h5>Book Hampta Pass</h5>${row("Batch","12 Jun – 16 Jun")}${row("Trekkers","2")}${row("Guide","Sonam (local)")}${row("Total","₹17,000")}${B("Pay & book")}</div>`;
+ case "checkout":return `<div class="wb-box"><h5>Checkout · Hampta Pass</h5>${row("Amount","₹8,500")}${row("Pay with","UPI")}${ok?B("✓ Booked in 0.3 s","ok"):B("⏳ Processing… 11 s","wait")}</div>`;
+ case "home":return "";
+ case "gallery":return `<div class="wb-gal">${["cliff","falls","ridge","summit"].map((g,i)=>`<span class="${ok?"":"ld"}" style="${ok?`background-image:url(img/${g}.jpg)`:""}">${ok?"":"1.5 MB…"}</span>`).join("")}</div>`;
+ case "mytrips":return `<div class="wb-box"><h5>My Trips</h5>${ok?`<div class="wb-trip"><span style="background-image:url(img/cliff.jpg)"></span><div><b>Hampta Pass</b><small>12 Jun · 2 trekkers · Confirmed ✓</small></div></div>`:`<div class="wb-empty">No trips yet 🤷<small>(you booked 3 seconds ago…)</small></div>`}</div>`;
+ case "status":return ok?`<div class="wb-box"><h5>System status</h5>${["Website","Bookings","Payments","Database"].map(x=>row(x,"● Operational","g")).join("")}</div>`:`<div class="wb-down">⚠️<b>We're down right now</b><small>Our team is on it. Bookings are paused.</small></div>`;
+ case "receipt":return `<div class="wb-box"><h5>Booking HT-1042</h5>${row("Payment","₹8,500 received","g")}${ok?row("Seat","7 · Confirmed ✓","g"):row("Seat","??? not saved","r")}</div>`;
+ case "seats":return `<div class="wb-box"><h5>${k===7?"Roopkund · Batch 3":"Valley of Flowers · Batch 2"}</h5>${ok?row("Seats","Sold out · next batch 12 Jul","g"):row("Seats",k===7?"22 booked / 20 seats":"19 booked / 18 seats","r")}${B(ok?"Join waitlist":"Book last seat!")}</div>`;
+ case "guide":return `<div class="wb-box"><h5>Guide dashboard · My bookings</h5>${ok?["12 Jun · Hampta · 8 trekkers","19 Jun · Hampta · 6 trekkers","26 Jun · Chandratal · 10 trekkers"].map(x=>`<div class="wb-li">${x}</div>`).join("")+`<small class="wb-ms g">Loaded in 4 ms</small>`:`<div class="wb-empty">⏳ Loading… 9 s</div>`}</div>`;
+ case "sms":return `<div class="wb-box"><h5>Checkout</h5>${ok?`<div class="wb-ok">✓ Booked! Seat 7 is yours.<small>SMS, email and permit are on the way.</small></div>`:`<div class="wb-empty">⏳ Waiting for SMS provider… 11 s</div>`}</div>`;
+ case "phone":return `<div class="wb-phone"><div class="wb-scr">${ok?`<b>⛰ HimalayanTreks</b>${TREKS.slice(0,3).map(t=>`<div class="wb-pt"><span style="background-image:url(img/${t[1]}.jpg)"></span>${t[0]}<em>₹${t[2]}</em></div>`).join("")}`:`<div class="wb-crash">😵<b>App stopped</b><small>${k===12?"Field “price” not found":"Login failed on reviews"}</small></div>`}</div></div>`;
+ case "sale":return `<div class="wb-box"><h5>🔥 Early-bird · Everest Base Camp · ₹19,999</h5>${ok?`<div class="wb-ok">🎉 You got a seat!<small>12,400 bot requests blocked (429)</small></div>`:`<div class="wb-bad">😡 Sold out in 30 seconds<small>…mostly by bots</small></div>`}</div>`;
+ case "permit":return `<div class="wb-box"><h5>Forest permit · Gangotri NP</h5>${ok?row("Status","Approved ✓","g"):row("Status","Rejected: IP not allowed","r")}${row("Trekkers","2")}</div>`;
+ case "pay":return `<div class="wb-box"><h5>Pay ₹8,500</h5>${ok?`${B("UPI (busy, try later)","dim")}${B("Backup gateway")}${B("Pay at base camp","sec")}`:`<div class="wb-bad">Gateway timeout… 30 s<small>Search and trek pages are down too</small></div>`}</div>`;
+ case "upload":return `<div class="wb-box"><h5>Upload trek video · yak.mp4 (700 MB)</h5><div class="wb-bar"><i style="width:${ok?100:90}%" class="${ok?"g":"r"}"></i></div><small class="wb-ms ${ok?"g":"r"}">${ok?"✓ Uploaded · resumed after a drop":"✗ Failed at 90% · starting again from 0"}</small></div>`;
+ case "search":return `<div class="wb-box"><div class="wb-sr">🔍 hamta pass</div>${ok?`<div class="wb-li"><b>Hampta Pass</b> ⭐ 4.8 · 5 days</div><div class="wb-li">Hampta Pass + Chandratal ⭐ 4.7</div><small class="wb-ms g">Did you mean: Hampta? · 80 ms</small>`:`<div class="wb-empty">0 results 🫥<small>6.2 s</small></div>`}</div>`;
+ case "cert":return `<div class="wb-box"><h5>🏅 Trek certificate · Hampta Pass</h5>${ok?`<div class="wb-bar"><i style="width:60%" class="g"></i></div><small class="wb-ms">Being prepared · 60% · we'll notify you</small>`:`<div class="wb-empty">⏳ Loading… 3:58<small>(click #11)</small></div>`}</div>`;
+ case "live":return `<div class="wb-map"><i class="dot${ok?" on":""}"></i><span>${ok?"● Live · guide 400 m away":"Updated 2 s ago… (jumpy)"}</span></div>`;
+ case "near":return `<div class="wb-box"><h5>📍 Treks near Dehradun · 50 km</h5>${ok?[["Nag Tibba","38 km"],["Kedarkantha base","46 km"],["Benog Tibba","22 km"]].map(([a,b])=>row(a,b)).join("")+`<small class="wb-ms g">40 ms</small>`:`<div class="wb-empty">⏳ Searching 60,000 trailheads… 3.9 s</div>`}</div>`;
+ case "cancel":return `<div class="wb-box"><h5>Cancel booking HT-1042</h5>${["Cancel booking","Release seat","Cancel permit","Refund ₹8,500","Tell the guide"].map((s,i)=>`<div class="wb-step ${ok||i<2?"d":i===2?"x":""}">${ok||i<2?"✓":i===2?"✗":"…"} ${s}</div>`).join("")}</div>`;
+ case "wallet":return `<div class="wb-box"><h5>🏔️ Summit Points</h5>${ok?[["+500","Hampta Pass trek"],["+800","Kedarkantha trek"],["−200","Rain jacket"],["+100","Review bonus"]].map(([a,b])=>row(b,a,a[0]==="+"?"g":"r")).join("")+row("Balance","1,200","g"):`${row("Balance","300 ❓","r")}<div class="wb-empty">No history available</div>`}</div>`}
+ return ""}
+function webHTML(c,end,ok){const k=end?2:c.k,[url,kind]=WEBK[k]||["/","home"],app=kind==="phone",lv=end?L.length:S.lv;
+ const banner=end?"":ok?`<div class="wb-ban g">✓ Fixed: ${esc(V[S.lv].m[1])}</div>`:`<div class="wb-ban r">⚠ ${esc(V[S.lv].m[0])}</div>`;
+ const users=num((end?END:c).u);
+ return `<div class="wb"><div class="wb-top"><i></i><i></i><i></i><span class="wb-url">🔒 ${app?url:"himalayantreks.in"+(url.startsWith("/")?url:"")}</span></div><div class="wb-pg">
+ <div class="wb-nav"><b>⛰ HimalayanTreks</b><span>Treks</span><span>Guides</span>${lv>=L.findIndex(l=>l.k===21)&&lv>=0?`<span class="wb-s">🔍 Search</span>`:""}<span class="wb-u">${users} trekkers</span></div>
+ ${banner}${kind==="home"||end?`<div class="wb-hero" style="background-image:url(img/${(end?END:c).bg}.jpg)"><b>Book Himalayan treks with local guides</b><small>Verified guides · instant booking · ${users} trekkers</small></div>${cardsHTML()}`:`${widget(kind,ok,k)}${kind==="phone"?"":cardsHTML(3)}`}</div></div>`}
+/* backend structure: layers and components unlocked by topic k */
+const BEL=[["Clients",[["Browser",0],["Mobile app",12],["Partner apps",12]]],
+["Edge",[["DNS",0],["CDN",3],["Load balancer",2],["API gateway",13],["Rate limiter",14],["Reverse proxy",16],["Forward proxy",16]]],
+["Services",[["Web app",0],["Stateless ×N",1],["Bookings svc",11],["Payments svc",11],["Guides svc",11],["Search svc",21],["WebSocket svc",24],["Nearby svc",25],["Workflow engine",26],["Circuit breakers",17],["Read-your-writes",8]]],
+["Async",[["Kafka queue",10],["Job workers",23],["Redis pub/sub",24],["Event log",27]]],
+["Data",[["PostgreSQL",6],["Indexes",9],["Replicas",5],["Shards ×4",4],["Seat leader",7],["Redis cache",3],["Hash ring",15],["Seat locks",22],["Elasticsearch",21],["S3 blobs",20],["PostGIS",25]]],
+["Ops",[["Multi-zone",18],["Standby region",18],["Logs · metrics · traces",19]]]];
+const BEC={Clients:"#1f9fc0",Edge:"#7d5bd6",Services:"#2fa85a",Async:"#c9971f",Data:"#d9822b",Ops:"#5d636c"};
+function backendHTML(c,end){const pos=k=>L.findIndex(l=>l.k===k),lv=end?L.length:S.lv,fixing=!end&&(S.ph==="solve"||S.ph==="learn");
+ let have=0,tot=0;
+ const rows=BEL.map(([lay,cs])=>{const chips=cs.map(([n,k])=>{tot++;const p=pos(k),on=p<lv||(p===lv&&fixing),nw=p===lv&&fixing;if(on)have++;
+   return on?`<span class="be-c${nw?" nw":""}" style="--c:${BEC[lay]}">${nw?"<em>NEW</em>":""}${esc(n)}</span>`:""}).join("");
+  const lock=cs.filter(([n,k])=>!(pos(k)<lv||(pos(k)===lv&&fixing))).length;
+  return `<div class="be-l"><b style="color:${BEC[lay]}">${lay}</b><div>${chips||`<span class="be-none">nothing yet</span>`}${lock?`<span class="be-lock">🔒 ${lock} later</span>`:""}</div></div>`}).join(`<div class="be-a">↓</div>`);
+ return {html:`<div class="be">${rows}</div>`,have,tot}}
 function vizPanel(c,end){const v=end?VEND:V[S.lv],T=nowT();let cap,good,dots="";
  if(end){cap="Five years later";good=true}
  else{const n=NSTEP(v),k=stepOf(v,S.ln);if(S.ph==="solve"){cap=k<0?"Planning the fix":`Step ${k+1} of ${n} · ${v.s.filter(l=>l[2])[k][2]}`;good=k===n-1}else{cap=S.ph==="decide"?"Your call: how do we fix it?":"The problem";good=false}
   for(let i=0;i<n;i++)dots+=`<i class="${S.ph==="solve"&&i<=stepOf(v,S.ln)?"d":""}"></i>`}
- return `<section class="vz" aria-label="Live architecture"><div class="vz-hd"><b>Live architecture</b><span class="${good?"ok":S.ph==="solve"?"":"bad"}">${esc(cap)}</span></div><div class="vz-cv">${vizSVG(v,T)}</div>
+ let body,title,sub=cap,cls=good?"ok":S.ph==="solve"?"":"bad";
+ if(VZT==="web"){body=webHTML(c,end,good);title="Website";sub=good?"What trekkers see after the fix":"What trekkers see right now";cls=good?"ok":"bad"}
+ else if(VZT==="be"){const b=backendHTML(c,end);body=b.html;title="Backend structure";sub=`${b.have} of ${b.tot} parts built so far`;cls=""}
+ else{body=vizSVG(v,T);title="Live architecture"}
+ const tabs=[["arch","Live fix"],["web","Website"],["be","Backend"]].map(([k,l])=>`<button class="${VZT===k?"on":""}" data-vz="${k}">${l}</button>`).join("");
+ return `<section class="vz" aria-label="${title}"><div class="vz-hd"><div class="vz-tb"><b>${title}</b><span class="vz-tabs">${tabs}</span></div><span class="${cls}">${esc(sub)}</span></div><div class="vz-cv vz-${VZT}">${body}</div>
  <div class="vz-ft"><span class="vz-m ${good?"ok":"bad"}"><i></i>${esc(good?v.m[1]:v.m[0])}</span>${dots?`<span class="vz-st">${dots}</span>`:""}</div></section>`}
 function avHTML(sp){const c=CAST[sp];return c.img?`<img src="${c.img}" alt="">`:`<b class="ini" style="background:${c.c}">${c.n[0]}</b>`}
 function xtra(x){if(!x)return "";let h="";
@@ -1628,6 +1733,7 @@ function nextCh(){hush();S.lv++;S.ph="story";S.ln=0;S.tried=[];render();showCard
 function begin(){const sv=load();S=sv&&sv.lv>=0?sv:{...fresh(),lv:0};render();startMusic();if(S.lv<L.length&&S.ph==="story")showCard();else if(S.lv>=L.length&&S.ln<END.d.length)showCard()}
 
 document.addEventListener("click",e=>{actx();if(e.target.closest("#tc")){hideCard();return}const t=e.target.closest("button");if(!t)return;const id=t.id;
+ if(t.dataset.vz!==undefined){VZT=t.dataset.vz;sfx("tick");render();return}
  if(t.dataset.pane!==undefined){PANE=t.dataset.pane;FILE=null;sfx("tick");render();return}
  if(t.dataset.file!==undefined){FILE=t.dataset.file===""?null:t.dataset.file;render();return}
  if(t.dataset.cal!==undefined){revise(+t.dataset.cal);return}
