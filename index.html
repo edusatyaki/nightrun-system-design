@@ -1073,10 +1073,10 @@ function results(){const tot=S.stars.reduce((a,b)=>a+(b||0),0);
  <div class="card" style="position:absolute;left:40px;right:40px;top:250px"><div class="res">${L.map((l,i)=>`<div>${i+1}. ${esc(TOPICS[l.k])}<br>${stars(S.stars[i]||0)}</div>`).join("")}</div></div>
  <div class="bar"><button class="btn" id="rs">Climb again</button><button class="btn g" id="mp2">Revise on the trail map</button></div>`}
 function shadeFor(){const sh=$("shade");sh.className="shade "+(S.lv<0?"l":"full")}
-let AUTO=false,autoT;
+let AUTO=false,autoT,autoWait=false;
 function autoGo(){clearTimeout(autoT);if(!AUTO||!$("tc").hidden)return;let l=null;
  if(S.lv>=L.length){if(S.ln<END.d.length-1)l=END.d[S.ln]}else if(S.ph==="story")l=L[S.lv].d[S.ln];else if(S.ph==="solve")l=V[S.lv].s[S.ln];
- if(!l){if(S.lv<L.length&&S.ph==="decide")return;AUTO=false;return}autoT=setTimeout(()=>{if(AUTO)next()},Math.min(7500,1500+l[1].length*42))}
+ if(!l){if(S.lv<L.length&&S.ph==="decide")return;AUTO=false;return}if(AU.on.v&&l[0]!=="sys"){autoWait=true;autoT=setTimeout(()=>{if(AUTO){autoWait=false;next()}},4000+l[1].length*90)}else{autoWait=false;autoT=setTimeout(()=>{if(AUTO)next()},Math.min(7500,1500+l[1].length*42))}}
 function render(){const m=$("main");
  if(S.lv<0){setBg("cliff");m.innerHTML=intro()}
  else if(S.lv>=L.length){setBg(S.ln>=END.d.length?"cliff":END.bg);m.innerHTML=S.ln>=END.d.length?results():chatScreen(END,true)}
@@ -1136,13 +1136,22 @@ function sfx(k,arg){if(!AU.on.s||!actx())return;const t=AU.c.currentTime+.01,F=A
  else if(k==="whoosh"){const f=noise(F,t,1.2,.22,"bandpass",400,1.5);f.frequency.exponentialRampToValueAtTime(2600,t+1.1);tone(F,"sine",mf(50),t,1.4,.22,{a:.2})}
  else if(k==="tick")tone(F,"triangle",1200,t,.05,.05);
  else if(k==="win")[[62,66,69],[59,62,66,71],[55,59,62,67],[57,62,66,74]].forEach((ch,i)=>ch.forEach(m=>tone(F,"triangle",mf(m+12),t+i*.42,1,.06,{a:.03,send:AU.dl})))}
-function voiceFor(s){const vs=speechSynthesis.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang)),inn=en.filter(v=>/IN/i.test(v.lang)),pool=inn.length>1?inn:en;
- const fem=pool.find(v=>/female|veena|lekha|isha|heera|neerja|kajal|samantha|karen|zira|tessa/i.test(v.name)),mal=pool.find(v=>/(^|[^e])male|rishi|ravi|prabhat|aditya|daniel|alex|david|aaron/i.test(v.name));
+function voiceFor(s){const vs=speechSynthesis.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang)),inn=en.filter(v=>/IN/i.test(v.lang)),pool=inn.length?inn:en;
+ const fem=pool.find(v=>/tara|veena|isha|heera|neerja|kajal|female/i.test(v.name))||pool.find(v=>/samantha|karen|zira|tessa/i.test(v.name)),
+  mal=pool.find(v=>/aman/i.test(v.name))||pool.find(v=>/prabhat|ravi|rishi|(^|[^e])male/i.test(v.name));
  return "rsnp".includes(s)?(fem||pool[0]):(mal||pool.find(v=>v!==fem)||pool[0])}
-function speak(s,text){if(!AU.on.v||!("speechSynthesis" in window))return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=voiceFor(s);if(v)u.voice=v;u.pitch={r:1.12,a:.95,m:.85,s:1.25,n:1.05,p:1.18,k:1.05,v:.8,f:1.1,d:.9}[s]||1;u.rate=1.02;u.volume=Math.min(1,AU.vol+.35);
-  u.onstart=()=>duck(1);u.onend=u.onerror=()=>duck(0);speechSynthesis.speak(u)}catch(e){}}
-function hush(){try{speechSynthesis.cancel()}catch(e){}duck(0)}
+/* Recorded voices: audio/<hash>.mp3 per line (Indian English). Browser speech is only a fallback. */
+const VA=new Audio();VA.preload="auto";let vaTok=0;
+function hk(t){let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36)}
+function spoke(){duck(0);if(AUTO&&autoWait){autoWait=false;clearTimeout(autoT);autoT=setTimeout(()=>{if(AUTO)next()},650)}}
+function tts(s,text,tok){if(!("speechSynthesis" in window)){spoke();return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,"")),v=voiceFor(s);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-IN";
+  u.pitch={s:1.08,p:1.04,v:.92,f:1.06,m:.9}[s]||1;u.rate=.98;u.volume=Math.min(1,AU.vol+.35);
+  u.onstart=()=>duck(1);u.onend=u.onerror=()=>{if(tok===vaTok)spoke()};speechSynthesis.speak(u)}catch(e){spoke()}}
+function speak(s,text){if(!AU.on.v)return;hush();const tok=++vaTok;
+ VA.onended=()=>{if(tok===vaTok)spoke()};VA.onerror=()=>{if(tok===vaTok)tts(s,text,tok)};VA.onplaying=()=>duck(1);
+ VA.src=`audio/${hk(s+"|"+text)}.mp3`;VA.volume=Math.min(1,AU.vol+.35);VA.play().catch(e=>{if(tok===vaTok&&e.name!=="AbortError")tts(s,text,tok)})}
+function hush(){vaTok++;try{VA.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}duck(0)}
 function duck(on){AU.dk=on;syncA()}
 function syncA(){if(!AU.c)return;const n=AU.c.currentTime;AU.mus.gain.setTargetAtTime(AU.on.m?(AU.dk?.15:.5):0,n,.12);AU.fx.gain.setTargetAtTime(AU.on.s?.8:0,n,.05);AU.out.gain.setTargetAtTime(AU.vol,n,.05)}
 function setA(k){AU.on[k]=!AU.on[k];asave();if(k==="v"&&!AU.on.v)hush();if(k==="m"&&AU.on.m)startMusic();syncA();hud()}
