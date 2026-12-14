@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Code Explorer: System Design Trail</title>
-<meta name="description" content="A slide-style story game by Classroom: two friends build a trekking startup and learn 20 system design concepts over five years.">
-<meta name="claude:search" content="system design game, code explorer, classroom, trekking startup, client-server, scaling, load balancing, caching, sharding, replication, CAP, kafka, microservices, api gateway, rate limiting, consistent hashing, proxies, fault tolerance, high availability, observability">
+<meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 20 system design concepts over five years.">
+<meta name="claude:search" content="system design game, code explorer, satyaki das, trekking startup, client-server, scaling, load balancing, caching, sharding, replication, CAP, kafka, microservices, api gateway, rate limiting, consistent hashing, proxies, fault tolerance, high availability, observability">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,13 +22,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shade.r{background:linear-gradient(270deg,rgba(6,9,12,.55),rgba(6,9,12,.2) 60%,rgba(6,9,12,0))}
 .shade.full{background:rgba(6,9,12,.42)}
 #stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center}
-.logo{position:absolute;left:0;top:0;height:78px;padding:16px 30px 16px 30px;background:rgba(120,120,120,.38);border-bottom-right-radius:22px;backdrop-filter:blur(3px)}
-.logo img{height:46px;display:block}
+.who{position:absolute;left:0;top:0;padding:12px 34px 13px 30px;background:rgba(20,22,26,.62);border-bottom-right-radius:24px;backdrop-filter:blur(3px);line-height:1.15}
+.who b{display:block;font-family:Lexend,sans-serif;font-weight:600;font-size:28px}
+.who span{font-size:18px;font-weight:700;color:var(--ye)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:16px 22px;background:linear-gradient(transparent,rgba(0,0,0,.72));text-align:center;line-height:1.2}
+.cap b{display:block;font-family:Lexend;font-size:30px}.cap span{font-size:19px;font-weight:700;color:var(--ye)}
 .wm{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
-.foot{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px 22px 12px 18px;background:rgba(18,20,24,.82);border-top-left-radius:26px;font-size:24px}
-.foot .ic{width:44px;height:44px;border-radius:50%;background:#2b6fc0;display:grid;place-items:center}
-.foot .ic svg{width:26px;height:26px}
-.foot b{font-weight:600;font-size:27px;letter-spacing:.5px}
 .hud{position:absolute;z-index:3;right:26px;top:20px;display:flex;gap:10px;align-items:center}
 .chip{background:var(--pill);border-radius:30px;padding:9px 20px;font-size:21px;font-weight:700;white-space:nowrap;backdrop-filter:blur(3px)}
 .chip em{font-style:normal;color:var(--ye)}
@@ -170,11 +169,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="bgs" id="bgs"><div></div><div></div></div>
 <div class="shade" id="shade"></div>
 <div id="stage" role="application" aria-label="Code Explorer system design trail game">
- <img class="wm" src="img/logo.png" alt="">
- <div class="logo"><img src="img/logo.png" alt="Classroom"></div>
+ <div class="who"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div>
  <div class="hud" id="hud"></div>
  <div id="main" aria-live="polite"></div>
- <div class="foot"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span>https://classroomtech.in</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b>8981838547</b></div>
 </div>
 <div id="tc" hidden><div class="bgs" id="tcb"><div class="on"></div></div><div class="shade"></div><div id="tcs"></div></div>
 <dialog id="dlg"><div class="box" id="dbox"></div></dialog>
@@ -460,8 +457,8 @@ function hud(){let h="";if(S.lv>=0){const c=cur(),cp=Math.min(S.lv+1,20);
 
 /* ---------- screens ---------- */
 function intro(){const sv=load(),has=sv&&sv.lv>=0;
- return `<div class="host"><img src="img/host.jpg" alt="Your trail guide"></div>
- <div class="ttl"><small>Presenting</small><h2>System Design</h2><h3>Be a Code Explorer with Classroom</h3>
+ return `<div class="host"><img src="img/host.jpg" alt="Satyaki Das"><div class="cap"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div></div>
+ <div class="ttl"><small>Presenting</small><h2>System Design</h2><h3>Be a Code Explorer</h3>
  <div class="trail" style="position:relative;margin:34px 0 30px;width:760px">${PIN("#f0524f")}<span class="dash"></span>${PIN("#f6a23a")}<span class="dash"></span>${PIN("#24bfe0")}<span class="dash"></span>${PIN("#3ccf6e")}</div>
  <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">Pagdandi</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">20 checkpoints, 20 system design concepts.</b></div>
  <div style="display:flex;gap:16px;margin-top:26px">${has?`<button class="btn" id="go">Continue at checkpoint ${Math.min(sv.lv+1,20)}</button><button class="btn g" id="rs">Start over</button>`:`<button class="btn" id="go">Start the trail ▸</button>`}</div></div>`}
