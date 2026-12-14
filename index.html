@@ -25,8 +25,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .who{position:absolute;left:0;top:0;padding:12px 34px 13px 30px;background:rgba(20,22,26,.62);border-bottom-right-radius:24px;backdrop-filter:blur(3px);line-height:1.15}
 .who b{display:block;font-family:Lexend,sans-serif;font-weight:600;font-size:28px}
 .who span{font-size:18px;font-weight:700;color:var(--ye)}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:16px 22px;background:linear-gradient(transparent,rgba(0,0,0,.72));text-align:center;line-height:1.2}
-.cap b{display:block;font-family:Lexend;font-size:30px}.cap span{font-size:19px;font-weight:700;color:var(--ye)}
+.cap{position:absolute;left:30px;top:30px;max-width:250px;color:#16191d;line-height:1.2}
+.cap b{display:block;font-family:Lexend;font-size:32px;margin-bottom:6px}.cap span{font-size:19px;font-weight:700;color:#b86a00}
 .wm{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
 .hud{position:absolute;z-index:3;right:26px;top:20px;display:flex;gap:10px;align-items:center}
 .chip{background:var(--pill);border-radius:30px;padding:9px 20px;font-size:21px;font-weight:700;white-space:nowrap;backdrop-filter:blur(3px)}
@@ -79,9 +79,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin{width:30px;height:38px;flex:none}
 .dash{flex:1;border-top:4px dashed rgba(255,255,255,.75);margin:0 6px}
 /* intro */
-.host{position:absolute;left:90px;top:150px;width:420px;height:600px;border-radius:44px;background:#f7dc72;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.host img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%)}
-.ttl{position:absolute;left:580px;top:150px;width:960px}
+.host{position:absolute;left:80px;top:140px;width:500px;height:620px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.host img{position:absolute;left:0;bottom:0;width:100%}
+.ttl{position:absolute;left:630px;top:150px;width:920px}
 .ttl small{font-family:Lexend;font-size:34px;font-weight:500;color:#fff;opacity:.95}
 .ttl h2{font-family:Lexend;font-weight:700;font-size:104px;line-height:1;margin:6px 0 12px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
 .ttl h3{font-family:Lexend;font-weight:600;font-size:40px;margin:0;color:var(--ye);text-shadow:0 4px 20px rgba(0,0,0,.5)}
@@ -457,7 +457,7 @@ function hud(){let h="";if(S.lv>=0){const c=cur(),cp=Math.min(S.lv+1,20);
 
 /* ---------- screens ---------- */
 function intro(){const sv=load(),has=sv&&sv.lv>=0;
- return `<div class="host"><img src="img/host.jpg" alt="Satyaki Das"><div class="cap"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div></div>
+ return `<div class="host"><img src="img/satyaki.jpg" alt="Satyaki Das"><div class="cap"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div></div>
  <div class="ttl"><small>Presenting</small><h2>System Design</h2><h3>Be a Code Explorer</h3>
  <div class="trail" style="position:relative;margin:34px 0 30px;width:760px">${PIN("#f0524f")}<span class="dash"></span>${PIN("#f6a23a")}<span class="dash"></span>${PIN("#24bfe0")}<span class="dash"></span>${PIN("#3ccf6e")}</div>
  <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">Pagdandi</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">20 checkpoints, 20 system design concepts.</b></div>
