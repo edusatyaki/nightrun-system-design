@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightRun system design game</title>
+<meta name="claude:search" content="An original crime-drama learning game about system design, with music, sound effects and voiced dialogue. Two partners with a past build a courier app in a fictional sunset-and-neon coastal city while a rival syndicate tries to break it, facing real outages: overloaded servers, slow queries, replica lag, a cut cable, bot attacks and a hurricane. The player picks the right fix in each chapter, learns the concept, and watches a live architecture diagram grow. Covers 20 concepts, like an interactive case study or visual novel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#130b1b;--pn:#1e1328;--pn2:#271a33;--ink:#fff3e6;--mut:#bca4c3;--ln:#3d2a4b;--or:#ff8a3d;--pk:#ff3d8b;--orb:#3d1c2c;--tl:#3ee6c8;--red:#ff5a74;--redb:#35111f;--grn:#4fe08c;--grnb:#0f2e1e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+header{background:#0c0612;border-bottom:3px solid var(--pk);padding:10px max(16px,3vw)}
+.hb{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:400 28px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.brand small{font:400 14px Inter,sans-serif;text-transform:none;color:var(--mut)}
+.prog{flex:1 1 200px;display:flex;gap:3px}
+.prog i{flex:1;height:8px;border-radius:2px;background:#33223f}
+.prog i.d{background:linear-gradient(90deg,var(--or),var(--pk))}.prog i.c{background:var(--tl)}
+.sc{font:500 15px "IBM Plex Mono",monospace;white-space:nowrap}
+.au{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.au button{min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--mut);font-size:14px;font-weight:600}
+.au button[aria-pressed=true]{background:var(--pk);border-color:var(--pk);color:#fff}
+.au input{width:88px;accent-color:var(--pk)}
+main{max-width:1240px;margin:auto;padding:20px max(16px,3vw) 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}}
+.scene{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:640/300;box-shadow:0 0 0 1px var(--ln),0 22px 44px -22px var(--pk)}
+.scene svg{display:block;width:100%;height:100%}
+.panel,.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:20px}
+.panel{margin-top:14px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 4px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+h1{font-size:clamp(36px,5.5vw,58px);margin:4px 0 14px}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 12px}
+h3{font-size:16px;margin:0 0 10px}
+.inc{background:var(--redb);border:1px solid #6e2238;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.inc b{color:var(--red);display:block}
+.inc p{margin:2px 0 0;font:500 14px/1.5 "IBM Plex Mono",monospace}
+.chat{display:grid;gap:10px;margin:0 0 14px}
+.ln{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px}.ln.nw{animation:up .25s ease-out}
+.ln b{font:400 17px/1.3 Anton,Impact,sans-serif;text-transform:uppercase}.ln.a b{color:var(--tl)}.ln.m b{color:var(--pk)}.ln.k b{color:var(--red)}.ln.i b{color:var(--or)}.ln.k p,.ln.i p{font-style:italic}
+.ln p{margin:0}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--pk);color:#fff;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q{font-weight:700;font-size:18px;margin:8px 0 12px}
+.opts{display:grid;gap:10px}
+.op{text-align:left;min-height:44px;padding:12px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);line-height:1.45}
+.op:hover:not(:disabled){border-color:var(--tl)}
+.op:disabled{cursor:default}
+.op.no{background:var(--redb);border-color:var(--red)}
+.op.ok{background:var(--grnb);border-color:var(--grn)}
+.op .w{display:block;margin-top:6px;font-size:15px;color:var(--mut)}
+.op.no .w::before{content:"Not quite. ";color:var(--red);font-weight:700}
+.op.ok .w::before{content:"Right. ";color:var(--grn);font-weight:700}
+.les{margin-top:18px;border-top:1px solid var(--ln);padding-top:16px}
+.les .tag{display:inline-block;background:var(--orb);color:var(--or);font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.les ul{margin:8px 0 14px;padding-left:20px}.les li{margin:4px 0}
+.stars{font:500 15px "IBM Plex Mono",monospace;color:var(--or)}
+.dash{display:grid;gap:14px}
+.mx{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.mt{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}
+.mt span{display:block;font-size:13px;color:var(--mut)}
+.mt b{font:500 20px "IBM Plex Mono",monospace;letter-spacing:-.02em}
+.mt.bad b{color:var(--red)}.mt.good b{color:var(--grn)}
+.scroll{overflow-x:auto}
+#arch{display:block;width:100%;min-width:520px;height:auto}
+#arch text{font:500 12.5px Inter,sans-serif;fill:var(--ink)}
+.ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 12px}
+.ck li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:6px 2px;min-height:36px;font-size:15px;border-radius:6px}
+.ck li button:disabled{cursor:default}
+.ck li.on button{color:var(--ink)}
+.ck li.cur button{color:var(--pk);font-weight:700}
+.bx{flex:none;width:20px;height:20px;border:2px solid var(--ln);border-radius:5px;display:grid;place-items:center}
+.on .bx{background:var(--grn);border-color:var(--grn)}
+.on .bx::after{content:"";width:9px;height:5px;border:2px solid #0b1a10;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.cur .bx{border-color:var(--pk)}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+dialog{border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink);max-width:min(560px,92vw);padding:22px}
+dialog::backdrop{background:rgba(8,4,12,.7)}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0 18px}
+.rv{margin:0;padding-left:20px}.rv li{margin:6px 0}
+.rv b{color:var(--tl)}
+#tc{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer;background:#120a1a;overflow:hidden}
+#tc[hidden]{display:none}
+#tc .bg{position:absolute;inset:0;width:100%;height:100%}
+#tc::before,#tc::after{content:"";position:absolute;left:0;right:0;height:8vh;background:#000;z-index:2}
+#tc::before{top:0}#tc::after{bottom:0}
+.tcin{position:relative;z-index:3;text-align:center;padding:0 6vw;animation:tci .9s ease-out}
+.tcn{font-weight:700;font-size:16px;color:#ffe0c2;margin:0;text-shadow:0 2px 8px #000}
+.tct{font-size:clamp(50px,11vw,132px);line-height:.92;margin:.12em 0;color:#fff4e6;text-shadow:4px 4px 0 var(--pk),9px 9px 0 #22093a}
+.tcm{font-weight:700;font-size:18px;margin:0;text-shadow:0 2px 8px #000}
+.tcx{display:inline-block;max-width:560px;margin:14px auto 0;font-size:17px;background:rgba(14,6,22,.78);padding:8px 14px;border-radius:6px}
+.tch{font-size:14px;color:#ffe0c2;margin:20px 0 0;text-shadow:0 2px 8px #000}
+@keyframes tci{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hb">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M17 2 L6 17 H14 L11 28 L24 12 H16 Z" fill="#ff3d8b"/></svg>NightRun <small>a system design crime drama</small></div>
+  <div class="prog" id="prog" aria-label="Chapter progress"></div>
+  <div class="sc" id="score">Score 0 / 1000</div>
+  <div class="au" role="group" aria-label="Sound"><button id="am" aria-pressed="true">Music</button><button id="as" aria-pressed="true">Effects</button><button id="av" aria-pressed="true">Voices</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
+</div></header>
+<main>
+  <section>
+    <div class="scene" id="scene" role="img" aria-label="Scene"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="card" id="archc" style="margin-top:14px"><h3>Architecture right now</h3><div class="scroll"><svg id="arch" viewBox="0 0 760 400" aria-label="Architecture diagram"></svg></div><p class="hint">New parts glow orange after each fix.</p></div>
+  </section>
+  <aside class="dash">
+    <div class="mx" id="metrics"></div>
+    <div class="card"><h3>System design: 20 concepts to master</h3><ul class="ck" id="check"></ul><p class="hint">Tap a ticked concept to revise it.</p></div>
+  </aside>
+</main>
+<div id="tc" hidden><svg class="bg" id="tcbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="tcin"><p class="tcn" id="tcn"></p><h2 class="tct" id="tct"></h2><p class="tcm" id="tcm"></p><p class="tcx" id="tcx"></p><p class="tch">Tap or press Enter to play</p></div></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const TOPICS=["Client-Server","Vertical vs Horizontal Scaling","Load Balancing","Caching (CDN, Redis)","Database Sharding","Database Replication","SQL vs NoSQL","CAP Theorem","Consistency Models","Indexing","Message Queues (Kafka)","Microservices vs Monolith","API Design (REST, gRPC)","API Gateway","Rate Limiting","Consistent Hashing","Proxies (forward, reverse)","Fault Tolerance","High Availability","Observability"];
+
+/* Each chapter: k topic, y date, w where, pl place, tm time, u customers, r peak req/s, c crisis [p95 ms, err %], f fixed, up [crisis, fixed] uptime,
+   al alert, ad alert detail, d dialogue, q question, o options [text, correct, why], ln lesson, pts key ideas, one summary */
+const L=[
+{k:0,y:"Year 1 · Jan",w:"Lucky's Diner, the Neon Mile",pl:"cafe",tm:"night",u:0,r:0,c:[null,null],f:[180,0.1],up:[null,null],
+al:"Day one",ad:"nightrun.app registered · 0 customers · 9 couriers with scooters · $3,100 in the bank",
+d:[["m","Kessler charges shops forty bucks to move one box across town. Complain, and his trucks stop coming."],["a","So we undercut him. An app. A shop taps a button, the nearest courier gets the job."],["m","I know every back road from Gator Flats to the Keys. You know computers. That's a company."],["a","Eighteen months inside taught me patience. We start simple: one server, and a phone that talks to it."]],
+q:"A shop taps “Request pickup”. Which flow is correct?",
+o:[["The app sends an HTTPS request to our server; the server checks it, saves the job in the database and sends back a response the app shows.",1,"This is client-server: the client starts the conversation, the server owns the logic and the data."],
+["Our server pushes every job to every phone in Solano Bay every minute.",0,"Servers answer requests. Pushing everything to everyone, all the time, wastes bandwidth and needs a live connection to each phone."],
+["The app connects straight to the database over the internet and writes the job.",0,"Never expose the database. The server sits in between to check who is asking and apply the rules."],
+["Each courier's phone keeps all jobs and syncs with other phones nearby.",0,"That is peer-to-peer. With no central server there is no single source of truth for jobs, prices or payments."]],
+ln:"In client-server, clients (browsers, mobile apps) send requests and servers send responses. DNS turns nightrun.app into an IP address, the app opens a connection and speaks HTTP, and the server returns JSON.",
+pts:["The client always starts the request; the server waits and answers.","The server is the single source of truth and keeps the database private.","HTTP is stateless: each request carries everything the server needs (cookies, tokens)."],
+one:"Clients ask, servers answer; the database hides behind the server."},
+
+{k:6,y:"Year 1 · Feb",w:"Cal's place above a pawn shop, Harbor Row",pl:"flat",tm:"night",u:60,r:1,c:[180,0.1],f:[160,0.1],up:[null,null],
+al:"First real money",ad:"60 shops · 400 jobs · first card payment cleared",
+d:[["a","Jobs are piling up in a text file. That ends tonight."],["m","Each job has a shop, a courier, a pickup, a drop-off and a payment."],["a","And if the payment saves but the job doesn't, a shop pays and nothing moves."],["m","Kessler would love that story. Pick something that never half-saves."]],
+q:"Jobs link shops, couriers, routes and payments, and must never be half-saved. What do you start with?",
+o:[["A relational SQL database such as PostgreSQL: tables, foreign keys, joins and ACID transactions.",1,"The data is structured and related, and money needs transactions. SQL is the natural first choice here."],
+["A document store, because NoSQL is “web scale”.",0,"Document stores are great for flexible data, but we need joins and multi-table transactions for money. Scale is not our problem yet."],
+["A key-value store only.",0,"Key-value is fast for lookups by key, but “all jobs for courier 12 tonight” becomes painful to query."],
+["A shared spreadsheet.",0,"No transactions, no concurrency control, no constraints. Two jobs at once will overwrite each other."]],
+ln:"SQL databases store rows in tables with a fixed schema, enforce relationships and give ACID transactions. NoSQL is a family: document (MongoDB), key-value (Redis, DynamoDB), wide-column (Cassandra) and graph (Neo4j). They trade some guarantees for flexible schemas and easy scale-out.",
+pts:["Choose SQL for related data, strict integrity and money.","Choose NoSQL for flexible or huge, simple-access data: catalogs, sessions, feeds, logs.","Big systems often use both (polyglot persistence)."],
+one:"SQL for relations and transactions; NoSQL for flexible schema and scale-out."},
+
+{k:1,y:"Year 1 · May",w:"Cal's place, Harbor Row",pl:"flat",tm:"night",u:3000,r:25,c:[4800,6.2],f:[350,0.3],up:["98.1%","98.6%"],
+al:"CPU 100% on web-1 · 11:40 PM Friday",ad:"Bar rush · p95 4.8 s · 6.2% requests failing",
+d:[["m","Every bar on the Neon Mile uses us now. And the app dies every Friday around midnight."],["a","We're on one tiny 2 vCPU box. CPU is pinned at 100% during the rush."],["m","Kessler's guys are telling the bars we're amateurs. Fix it before next Friday."],["a","I can resize this box in ten minutes, or add more machines. Sessions still live in the server's memory, though."]],
+q:"With one night and an app that keeps sessions in memory, what is the right move?",
+o:[["Scale up now: move to a bigger machine (8 vCPU). Then make the app stateless so we can scale out later, because one box has a ceiling and is a single point of failure.",1,"Vertical scaling is the fastest fix tonight. Planning for horizontal scaling removes the ceiling later."],
+["Start ten more servers tonight and point users at them randomly.",0,"Sessions live in one server's memory, so users would be logged out whenever they hit a different server. The app must be stateless first."],
+["Do nothing; traffic drops after 2 AM anyway.",0,"Friday night is the whole business. Bars that see errors at midnight call Kessler."],
+["Rewrite the backend in a faster language.",0,"That is weeks of work and the bottleneck is capacity, not language."]],
+ln:"Vertical scaling (scale up) means a bigger machine: more CPU, RAM or faster disk. Horizontal scaling (scale out) means more machines sharing the work.",
+pts:["Vertical: simple, no code change, but there is a hardware ceiling, cost rises steeply and the box is a single point of failure.","Horizontal: almost no ceiling and survives one machine dying, but the app must be stateless and needs a load balancer.","Move session data to a shared store (database or Redis) before scaling out."],
+one:"Scale up for a quick win, scale out for real growth; stateless apps scale out."},
+
+{k:2,y:"Year 1 · Sep",w:"A rented garage, Gator Flats",pl:"cowork",tm:"day",u:25000,r:180,c:[2600,3.1],f:[240,0.2],up:["99.0%","99.3%"],
+al:"Uneven load",ad:"web-1 CPU 98% · web-2 CPU 3% · web-1 crashed twice this week",
+d:[["a","Sessions moved to the database, and I started web-2 and web-3. But almost everyone still lands on web-1."],["m","We pay for three servers and only one works?"],["a","DNS hands out web-1's address and phones cache it for hours. When web-1 crashed, nobody was sent anywhere else."],["m","So who decides which server gets each request?"]],
+q:"How should traffic be spread across web-1, web-2, web-3 and future servers?",
+o:[["Put a load balancer in front. It health-checks every server and spreads requests with round robin or least connections.",1,"One stable address for customers, even spread for servers, and dead servers are taken out automatically."],
+["Ask customers to use web2.nightrun.app on weekdays.",0,"Clients should never know your server layout. You could never add or remove servers again."],
+["Keep plain DNS round robin.",0,"DNS answers get cached, so the spread stays uneven, and DNS cannot notice a crashed server quickly."],
+["Make web-1 forward every second request to web-2.",0,"web-1 is still the bottleneck and still the single point of failure."]],
+ln:"A load balancer is one front address that distributes requests across a pool of identical servers and stops sending traffic to unhealthy ones.",
+pts:["Algorithms: round robin, weighted round robin, least connections, IP hash.","Layer 4 balances TCP connections; layer 7 understands HTTP and can route by path or header.","The balancer itself must be redundant (a pair, or a managed cloud balancer)."],
+one:"A load balancer spreads requests across healthy servers behind one address."},
+
+{k:3,y:"Year 1 · Dec",w:"The garage, Gator Flats",pl:"cowork",tm:"eve",u:80000,r:600,c:[2900,1.4],f:[120,0.2],up:["99.2%","99.5%"],
+al:"App crawling in the Keys",ad:"p95 2.9 s · 70% of DB reads are the same shop-list query · photos 1.2 MB each",
+d:[["m","We launched in the Keys! And the islands say our map and shop photos load like it's 2005."],["a","Every photo travels from our one server on the mainland. And the database answers the same “open shops near me” query thousands of times a minute."],["m","The shop list barely changes all night."],["a","Then we're doing the same work over and over, from far away."]],
+q:"What fixes both the slow photos and the repeated shop-list queries?",
+o:[["Serve photos and static files from a CDN near users, and keep the shop list in Redis (cache-aside) with a TTL, clearing the key whenever a shop edits its details.",1,"The CDN removes distance for static files; Redis removes repeated database work for hot data."],
+["Store everything in each app server's memory, forever.",0,"Each server would hold a different, stale copy and memory would keep growing. Shared caches need expiry."],
+["Buy a much bigger database server.",0,"Expensive, and it does nothing for photos crossing the water to the Keys."],
+["Cache job and payment status pages in the CDN too.",0,"Those are personal and change every second. Caching them would show one customer another customer's job."]],
+ln:"A cache keeps a fast copy of data close to whoever reads it. A CDN caches static files at edge servers in many cities. Redis is an in-memory key-value store used as an application cache.",
+pts:["Cache-aside: read the cache, on a miss read the database and fill the cache.","Expire with TTL and evict with LRU; invalidate when the source changes.","Watch the hit ratio, and never cache private data at a shared edge."],
+one:"CDN for static files near users, Redis for hot data near the app."},
+
+{k:9,y:"Year 2 · Mar",w:"The garage, Gator Flats",pl:"cowork",tm:"night",u:200000,r:1400,c:[3400,2.2],f:[90,0.1],up:["99.3%","99.5%"],
+al:"Slow query",ad:"SELECT * FROM jobs WHERE shop_id=? ORDER BY created_at DESC · 3.4 s · full scan of 18M rows",
+d:[["a","“My deliveries” is timing out. Cache can't help, every shop's history is different."],["m","A pharmacy owner just called me shouting. She needs her receipts for an audit."],["a","Last year we had 50,000 jobs. Now 18 million, and the database reads every row to find one shop's."],["m","Like checking every licence plate in the county to find one car?"]],
+q:"What is the best fix for that query?",
+o:[["Add a composite index on jobs(shop_id, created_at).",1,"The database jumps straight to that shop's rows, already sorted by date. 3.4 s becomes a few milliseconds."],
+["Add an index on every column of the table.",0,"Every index slows down each insert and uses disk. Index what your queries actually filter and sort by."],
+["Just add LIMIT 10 to the query.",0,"Without an index the database still scans and sorts all rows before it can return the first 10."],
+["Copy all 18 million jobs into Redis.",0,"Huge memory bill and a second copy to keep in sync, for a problem an index solves."]],
+ln:"An index is a separate sorted structure (usually a B-tree) that points to rows, like the index at the back of a book. Lookups become O(log n) instead of a full table scan.",
+pts:["Composite index order matters: (shop_id, created_at) helps filters on shop_id, not on created_at alone.","Indexes speed up reads but slow down writes and use storage.","Use EXPLAIN to check whether a query really uses the index."],
+one:"Indexes turn full table scans into quick lookups, at some cost to writes."},
+
+{k:5,y:"Year 2 · Jul",w:"Warehouse office, Harbor Row",pl:"office",tm:"night",u:600000,r:4000,c:[1900,100],f:[140,0.1],up:["99.1%","99.6%"],
+al:"Database down 40 minutes",ad:"Disk failure on db-1 at 9:10 PM · Friday jobs lost · primary CPU 92% before the crash",
+d:[["m","Forty minutes dark on a Friday. Couriers standing in the rain with nowhere to go."],["i","Detective Ivy Santos, Solano Bay PD. Your couriers were idling outside closed shops all over town tonight. Anything I should know?"],["m","Our server died, Detective. That's the whole crime."],["a","One database, one disk, and it was at 92% CPU before it died. We need copies that can serve reads and take over if the main one goes."]],
+q:"What should you set up?",
+o:[["Leader-follower replication: the primary takes writes and streams them to read replicas; reads move to replicas, and a replica is promoted if the primary fails.",1,"Copies give both read capacity and a standby ready to take over."],
+["A daily backup to cloud storage.",0,"Backups are essential, but restoring takes hours and loses everything since the last backup. That is recovery, not availability."],
+["Two primaries that both accept writes, with no conflict handling.",0,"The same job could be changed differently on each side. Multi-leader setups need careful conflict resolution."],
+["A bigger, faster disk.",0,"Still one machine. When it fails, you are dark again."]],
+ln:"Replication keeps copies of the same data on several machines. With a single leader, writes go to the primary and flow to followers.",
+pts:["Synchronous replication is safer but slower; asynchronous is fast but replicas lag behind.","Replicas scale reads and give failover, but they do not scale writes.","Other modes: multi-leader (across regions) and leaderless (Dynamo, Cassandra)."],
+one:"Copies of data for read scale and failover; writes still go to one leader."},
+
+{k:8,y:"Year 2 · Aug",w:"Warehouse office, Harbor Row",pl:"office",tm:"day",u:650000,r:4500,c:[140,0.9],f:[150,0.1],up:["99.6%","99.6%"],
+al:"Support tickets +340%",ad:"“I paid but the app says Payment pending” · 212 double payments this week",
+d:[["m","Shops pay, the app says “pending”, so they pay again. Kessler's people are posting screenshots: “NightRun steals your money.”"],["a","Payment is written to the primary. The status screen reads from a replica that's about two seconds behind."],["m","So the screen is telling the truth from two seconds ago?"],["a","Yes. Fine for the shop list. Not fine for someone who just paid."]],
+q:"How do you fix this without sending every read back to the primary?",
+o:[["Read-your-writes consistency: for a short window after a customer writes, send that customer's reads to the primary. Everything else stays on replicas.",1,"The customer always sees their own payment, and replicas still carry most of the read load."],
+["Make every replica synchronous for every write.",0,"Each write would wait for all replicas, so checkout slows down and one slow replica blocks everyone."],
+["Show “Please refresh in 5 seconds”.",0,"Customers will still pay twice. Fix the guarantee, not the message."],
+["Switch replicas off.",0,"You lose all the read capacity you just added."]],
+ln:"A consistency model is the promise a system makes about what a read can return after a write.",
+pts:["Strong (linearizable): every read sees the latest write. Simple to reason about, slower.","Eventual: replicas agree sooner or later. Fast and available.","In between: read-your-writes, monotonic reads, causal. Pick per feature: payments strong, ratings eventual."],
+one:"Pick the guarantee per feature: strong for money, eventual for likes."},
+
+{k:4,y:"Year 3 · Jan",w:"Warehouse office, Harbor Row",pl:"office",tm:"night",u:2000000,r:12000,c:[2100,2.8],f:[160,0.2],up:["99.5%","99.7%"],
+al:"Write capacity maxed",ad:"jobs table 1.1 TB · primary write IOPS at limit · replicas cannot take writes",
+d:[["a","Every district, the Keys, three counties, two million customers. Replicas handle reads fine, but every job is a write, and all writes hit one primary."],["m","And it's already the biggest machine we can rent."],["a","So we split the jobs across several databases. The hard part is choosing how to split."],["m","By district? The Neon Mile is half our jobs."]],
+q:"How do you split job writes across databases?",
+o:[["Shard by hash of customer_id across 4 database clusters, each with its own primary and replicas. A routing layer sends each query to the right shard.",1,"Hashing a high-cardinality key spreads load evenly, and “my deliveries” stays on one shard."],
+["Shard by job month.",0,"All new jobs land on the newest shard, so one database still takes every write. A classic hotspot."],
+["Shard by district.",0,"The Neon Mile alone would be about 45% of the load. Uneven keys make uneven shards."],
+["Add more read replicas.",0,"Replicas copy writes, they do not share them. Write load stays on one primary."]],
+ln:"Sharding (horizontal partitioning) splits rows across independent databases so each holds part of the data and takes part of the writes.",
+pts:["Strategies: range, hash, directory/lookup, and geography.","A good shard key has many distinct values, spreads evenly and matches common queries.","Costs: cross-shard joins and transactions are hard, and resharding moves data."],
+one:"Split data across databases by a well-chosen key to scale writes."},
+
+{k:7,y:"Year 3 · May",w:"Warehouse office, Harbor Row",pl:"office",tm:"eve",u:3000000,r:18000,c:[300,1.2],f:[260,0.1],up:["99.6%","99.7%"],
+al:"Network partition · 6 min",ad:"Fibre on the causeway cut · Keys and mainland data centres isolated · $34,000 of credit spent twice",
+d:[["m","Someone cut the fibre on the causeway. For six minutes the Keys kept taking credit payments, and the balances live on the mainland."],["k","Shame about that cable. Old infrastructure, things break. Maybe sell while the price is still good."],["a","Not a chance. When two sites can't talk, each side chooses: refuse requests, or answer with data that may be wrong."],["m","For browsing shops I'd rather show something than nothing. But money?"]],
+q:"During a partition, what should the wallet service do?",
+o:[["Choose consistency: the side that cannot reach the wallet leader rejects or holds credit payments. Browsing shops stays available.",1,"Money needs CP behaviour. Low-risk features like the shop list can choose AP. The choice is per feature."],
+["Stay available on both sides and fix the balances later.",0,"That is exactly how credit got spent twice. Reconciling money afterwards is painful and costly."],
+["Guarantee consistency, availability and partition tolerance at the same time.",0,"CAP says that while a partition is happening you cannot have both C and A."],
+["Avoid partitions by guarding the cable.",0,"Cables get cut, by people or by storms. Every distributed system sees partitions sooner or later. P is not optional."]],
+ln:"The CAP theorem: when a network partition happens, a distributed system must choose between Consistency (every read sees the latest write) and Availability (every request gets an answer).",
+pts:["CP: refuse rather than be wrong. Banks, inventory, wallets.","AP: answer, possibly stale. Carts, feeds, likes, shop lists.","PACELC adds: even with no partition, you trade latency against consistency."],
+one:"During a partition, choose consistency or availability, per feature."},
+
+{k:10,y:"Year 3 · Oct",w:"Warehouse office · Carnival weekend",pl:"office",tm:"night",u:5000000,r:42000,c:[9200,7.5],f:[310,0.2],up:["99.5%","99.7%"],
+al:"Checkout p95 9.2 s",ad:"Checkout waits on SMS, email, receipt PDF, courier alert and analytics · SMS provider slow",
+d:[["m","Carnival weekend, biggest night we've ever had, and booking a courier takes nine seconds."],["a","Because after saving the job we send an SMS, an email, build a receipt, alert the courier and log analytics, all before replying."],["m","And the SMS company is choking tonight."],["a","So our customers wait on their SMS company. That's backwards."]],
+q:"How should booking work?",
+o:[["Save the job, publish a “JobBooked” event to Kafka and reply. SMS, email, receipt, courier and analytics consumers each process events at their own pace, with retries.",1,"Booking becomes fast, spikes wait in the queue, and a slow SMS provider only delays SMS."],
+["Make all five calls in parallel threads inside the booking request.",0,"Booking still waits for the slowest call, and fails if any one of them fails."],
+["Skip notifications during Carnival.",0,"Couriers would not know about their jobs. That is not a fix."],
+["A cron job that scans the jobs table every minute.",0,"Up to a minute of delay plus heavy repeated queries on the busiest table."]],
+ln:"A message queue lets one part of the system hand off work to another without waiting. Producers write messages; consumers process them later.",
+pts:["Decouples services, absorbs spikes, enables async work and retries (with a dead-letter queue).","Kafka is a distributed log: topics, partitions, consumer groups, and messages can be replayed.","Delivery is usually at-least-once, so consumers must be idempotent."],
+one:"Queues decouple work and absorb spikes; consumers must be idempotent."},
+
+{k:11,y:"Year 4 · Feb",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"day",u:6000000,r:30000,c:[800,4.8],f:[220,0.2],up:["99.6%","99.8%"],
+al:"Deploy #812 rolled back",ad:"Promo-code bug crashed live courier tracking · deploys weekly, 3 hours each",
+d:[["m","Sixty engineers in one codebase. A promo-code change broke courier tracking for an hour."],["a","Everything ships together, so every team waits for every other team."],["m","The new hires want to rewrite everything as fifty microservices by next quarter."],["a","Fifty? We have maybe five parts that truly need their own life."]],
+q:"What's the sensible path?",
+o:[["Extract a few services along clear business lines that need separate scaling and deploys (Jobs, Payments, Dispatch). Keep the rest as a well-structured modular monolith.",1,"You get independent deploys where it matters without paying the full price of a distributed system everywhere."],
+["Rewrite everything as fifty microservices at once.",0,"A big-bang rewrite stalls features for months and turns function calls into network calls everywhere."],
+["Stay a monolith and hire more testers.",0,"Testing helps, but teams are still blocked by one shared deploy."],
+["Give each engineer their own microservice.",0,"Services should follow business boundaries, not headcount."]],
+ln:"A monolith is one deployable application. Microservices split the system into small services, each owning one business capability and its own data, deployed independently.",
+pts:["Monolith: simple to build, test and deploy early on; becomes tangled as teams grow.","Microservices: independent deploys and scaling; cost is network latency, distributed data and much more operations work.","Start with a monolith, split out services when the pain is real."],
+one:"Start monolith; extract services along business boundaries when teams collide."},
+
+{k:12,y:"Year 4 · Apr",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"day",u:7000000,r:35000,c:[1600,2.1],f:[260,0.1],up:["99.7%","99.8%"],
+al:"Old apps crashing",ad:"v2 API renamed fields → old courier apps crash mid-delivery · home screen needs 14 calls · Jobs→Dispatch 4,000 calls/s",
+d:[["a","We renamed price to amount in the API. Every courier still on the old app crashed mid-delivery."],["m","And the shop home screen makes fourteen calls before it shows anything."],["a","Inside, Jobs calls Dispatch four thousand times a second with big JSON payloads."],["m","We need a clear contract for outside and something fast for inside."]],
+q:"Which API design fits?",
+o:[["A versioned REST/JSON API (/v1, /v2) with resource URLs, pagination and an endpoint shaped for the home screen; gRPC with protobuf between internal services.",1,"REST is simple and cacheable for apps and partners; gRPC is fast, typed and streaming-friendly between services."],
+["gRPC everywhere, including browsers and partners.",0,"Browsers need gRPC-Web and a proxy, and partners expect plain HTTP/JSON."],
+["One POST /doEverything endpoint.",0,"No clear resources, no caching, and impossible to version cleanly."],
+["Keep changing fields freely; users will update.",0,"Many never update. Breaking changes need a new version."]],
+ln:"An API is a contract. REST models resources with HTTP verbs (GET, POST, PUT, DELETE) and status codes. gRPC uses protobuf schemas over HTTP/2.",
+pts:["REST: readable, cacheable, works everywhere; version it and never break old clients.","gRPC: compact binary, strict types, streaming; ideal for service-to-service.","Make writes safe to retry: PUT is idempotent; use idempotency keys for POST payments."],
+one:"REST for public clients, gRPC inside; version and never break contracts."},
+
+{k:13,y:"Year 4 · Jun",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"eve",u:7500000,r:38000,c:[400,1.6],f:[230,0.1],up:["99.7%","99.8%"],
+al:"Someone is testing the doors",ad:"Payments service publicly reachable · 9 services check logins 9 different ways · app hardcodes 9 URLs",
+d:[["i","Off the record: Kessler hired people who are very good with keyboards. Your Payments service is reachable from anywhere."],["a","Every service has its own public URL and its own login check. Three of them are slightly wrong."],["m","And the app has nine server addresses baked in."],["a","We need one front door, and a lock on it."]],
+q:"What do you add?",
+o:[["An API gateway as the single entry point: routes each path to the right service, verifies tokens, terminates TLS and logs every call. Services stay private.",1,"One place for cross-cutting rules, and internal services are no longer exposed."],
+["Let each service keep its public URL and fix their login code.",0,"Nine copies of security logic will drift again, and the attack surface stays large."],
+["Put all services behind the CDN.",0,"A CDN caches content; it is not built to authenticate and route dynamic API calls."],
+["Merge everything back into one service.",0,"That undoes the independent deploys you just won."]],
+ln:"An API gateway is the front door for clients. It routes requests to services and applies shared policies in one place.",
+pts:["Jobs: routing, authentication, TLS, rate limits, request shaping, aggregation (backend-for-frontend), logging.","Load balancer vs gateway: an LB spreads load over copies of one service; a gateway routes to different services with policies.","Run it redundantly; it must never be the single point of failure."],
+one:"One front door for routing, auth and policy; services stay private."},
+
+{k:14,y:"Year 4 · Sep",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"night",u:8000000,r:60000,c:[3100,12],f:[210,0.2],up:["99.6%","99.8%"],
+al:"Bot attack",ad:"Login: 48,000 req/min from 300 IPs · NEWRIDER promo redeemed 90,000 times by scripts · real users get 503",
+d:[["m","Someone scripted our NEWRIDER promo. Ninety thousand redemptions in an hour."],["a","And bots are trying passwords on the login page, 48,000 times a minute. Real customers get errors."],["k","Heard your app is having a rough night. My offer still stands."],["a","We can't tell the bots apart by location. We can limit how fast anyone may call."]],
+q:"How do you stop this?",
+o:[["Rate limit at the gateway with a token bucket per user, IP and API key, counters in Redis; return 429 Too Many Requests with Retry-After, with stricter limits on login and promos.",1,"Shared counters make limits consistent across servers, and normal users never notice."],
+["Block all traffic from outside Solano Bay.",0,"You lose real customers in the Keys and the counties, and bots just use local proxies."],
+["Add more servers to absorb it.",0,"You pay for bot traffic and the promo abuse continues."],
+["Count requests in each app server's own memory.",0,"With 40 servers the real limit is 40 times higher, and it changes when servers scale."]],
+ln:"Rate limiting caps how many requests a client may make in a time window, protecting the system from abuse, overload and runaway costs.",
+pts:["Token bucket allows short bursts; leaky bucket smooths traffic.","Fixed window is simple but bursty at edges; sliding window is fairer.","Use a shared store like Redis for counters, and reply 429 with Retry-After."],
+one:"Cap requests per client with shared counters; reply 429 when exceeded."},
+
+{k:15,y:"Year 4 · Dec",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"night",u:9000000,r:45000,c:[2400,3.0],f:[150,0.1],up:["99.7%","99.8%"],
+al:"Cache hit ratio crashed",ad:"Redis cluster grown 8 → 10 nodes · hit ratio 94% → 11% · database CPU 100%",
+d:[["a","I added two Redis nodes for the New Year's Eve rush and the database nearly melted."],["m","More cache made things worse?"],["a","We pick a node with hash(key) % N. N went from 8 to 10, so almost every key now maps to a different node. The cache is effectively empty."],["m","Then every time we grow, we take the database down?"]],
+q:"How should keys be placed on cache nodes?",
+o:[["Consistent hashing: place nodes (with many virtual nodes each) and keys on a hash ring; a key belongs to the next node clockwise. Adding a node moves only about 1/N of keys.",1,"Growth disturbs only a small slice of keys, and virtual nodes keep the load even."],
+["Never add cache nodes again.",0,"Then the cache can never grow with traffic."],
+["Keep hash % N, but warm the cache overnight before changes.",0,"Every resize still reshuffles nearly all keys; you've just scheduled the pain."],
+["Store every key on every node.",0,"Ten times the memory, and every update must touch all nodes."]],
+ln:"Consistent hashing maps both servers and keys onto the same circular hash space, so adding or removing a server only moves the keys next to it.",
+pts:["With hash % N, changing N moves almost all keys.","On a ring, adding a node moves about K/N keys.","Virtual nodes even out load. Used by Dynamo, Cassandra, CDNs and many caches (Redis Cluster uses fixed hash slots for the same goal)."],
+one:"Hash ring: adding a node moves only a small share of keys."},
+
+{k:16,y:"Year 5 · Feb",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"day",u:9500000,r:48000,c:[600,1.8],f:[200,0.1],up:["99.7%","99.8%"],
+al:"Bank deal blocked",ad:"Bank allows calls only from 2 whitelisted IPs · we run 120 pods with changing IPs · TLS certs managed in 9 places",
+d:[["m","The bank will cut our card fees in half, but only if our calls come from two fixed IP addresses."],["a","We have 120 pods, and their addresses change every deploy."],["m","Also, security says our TLS certificates expire in nine different places."],["a","Two different problems, two kinds of proxy."]],
+q:"What do you set up?",
+o:[["A forward (egress) proxy with two fixed IPs that all outbound bank calls go through, and a reverse proxy (Nginx or Envoy) in front of services to handle TLS, compression and caching in one place.",1,"A forward proxy speaks for our clients going out; a reverse proxy speaks for our servers facing in."],
+["Give every pod its own static public IP.",0,"120 IPs to whitelist, and the bank accepts two."],
+["Use a reverse proxy for the outbound bank calls.",0,"A reverse proxy represents servers to incoming clients. Outbound traffic needs a forward proxy."],
+["Put a VPN on every customer's phone.",0,"Customer traffic isn't the issue; our outbound calls are."]],
+ln:"A proxy is a middleman for network traffic. Which side it represents decides its type.",
+pts:["Forward proxy: acts for clients. Hides them, gives a fixed outbound IP, filters and logs egress.","Reverse proxy: acts for servers. Hides them, terminates TLS, balances load, caches, compresses, adds a firewall.","Load balancers and API gateways are specialised reverse proxies."],
+one:"Forward proxy speaks for clients going out; reverse proxy speaks for servers."},
+
+{k:17,y:"Year 5 · May",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"day",u:10000000,r:52000,c:[30000,38],f:[280,0.4],up:["99.6%","99.8%"],
+al:"Whole app down",ad:"Payment provider latency 30 s · every request thread stuck waiting · even the shop list fails",
+d:[["m","Our payment provider is slow, fine. But why is the shop list down?"],["a","Each payment call waits 30 seconds. All our threads are stuck waiting, so nothing else gets served."],["m","One partner having a bad day took down the whole city's deliveries."],["a","We assumed they'd never fail. Everything fails sometimes. You of all people know you always plan the second exit."]],
+q:"How do you make the system survive a failing dependency?",
+o:[["Short timeouts and a circuit breaker on payment calls, retries with exponential backoff and jitter, a separate thread pool (bulkhead) for payments, and a fallback to a second provider or cash on delivery.",1,"Failures stay contained, the app degrades gracefully, and you stop hammering a struggling partner."],
+["Retry every failed call immediately, ten times.",0,"A retry storm multiplies load on an already struggling provider."],
+["Raise the timeout to 120 seconds.",0,"Threads stay stuck even longer, so the outage spreads faster."],
+["Wait for the provider to fix it.",0,"Nobody gets their deliveries while you wait."]],
+ln:"Fault tolerance is designing so that the failure of one part does not bring down the whole system.",
+pts:["Timeouts on every network call; retries with backoff and jitter; idempotent operations.","Circuit breaker: closed → open after repeated failures → half-open to test recovery.","Bulkheads isolate resources; fallbacks degrade gracefully; chaos tests prove it works."],
+one:"Assume failure: timeouts, retries with backoff, breakers, bulkheads, fallbacks."},
+
+{k:18,y:"Year 5 · Aug",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"night",u:11000000,r:55000,c:[null,100],f:[190,0.1],up:["99.62%","99.99%"],
+al:"Hurricane Lena · offline 3 h 10 min",ad:"Storm flooded the Gator Flats data centre · every database primary was there · SLA promised 99.95%",
+d:[["m","Three hours dark in a hurricane, exactly when people needed medicine and water delivered."],["a","Our app servers were spread out, but every database primary sat in one building. When it flooded, we went with it."],["m","The hospitals want a contract. What uptime can we honestly promise?"],["a","99.99% means about 52 minutes down a year. We just used three years' worth in one night."]],
+q:"How do you get to 99.99%?",
+o:[["Run every tier across at least three availability zones, app servers active-active behind the load balancer, databases with automatic failover to a standby in another zone, a warm standby region, and regular failover drills.",1,"No single building, machine or database can take you down, and failover happens in seconds without a human."],
+["Move to bigger servers in the same data centre.",0,"Bigger machines in the same building flood together."],
+["Take backups to another site.",0,"That is disaster recovery: restoring takes hours. High availability needs a live standby."],
+["Promise 100% uptime in the contract.",0,"No real system reaches 100%. Promise what you can measure and deliver."]],
+ln:"High availability means the system stays up despite failures, by removing single points of failure and failing over automatically.",
+pts:["99.9% ≈ 8.8 h down a year; 99.99% ≈ 53 min; 99.999% ≈ 5 min.","Active-active shares live traffic; active-passive keeps a standby ready.","Plan with RTO (how fast you recover) and RPO (how much data you may lose); test failovers."],
+one:"Redundancy across zones plus automatic failover; measure in nines."},
+
+{k:19,y:"Year 5 · Nov",w:"NightRun tower, Downtown Vista",pl:"hq",tm:"eve",u:12000000,r:58000,c:[6000,0.4],f:[240,0.1],up:["99.99%","99.99%"],
+al:"“Checkout is slow sometimes”",ad:"All dashboards green · average latency 210 ms · 40 services, nobody knows where 6 s goes",
+d:[["m","The whole city is posting that checkout sometimes takes six seconds. Our dashboards are all green."],["a","Our dashboards show average CPU and average latency. Averages hide the unlucky 1%."],["m","A checkout touches how many services now?"],["a","Eleven. Without following one request through all of them, we're guessing in the dark."]],
+q:"How do you find out where the 6 seconds go?",
+o:[["Structured logs with a request ID in every line, metrics with p95 and p99 per service and alerts on SLOs, and distributed tracing (OpenTelemetry) that follows each request across services.",1,"A trace showed the promo service making 300 small database calls per checkout. Fixed in a day."],
+["Add print statements and redeploy.",0,"Slow, noisy, and you can't connect lines from eleven services to one request."],
+["Alert only on CPU usage.",0,"CPU can be fine while users suffer. Alert on symptoms users feel: latency, errors."],
+["Watch the average latency chart more closely.",0,"Averages hide the tail. Use percentiles."]],
+ln:"Monitoring tells you that something is wrong. Observability lets you ask why, from the data the system emits.",
+pts:["Three pillars: logs (events), metrics (numbers over time), traces (one request across services).","Track percentiles (p95, p99), not averages; use RED (rate, errors, duration) and USE (utilisation, saturation, errors).","Define SLIs and SLOs, alert on symptoms, and spend error budgets wisely."],
+one:"Logs, metrics and traces let you ask why, not just whether, things break."}
+];
+
+const END={y:"Year 6 · Jan",w:"Rooftop, NightRun tower",pl:"roof",tm:"eve",u:12000000,r:85000,f:[180,0.05],up:["99.99%","99.99%"],
+d:[["m","Five years ago we were two people with a record, a used scooter and $3,100."],["a","Now twelve million customers, the whole coast, and on Carnival night we moved 85,000 jobs a minute without a single alert."],["i","Kessler Group filed for bankruptcy this morning. Thought you'd want to hear it from me."],["m","Thanks, Detective. Need anything delivered? Thirty minutes, anywhere in Solano Bay."],["a","Every outage taught us one idea. Twenty ideas later, the system runs itself. Mostly."]]};
+const TT=["Fresh Out","Never Half-Save","Friday Night Meltdown","Three Servers, One Hero","Island Run","Eighteen Million Rows","The Disk That Died","Paid Twice","Too Many Writes","The Causeway Cable","Carnival Weekend","Deploy 812","Breaking Change","Open Door","The Bot Army","Cache Avalanche","Two Fixed Addresses","The Slow Partner","Hurricane Lena","Ghost in the Checkout"],
+TX=["Cal is three weeks out of prison. Mara has quit the getaway business for good. Between them: $3,100.","Sixty shops trust you. One lost package and the whole strip hears about it.","Kessler's people are telling every bar you're amateurs.","Kessler cuts his courier prices in half to starve you out.","First run to the Keys. Your one investor is watching every number.","A pharmacy chain wants a contract. Their auditors start Monday.","Friday, 9:10 PM. A detective wants to know why your couriers stopped moving.","Four thousand angry emails, and Kessler is quoting every one.","Kessler just bought two rival apps. He's coming for you head-on.","Someone cut the causeway cable. Nobody thinks it was an accident.","Biggest night of the year. Every second costs jobs.","Sixty engineers, one codebase, one bad deploy.","Old phones are crashing in couriers' hands, mid-delivery.","A tip from the detective: someone is testing your doors.","The bots arrive the same night Kessler calls with an offer.","New Year's Eve tomorrow, and the cache just forgot everything.","Half-price card fees, if you can meet the bank's rules.","One partner's bad day is about to become your outage.","A category 3 storm, and the hospitals are watching.","IPO roadshow next month, and “slow sometimes” is trending."];
+L.forEach((l,i)=>{l.t=TT[i];l.x=TX[i]});END.t="Five Years Later";END.x="Twelve million customers. One coastline. One rooftop.";
+
+/* architecture: id,x,y,from,until,[[level,label]...],stack */
+const NODES=[
+["user",16,183,0,99,[[0,"Customers"]]],
+["web",388,183,1,4,[[1,"Web server"],[3,"Web server, 8 vCPU"]]],
+["db",512,140,2,99,[[2,"PostgreSQL"],[6,"Postgres + indexes"],[9,"Postgres: users, menus"]]],
+["app",388,183,4,99,[[4,"App servers ×3"],[12,"Core monolith"]],1],
+["lb",264,183,4,99,[[4,"Load balancer"],[17,"Reverse proxy + LB"]]],
+["cdn",140,40,5,99,[[5,"CDN (photos, maps)"]]],
+["redis",512,40,5,99,[[5,"Redis cache"],[15,"Redis: cache + limits"],[16,"Redis hash ring"]]],
+["rep",636,100,7,99,[[7,"Read replicas ×3"],[8,"Replicas + RYW"]],1],
+["shd",636,183,9,99,[[9,"Job shards ×4"]],1],
+["wal",636,30,10,99,[[10,"Wallet ledger (CP)"]]],
+["kfk",512,270,11,99,[[11,"Kafka events"]]],
+["wrk",636,270,11,99,[[11,"SMS, email, receipts"]],1],
+["svo",388,100,12,99,[[12,"Jobs service"],[13,"Jobs (gRPC)"]]],
+["svp",388,270,12,99,[[12,"Payments service"],[13,"Payments (gRPC)"],[18,"Payments + breaker"]]],
+["gw",140,183,14,99,[[14,"API gateway"],[15,"Gateway + rate limit"]]],
+["egr",512,350,17,99,[[17,"Egress proxy"]]],
+["bank",636,350,17,99,[[17,"Bank partner"]]],
+["reg",264,40,19,99,[[19,"Standby region"]]],
+["obs",264,350,20,99,[[20,"OpenTelemetry"]]]
+];
+const EDGES=[["user","web",0,4],["user","lb",0,14],["user","gw"],["user","cdn"],["gw","lb"],["lb","web"],["lb","app"],["lb","svo"],["lb","svp"],
+["web","db"],["app","db"],["app","redis"],["app","rep",0,99,1],["db","rep",0,99,2],["app","shd",0,12],["svo","shd"],["svo","redis"],["app","wal",0,12],["svp","wal"],
+["app","kfk",0,12],["svo","kfk"],["kfk","wrk"],["svp","egr"],["egr","bank"],["db","reg",0,99,2],["obs","lb",0,99,2],["obs","svp",0,99,2]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAME={a:"Cal",m:"Mara",k:"Kessler",i:"Santos"};
+const PTS=[50,30,15,5];
+const KEY="nightrun-sd-v1";
+let S;
+
+function fresh(){return {lv:-1,ph:"story",ln:0,tried:[],sc:0,stars:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.lv==="number")return v}catch(e){}return null}
+function solved(){if(S.lv<0)return 0;if(S.lv>=L.length)return L.length;return S.lv+(S.ph==="learn"?1:0)}
+function cur(){return S.lv>=L.length?END:L[Math.max(0,S.lv)]}
+
+function order(n,seed){const a=[...Array(n).keys()];let s=seed;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function num(n){if(n==null)return"—";if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M";if(n>=1e3)return(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,"")+"k";return String(n)}
+function ms(v){if(v==null)return"—";return v>=1000?(v/1000).toFixed(1).replace(/\.0$/,"")+" s":v+" ms"}
+
+/* ---------- scene ---------- */
+const SKY={day:["#ff9b54","#ffe0a8"],eve:["#4a1f78","#ff5e7e"],night:["#0b0718","#2c1352"]};
+const WALL={cafe:"#3a2230",flat:"#2e2238",cowork:"#262838",office:"#2b2034",hq:"#1b1223"};
+function palm(x,y,sc,fl,dark){const c=dark?"#0c0614":"#3a1530",k=fl?-1:1;return `<g transform="translate(${x},${y}) scale(${sc*k},${sc})" fill="none" stroke="${c}" stroke-linecap="round"><path d="M0,0 Q8,-70 22,-140" stroke-width="7"/>`+[[-62,-118],[-42,-166],[28,-176],[76,-142],[70,-108]].map(([dx,dy])=>`<path d="M22,-140 Q${22+dx*.5},${-165+(dy+140)*.3} ${22+dx},${dy}" stroke-width="6"/>`).join("")+`<circle cx="20" cy="-136" r="6" fill="${c}"/></g>`}
+const BLD=[[0,38,80],[34,30,112],[60,44,64],[100,26,130],[122,40,92],[158,34,118],[188,48,74],[232,28,140],[256,40,96],[292,40,120]];
+function city(x0,w,y0,night,scale){let s="";const far=night?"#24143f":"#b8607a",near=night?"#170c2b":"#7d3a62";
+ BLD.forEach(([bx,bw,bh],i)=>{const x=x0+bx*scale,ww=bw*scale,h=bh*scale*0.9;if(x>x0+w)return;
+  s+=`<rect x="${x}" y="${y0-h}" width="${ww}" height="${h}" fill="${i%2?near:far}"/>`;
+  if(night){for(let r=y0-h+8;r<y0-6;r+=12)for(let c=x+5;c<x+ww-6;c+=9)if((r*7+c*3+i)%5<2)s+=`<rect x="${c}" y="${r}" width="4" height="5" fill="${["#ffd57a","#ff6fae","#5ef2d8"][(r+c+i)%3]}"/>`}
+  else{for(let r=y0-h+8;r<y0-6;r+=14)s+=`<rect x="${x+4}" y="${r}" width="${ww-8}" height="3" fill="#ffffff" opacity=".25"/>`}});
+ return s}
+function person(x,skin,shirt,fem,talk,glasses){
+ const t=talk?-5:0;let s=`<g transform="translate(${x},${t})">`;
+ if(fem)s+=`<path d="M-25,132 Q-27,98 0,99 Q27,98 25,132 L27,178 Q0,186 -27,178Z" fill="#1f1714"/>`;
+ s+=`<path d="M-40,240 Q-40,170 0,167 Q40,170 40,240Z" fill="${shirt}"/><path d="M-12,168 L0,184 L12,168" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`;
+ s+=`<rect x="-7" y="148" width="14" height="22" rx="4" fill="${skin}"/><ellipse cx="0" cy="130" rx="20" ry="23" fill="${skin}"/>`;
+ s+=`<ellipse cx="-20" cy="132" rx="3.5" ry="6" fill="${skin}"/><ellipse cx="20" cy="132" rx="3.5" ry="6" fill="${skin}"/>`;
+ s+=fem?`<path d="M-21,126 Q-20,104 0,104 Q20,104 21,126 Q12,112 -4,113 Q-14,116 -21,126Z" fill="#1f1714"/><circle cx="0" cy="100" r="9" fill="#1f1714"/>`
+       :`<path d="M-21,128 Q-23,103 0,103 Q23,103 21,128 Q18,113 4,114 Q-12,111 -21,128Z" fill="#1c1917"/><path d="M-15,146 Q0,158 15,146 Q14,152 0,155 Q-14,152 -15,146Z" fill="#1c1917" opacity=".55"/>`;
+ if(fem)s+=`<circle cx="-21" cy="142" r="5" fill="none" stroke="#f3c04a" stroke-width="2"/><circle cx="21" cy="142" r="5" fill="none" stroke="#f3c04a" stroke-width="2"/>`;
+ s+=`<circle cx="-7" cy="131" r="2.2" fill="#1c1917"/><circle cx="7" cy="131" r="2.2" fill="#1c1917"/>`;
+ if(glasses)s+=`<rect x="-14" y="125" width="12" height="10" rx="3" fill="none" stroke="#2a2a2a" stroke-width="1.6"/><rect x="2" y="125" width="12" height="10" rx="3" fill="none" stroke="#2a2a2a" stroke-width="1.6"/><path d="M-2,129 L2,129" stroke="#2a2a2a" stroke-width="1.6"/>`;
+ s+=talk?`<ellipse cx="0" cy="143" rx="4.5" ry="3.2" fill="#5a2a22"/>`:`<path d="M-5,142 Q0,146 5,142" fill="none" stroke="#5a2a22" stroke-width="2" stroke-linecap="round"/>`;
+ if(talk)s+=`<g transform="translate(26,86)"><path d="M0,0 h44 a8,8 0 0 1 8,8 v12 a8,8 0 0 1 -8,8 h-30 l-10,8 v-8 h-4 a8,8 0 0 1 -8,-8 v-12 a8,8 0 0 1 8,-8z" fill="#fff" stroke="#16181d" stroke-width="1.5"/><circle cx="12" cy="14" r="2.5" fill="#16181d"/><circle cx="22" cy="14" r="2.5" fill="#16181d"/><circle cx="32" cy="14" r="2.5" fill="#16181d"/></g>`;
+ return s+"</g>"}
+function laptop(x){return `<g transform="translate(${x},0)"><path d="M-44,236 L-38,192 Q-37,188 -33,188 L33,188 Q37,188 38,192 L44,236Z" fill="#b8bdc3"/><path d="M-38,192 L38,192" stroke="#d7dbe0" stroke-width="2"/><circle cx="0" cy="212" r="6" fill="#ff7a3d"/><rect x="-52" y="234" width="104" height="5" rx="2" fill="#8d939a"/></g>`}
+function cup(x,c){return `<g transform="translate(${x},0)"><path d="M-8,224 L8,224 L6,238 L-6,238Z" fill="${c}"/><path d="M8,227 q7,1 6,6 q-1,4 -7,3" fill="none" stroke="${c}" stroke-width="2"/><path d="M-3,218 q-3,-5 0,-9 M3,218 q-3,-5 0,-9" stroke="#ffffff" stroke-width="1.5" opacity=".6" fill="none"/></g>`}
+function graph(bad){let p="";for(let i=0;i<=20;i++){const x=10+i*8.5;const y=bad?(i>13?20+((i*37)%30):70-((i*13)%14)):60-((i*11)%10);p+=`${x},${y} `}
+ return `<polyline points="${p}" fill="none" stroke="${bad?"#ff6b6b":"#5ad27a"}" stroke-width="2.5" stroke-linejoin="round"/>`}
+function scene(c,spk,bad){
+ const n=c.tm==="night",sk=SKY[c.tm];let s=`<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient><linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a46"/><stop offset="1" stop-color="#7a4f33"/></linearGradient></defs>`;
+ if(c.pl==="roof"){
+  s+=`<rect width="640" height="300" fill="url(#sky)"/><circle cx="520" cy="70" r="26" fill="#ffe3b0" opacity=".9"/>`+city(0,640,236,false,2.05)+palm(40,236,1.1,0,1)+palm(610,236,1.25,1,1);
+  s+=`<rect x="0" y="236" width="640" height="64" fill="#2a1a2e"/><rect x="0" y="230" width="640" height="10" fill="#ff3d8b"/>`;
+  s+=person(230,"#8d5a3b","#1a6b72",0,spk==="a",0)+person(410,"#c68863","#b81d3a",1,spk==="m",0);
+  s+=`<rect x="0" y="240" width="640" height="60" fill="#22142a"/>`+cup(300,"#f3efe8")+cup(340,"#f3efe8");
+  s+=`<path d="M60,238 h520" stroke="#3e302a" stroke-width="2"/></svg>`;return s}
+ s+=`<rect width="640" height="300" fill="${WALL[c.pl]}"/>`;
+ s+=`<rect x="34" y="22" width="342" height="164" rx="4" fill="#0f0816"/><rect x="42" y="30" width="326" height="148" fill="url(#sky)"/>`;
+ if(c.tm!=="night")s+=`<circle cx="${c.tm==="eve"?300:110}" cy="${c.tm==="eve"?150:62}" r="18" fill="#fff6d8" opacity=".9"/>`;else s+=`<circle cx="320" cy="58" r="12" fill="#f4f1ea"/>`;
+ s+=city(42,326,178,n,c.pl==="hq"?1.05:1)+palm(76,178,.8,0,n)+palm(334,178,.62,1,n);
+ s+=`<path d="M205,30 V178 M42,104 H368" stroke="#0f0816" stroke-width="5"/><path d="M34,193 H376" stroke="#ff3d8b" stroke-width="3"/>`;
+ if(c.pl==="cafe"){s+=`<rect x="448" y="34" width="172" height="120" rx="6" fill="#273730" stroke="#8a6a4a" stroke-width="6"/><text x="460" y="66" fill="#f3efe8" font-family="IBM Plex Sans" font-size="15" font-weight="600">The plan</text><text x="460" y="92" fill="#f3efe8" font-family="IBM Plex Sans" font-size="13">anything, anywhere</text><text x="460" y="114" fill="#ffb38a" font-family="IBM Plex Sans" font-size="13">30 min across the bay</text><text x="460" y="136" fill="#f3efe8" font-family="IBM Plex Sans" font-size="13">name: NightRun?</text>`;
+  [120,300,600].forEach(x=>s+=`<path d="M${x},0 V14" stroke="#2a1d16" stroke-width="2"/><path d="M${x-14},26 Q${x},6 ${x+14},26Z" fill="#e0a548"/>`)}
+ else if(c.pl==="flat"){s+=`<rect x="446" y="34" width="176" height="120" rx="4" fill="#fbfbf8" stroke="#b9b2a6" stroke-width="4"/>`+[["app",454,52],["server",500,104],["db",572,52]].map(([t,x,y])=>`<rect x="${x}" y="${y}" width="${t==="db"?42:58}" height="26" rx="4" fill="none" stroke="#1f6f78" stroke-width="2"/><text x="${x+6}" y="${y+18}" font-family="IBM Plex Sans" font-size="12" fill="#1f6f78">${t}</text>`).join("")+`<path d="M496,78 L520,104 M558,104 L582,78" stroke="#d9480f" stroke-width="2"/>`}
+ else{s+=`<rect x="440" y="30" width="184" height="124" rx="6" fill="#20262b"/><rect x="448" y="38" width="168" height="100" rx="2" fill="#0d1117"/><g transform="translate(446,42) scale(.92,1)">${graph(bad)}</g><text x="456" y="132" font-family="IBM Plex Mono" font-size="11" fill="#9aa4ae">p95 latency</text>`;
+  if(bad)s+=`<circle class="blink" cx="602" cy="52" r="6" fill="#ff5050"/>`;
+  s+=`<rect x="524" y="154" width="16" height="12" fill="#20262b"/>`;
+  if(c.pl==="hq")s+=`<text x="44" y="226" font-family="Anton,Impact" font-size="26" fill="#ff3d8b">NIGHTRUN</text>`}
+ if(c.pl==="flat"||c.pl==="office"||c.pl==="hq")s+=`<g transform="translate(594,0)"><path d="M-14,238 L14,238 L10,206 L-10,206Z" fill="#c45d2c"/><path d="M0,206 Q-20,170 -26,150 M0,206 Q4,168 2,140 M0,206 Q20,176 28,156" stroke="#3f7a3b" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+ if(n)s+=`<ellipse cx="320" cy="236" rx="260" ry="30" fill="#ffd57a" opacity=".12"/>`;
+ s+=`<rect x="0" y="244" width="640" height="56" fill="rgba(0,0,0,.18)"/>`;
+ s+=person(230,"#8d5a3b","#1a6b72",0,spk==="a",0)+person(410,"#c68863","#b81d3a",1,spk==="m",0);
+ s+=laptop(230)+laptop(410)+cup(320,c.pl==="cafe"?"#e9e2d4":"#d9480f")+(spk==="k"||spk==="i"?`<g transform="translate(486,0)"><rect x="-9" y="204" width="18" height="32" rx="3" fill="#111"/><rect x="-7" y="207" width="14" height="24" rx="1" fill="${spk==="k"?"#ff5a74":"#ff8a3d"}"/><text x="0" y="196" text-anchor="middle" font-family="Anton,Impact" font-size="13" fill="#fff3e6">${spk==="k"?"KESSLER":"DET. SANTOS"}</text></g>`:"");
+ s+=`<rect x="40" y="238" width="560" height="12" rx="3" fill="url(#dk)"/><rect x="60" y="250" width="12" height="50" fill="#5d3c27"/><rect x="568" y="250" width="12" height="50" fill="#5d3c27"/></svg>`;
+ return s}
+
+/* ---------- architecture ---------- */
+function arch(){
+ const n=solved(),W=112,H=34,vis={};let e="",b="";
+ NODES.forEach(([id,x,y,a,z,labs,stack])=>{if(n>=a&&n<z){let lab=labs[0][1];labs.forEach(([lv,t])=>{if(n>=lv)lab=t});vis[id]={x,y,lab,stack,nw:a===n&&n>0||labs.some(([lv])=>lv===n&&n>0)}}});
+ EDGES.forEach(([f,t,a=0,z=99,d=0])=>{const A=vis[f],B=vis[t];if(!A||!B||n<a||n>=z)return;
+  const ax=A.x+W/2,ay=A.y+H/2,bx=B.x+W/2,by=B.y+H/2,dx=bx-ax,dy=by-ay;
+  const k=Math.min((W/2+3)/Math.abs(dx||1e-9),(H/2+3)/Math.abs(dy||1e-9));
+  e+=`<line x1="${ax+dx*k}" y1="${ay+dy*k}" x2="${bx-dx*k}" y2="${by-dy*k}" stroke="var(--mut)" stroke-width="1.6" ${d?'stroke-dasharray="5 4"':""} marker-end="url(#ar)" opacity=".75"/>`});
+ Object.values(vis).forEach(v=>{const st=v.nw?"var(--or)":"var(--ln)",fl=v.nw?"var(--orb)":"var(--pn)";
+  if(v.stack)b+=`<rect x="${v.x+6}" y="${v.y-6}" width="${W}" height="${H}" rx="8" fill="var(--pn)" stroke="var(--ln)" stroke-width="1.5"/>`;
+  b+=`<rect x="${v.x}" y="${v.y}" width="${W}" height="${H}" rx="8" fill="${fl}" stroke="${st}" stroke-width="${v.nw?2.5:1.5}"/><text x="${v.x+W/2}" y="${v.y+H/2+4}" text-anchor="middle">${esc(v.lab)}</text>`});
+ $("arch").innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--mut)"/></marker></defs>`+e+b}
+
+/* ---------- dashboard ---------- */
+function metrics(){
+ const c=cur(),fx=S.lv>=L.length||(S.lv>=0&&S.ph==="learn"),v=fx?c.f:(c.c||c.f),up=c.up[fx?1:0];
+ const items=[["Customers",num(c.u),""],["Peak req/s",num(c.r),""],["p95 latency",ms(v[0]),v[0]==null?"":v[0]>1000?"bad":fx?"good":""],["Error rate",v[1]==null?"—":v[1]+"%",v[1]==null?"":v[1]>1?"bad":fx?"good":""],["Uptime (year)",up||"—",""]];
+ $("metrics").innerHTML=items.map(([k,val,cl])=>`<div class="mt ${cl}"><span>${k}</span><b>${val}</b></div>`).join("")}
+function checklist(){
+ const n=solved(),done=new Set(L.slice(0,n).map(l=>l.k)),cu=S.lv>=0&&S.lv<L.length&&S.ph!=="learn"?L[S.lv].k:-1;
+ $("check").innerHTML=TOPICS.map((t,i)=>`<li class="${done.has(i)?"on":""} ${cu===i?"cur":""}"><button data-t="${i}" ${done.has(i)?"":"disabled"}><span class="bx"></span>${esc(t)}</button></li>`).join("")}
+function header(){
+ const n=solved();$("prog").innerHTML=L.map((_,i)=>`<i class="${i<n?"d":i===S.lv?"c":""}"></i>`).join("");
+ $("score").textContent=`Score ${S.sc} / 1000`}
+
+/* ---------- panel ---------- */
+function chatHTML(d,upto,an){return `<div class="chat">${d.slice(0,upto).map(([s,t],i)=>`<div class="ln ${s} ${an&&i===upto-1?"nw":""}"><b>${NAME[s]}</b><p>${esc(t)}</p></div>`).join("")}</div>`}
+function panel(){
+ const p=$("panel");
+ if(S.lv<0){const sv=load();
+  p.innerHTML=`<p class="meta">A system design story in 20 chapters</p><h1>Two partners with a past, one city, five years of outages</h1>
+  <p>Solano Bay: neon strips, swamp roads, islands joined by one long causeway. Cal Dupree is a hacker three weeks out of prison. Mara Reyes was the best getaway driver on the coast, and she has gone straight. Together they start NightRun, a courier app that moves anything across the bay in 30 minutes, and walk straight into the territory of Victor Kessler, whose trucks have run this town for twenty years.</p><p>Every chapter the business grows and something breaks, sometimes on its own and sometimes with Kessler's help, while Detective Ivy Santos keeps an eye on both sides. Read the incident, pick the right fix, learn the concept, and watch the architecture grow.</p>
+  <p class="hint">50 points for a first-try answer, fewer for later tries. Progress is saved in this browser.</p><p class="hint">Sound on: there is a soundtrack that tenses up during incidents, effects, and voiced dialogue. Switch any of them off at the top.</p>
+  <div class="row" style="margin-top:14px"><button class="btn" id="go">${sv&&sv.lv>=0?"Continue":"Start the story"}</button>${sv&&sv.lv>=0?'<button class="btn alt" id="rs">Start over</button>':""}</div>`;
+  return}
+ if(S.lv>=L.length){end();return}
+ const c=L[S.lv];let h=`<p class="meta">Chapter ${S.lv+1} of ${L.length} · ${c.y} · ${esc(c.w)}</p><h2>${esc(TOPICS[c.k])}</h2>`;
+ h+=`<div class="inc"><b>${esc(c.al)}</b><p>${esc(c.ad)}</p></div>`;
+ const shown=S.ph==="story"?S.ln+1:c.d.length;h+=chatHTML(c.d,shown,S.ph==="story");
+ if(S.ph==="story"){h+=`<div class="row"><button class="btn" id="nx">${shown<c.d.length?"Next":"Your call"}</button>${shown<c.d.length?'<button class="btn alt" id="sk">Skip to decision</button>':""}</div><p class="hint">Press Enter to continue.</p>`}
+ else{h+=`<p class="q" id="qq">${esc(c.q)}</p><div class="opts">`;
+  order(c.o.length,S.lv*7+3).forEach(i=>{const [t,ok,why]=c.o[i],tr=S.tried.includes(i),cl=tr?(ok?"ok":"no"):"";
+   h+=`<button class="op ${cl}" data-o="${i}" ${tr||S.ph==="learn"?"disabled":""}>${esc(t)}${tr?`<span class="w">${esc(why)}</span>`:""}</button>`});
+  h+="</div>";
+  if(S.ph==="learn"){const st=S.stars[S.lv]||0;
+   h+=`<div class="les" id="les"><span class="tag">Concept unlocked: ${esc(TOPICS[c.k])}</span><p class="stars">${"★".repeat(st)}${"☆".repeat(3-st)} +${PTS[Math.min(S.tried.length-1,3)]} points</p><p>${esc(c.ln)}</p><ul>${c.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <div class="row"><button class="btn" id="nc">${S.lv+1<L.length?"Next chapter":"Five years later"}</button><button class="btn alt" id="sa">See the new architecture</button></div></div>`}}
+ p.innerHTML=h}
+function end(){
+ const p=$("panel"),perfect=S.stars.filter(x=>x===3).length;
+ if(S.ln<END.d.length){p.innerHTML=`<p class="meta">Epilogue · ${END.y} · ${END.w}</p><h2>Legit, stable, unstoppable</h2>`+chatHTML(END.d,S.ln+1,1)+`<div class="row"><button class="btn" id="nx">${S.ln+1<END.d.length?"Next":"See your results"}</button></div>`;return}
+ p.innerHTML=`<p class="meta">Epilogue · ${END.y}</p><h1>NightRun runs the city. You designed it.</h1>
+ <div class="fin"><div class="mt"><span>Your score</span><b>${S.sc} / 1000</b></div><div class="mt"><span>First-try answers</span><b>${perfect} / 20</b></div><div class="mt good"><span>Uptime</span><b>99.99%</b></div><div class="mt"><span>Customers</span><b>12M</b></div></div>
+ <h3>The 20 ideas, in the order NightRun needed them</h3><ol class="rv">${L.map(l=>`<li><b>${esc(TOPICS[l.k])}</b>: ${esc(l.one)}</li>`).join("")}</ol>
+ <div class="row" style="margin-top:16px"><button class="btn" id="rs">Play again</button></div>`}
+
+function render(){
+ const c=cur(),d=c.d,spk=S.lv<0?"m":(S.ph==="story"||S.lv>=L.length)?(d[Math.min(S.ln,d.length-1)]||[])[0]:"";
+ $("scene").innerHTML=scene(S.lv<0?L[0]:c,spk,S.lv>=0&&S.lv<L.length&&S.ph!=="learn"&&c.c&&(c.c[0]>1000||c.c[1]>1));
+ $("scene").setAttribute("aria-label",`${c.w||""}: Cal and Mara at work`);
+ header();metrics();arch();checklist();panel();if(S.lv>=0)save();
+ AU.mode=S.lv>=0&&S.lv<L.length&&S.ph!=="learn"&&isBad(L[S.lv])?"tense":"calm"}
+function isBad(c){return !!(c.c&&(c.c[0]>1000||c.c[1]>1))}
+
+/* ---------- title cards ---------- */
+let tcT=null;
+function poster(){let s=`<defs><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0a36"/><stop offset=".5" stop-color="#c2257a"/><stop offset=".8" stop-color="#ff8a4d"/></linearGradient><linearGradient id="pu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe59a"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs><rect width="1600" height="900" fill="url(#ps)"/><circle cx="800" cy="560" r="250" fill="url(#pu)"/>`;
+ for(let i=0;i<7;i++)s+=`<rect x="540" y="${580+i*26}" width="520" height="${3+i*2.4}" fill="#4a1450" opacity=".6"/>`;
+ let x=-20,i=0;while(x<1620){const w=50+((i*53)%70),h=(x>480&&x<1120?60:110)+((i*97)%(x>480&&x<1120?110:220));s+=`<rect x="${x}" y="${760-h}" width="${w}" height="${h+150}" fill="#160a22"/>`;
+  for(let r=760-h+14;r<748;r+=22)for(let cx=x+8;cx<x+w-10;cx+=16)if((r+cx*3+i)%7<2)s+=`<rect x="${cx}" y="${r}" width="6" height="8" fill="${["#ffd57a","#ff6fae","#5ef2d8"][(r+cx)%3]}" opacity=".85"/>`;x+=w+4;i++}
+ s+=`<rect y="850" width="1600" height="50" fill="#0c0612"/>`+palm(120,900,3.4,0,1)+palm(330,900,2.2,0,1)+palm(1480,900,3.8,1,1)+palm(1290,900,2.4,1,1);return s}
+function showCard(){const end=S.lv>=L.length,c=cur();
+ $("tcn").textContent=end?"Epilogue":`Chapter ${S.lv+1} of ${L.length} · ${TOPICS[c.k]}`;$("tct").textContent=c.t;$("tcm").textContent=`${c.y} · ${c.w}`;$("tcx").textContent=c.x;
+ $("tc").hidden=false;sfx("whoosh");clearTimeout(tcT);tcT=setTimeout(hideCard,5500)}
+function hideCard(){if($("tc").hidden)return;$("tc").hidden=true;clearTimeout(tcT);begin()}
+function begin(){const end=S.lv>=L.length,c=cur();if(S.ph!=="story"&&!end)return;if(end&&S.ln>=END.d.length)return;
+ const bad=!end&&isBad(c);if(bad)sfx("alert");setTimeout(()=>{if($("tc").hidden)say(c.d[S.ln])},bad?1200:250)}
+
+/* ---------- audio: synthesized soundtrack, effects and voices ---------- */
+const AU={c:null,on:{m:true,s:true,v:true},vol:.6,mode:"calm",step:0,nt:0,timer:null,dk:0};
+try{const a=JSON.parse(localStorage.getItem("nightrun-audio"));if(a&&a.on){AU.on=a.on;AU.vol=+a.vol||.6}}catch(e){}
+function asave(){try{localStorage.setItem("nightrun-audio",JSON.stringify({on:AU.on,vol:AU.vol}))}catch(e){}}
+const mf=m=>440*2**((m-69)/12);
+function actx(){
+ if(!AU.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  try{const c=AU.c=new C();AU.out=c.createGain();AU.out.connect(c.destination);AU.mus=c.createGain();AU.mus.connect(AU.out);AU.fx=c.createGain();AU.fx.connect(AU.out);
+   AU.dl=c.createDelay();AU.dl.delayTime.value=.45;AU.fb=c.createGain();AU.fb.gain.value=.3;AU.dl.connect(AU.fb);AU.fb.connect(AU.dl);AU.dl.connect(AU.mus);
+   const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=b;syncA()}catch(e){AU.c=null;return null}}
+ if(AU.c.state==="suspended")AU.c.resume().catch(()=>{});return AU.c}
+function tone(dst,type,f,t,d,v,o={}){const c=AU.c,os=c.createOscillator(),g=c.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);if(o.det)os.detune.value=o.det;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.a||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ let n=os;if(o.lp){const fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.value=o.lp;os.connect(fl);n=fl}
+ n.connect(g);g.connect(dst);if(o.send)g.connect(o.send);os.start(t);os.stop(t+d+.05)}
+function noise(dst,t,d,v,type,f,q=1){const c=AU.c,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;fl.type=type;fl.frequency.setValueAtTime(f,t);fl.Q.value=q;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(dst);s.start(t);s.stop(t+d+.02);return fl}
+const CH=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]],BS=[45,41,48,43],ARP=[0,1,2,1,2,0,1,2];
+function sched(st,t){const bar=Math.floor(st/16)%4,s=st%16,ch=CH[bar],M=AU.mus,tense=AU.mode==="tense";
+ if(s===0)ch.forEach(m=>{tone(M,"sawtooth",mf(m),t,2.3,.03,{a:.5,lp:tense?1400:900,det:-8});tone(M,"sawtooth",mf(m),t,2.3,.03,{a:.5,lp:tense?1400:900,det:8})});
+ if(tense||s%2===0)tone(M,tense?"square":"triangle",mf(ch[ARP[s%8]]+12+(s>=8&&tense?12:0)),t,.14,tense?.035:.05,{lp:2200,send:AU.dl});
+ if(tense){if(s%2===0)tone(M,"sawtooth",mf(BS[bar]),t,.14,.11,{lp:420});
+  if(s%4===0)tone(M,"sine",150,t,.32,.5,{to:42});
+  if(s===4||s===12){noise(M,t,.18,.22,"bandpass",1800);tone(M,"triangle",190,t,.1,.12)}
+  if(s%2===1)noise(M,t,.04,.07,"highpass",7000)}
+ else{if(s===0||s===8)tone(M,"triangle",mf(BS[bar]),t,.9,.1,{lp:500});if(s===0)tone(M,"sine",120,t,.3,.22,{to:45});if(s%4===2)noise(M,t,.04,.03,"highpass",8000)}}
+function startMusic(){if(!actx()||AU.timer)return;AU.nt=AU.c.currentTime+.1;
+ AU.timer=setInterval(()=>{const c=AU.c;if(!c||c.state!=="running")return;if(AU.nt<c.currentTime)AU.nt=c.currentTime+.05;
+  while(AU.nt<c.currentTime+.2){if(AU.on.m)sched(AU.step,AU.nt);AU.step++;AU.nt+=AU.mode==="tense"?.13:.16}},40)}
+function sfx(k,arg){if(!AU.on.s||!actx())return;const t=AU.c.currentTime+.01,F=AU.fx;
+ if(k==="blip"){const b={a:420,m:640,k:300,i:540}[arg]||500;tone(F,"square",b,t,.06,.05,{lp:2000});tone(F,"square",b*1.33,t+.06,.06,.04,{lp:2000})}
+ else if(k==="alert")for(let i=0;i<3;i++){tone(F,"sawtooth",660,t+i*.36,.16,.08,{lp:2500});tone(F,"sawtooth",880,t+i*.36+.18,.16,.08,{lp:2500})}
+ else if(k==="ok")[72,76,79,84].forEach((m,i)=>tone(F,"triangle",mf(m),t+i*.08,.5,.15,{send:AU.dl}));
+ else if(k==="no"){tone(F,"sawtooth",180,t,.35,.13,{to:70,lp:900});tone(F,"square",90,t,.35,.07,{lp:500})}
+ else if(k==="whoosh"){const f=noise(F,t,1.1,.28,"bandpass",300,2);f.frequency.exponentialRampToValueAtTime(4000,t+1);tone(F,"sine",55,t,1.3,.32,{a:.05})}
+ else if(k==="tick")tone(F,"square",1400,t,.03,.03);
+ else if(k==="win")[[57,60,64],[53,57,60,65],[55,59,62,67],[57,61,64,69]].forEach((ch,i)=>ch.forEach(m=>tone(F,"sawtooth",mf(m),t+i*.45,.9,.045,{a:.05,lp:2200})))}
+function voiceFor(s){const vs=speechSynthesis.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang)),ind=en.filter(v=>/US|GB/i.test(v.lang)),pool=ind.length?ind:en;
+ const fem=pool.find(v=>/female|veena|lekha|isha|heera|neerja|samantha|karen|zira|moira|tessa/i.test(v.name)),mal=pool.find(v=>/(^|[^e])male|rishi|ravi|prabhat|daniel|alex|david|aaron|fred/i.test(v.name));
+ return s==="m"||s==="i"?(fem||pool[0]):(mal||pool.find(v=>v!==fem)||pool[0])}
+function speak(s,text){if(!AU.on.v||!("speechSynthesis" in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=voiceFor(s);if(v)u.voice=v;u.pitch={m:1.15,i:1,k:.7}[s]||.9;u.rate=1.03;u.volume=Math.min(1,AU.vol+.35);
+  u.onstart=()=>duck(1);u.onend=u.onerror=()=>duck(0);speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}duck(0)}
+function duck(on){AU.dk=on;syncA()}
+function syncA(){[["m","am"],["s","as"],["v","av"]].forEach(([k,id])=>$(id).setAttribute("aria-pressed",String(!!AU.on[k])));$("vol").value=AU.vol;
+ if(AU.c){const n=AU.c.currentTime;AU.mus.gain.setTargetAtTime(AU.on.m?(AU.dk?.16:.5):0,n,.12);AU.fx.gain.setTargetAtTime(AU.on.s?.8:0,n,.05);AU.out.gain.setTargetAtTime(AU.vol,n,.05)}}
+function setA(k){AU.on[k]=!AU.on[k];asave();if(k==="v"&&!AU.on.v)hush();if(k==="m"&&AU.on.m)startMusic();syncA()}
+$("vol").addEventListener("input",e=>{AU.vol=+e.target.value;asave();syncA()});
+$("tcbg").innerHTML=poster();syncA();
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+
+function smooth(id){const el=$(id);if(!el)return;const r=matchMedia("(prefers-reduced-motion: reduce)").matches;el.scrollIntoView({behavior:r?"auto":"smooth",block:"nearest"})}
+function say(l){if(!l)return;sfx("blip",l[0]);speak(l[0],l[1])}
+function next(){
+ if(S.lv>=L.length){S.ln++;render();if(S.ln<END.d.length)say(END.d[S.ln]);else{hush();sfx("win")}return}
+ const c=L[S.lv];if(S.ph!=="story")return;
+ if(S.ln+1<c.d.length){S.ln++;render();say(c.d[S.ln])}else{hush();sfx("tick");S.ph="decide";render();smooth("qq")}}
+function pick(i){
+ const c=L[S.lv];if(S.ph!=="decide"||S.tried.includes(i))return;S.tried.push(i);
+ if(c.o[i][1]){const w=S.tried.length-1;S.sc+=PTS[Math.min(w,3)];S.stars[S.lv]=Math.max(0,3-w);S.ph="learn";sfx("ok");render();smooth("les")}else{sfx("no");render()}}
+function nextCh(){hush();S.lv++;S.ph="story";S.ln=0;S.tried=[];render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});showCard()}
+
+document.addEventListener("click",e=>{actx();if(e.target.closest("#tc")){hideCard();return}const t=e.target.closest("button");if(!t)return;
+ if(t.id==="go"){const sv=load();S=sv&&sv.lv>=0?sv:{...fresh(),lv:0};if(S.lv<0)S.lv=0;render();startMusic();showCard()}
+ else if(t.id==="rs"){hush();S={...fresh(),lv:0};render();startMusic();showCard()}
+ else if(t.id==="nx")next();
+ else if(t.id==="sk"){hush();S.ph="decide";render();smooth("qq")}
+ else if(t.id==="nc")nextCh();
+ else if(t.id==="sa")smooth("archc");
+ else if(t.dataset.o!=null)pick(+t.dataset.o);
+ else if(t.dataset.t!=null){const l=L.find(x=>x.k===+t.dataset.t);const dl=$("dlg");
+  dl.innerHTML=`<p class="meta">${esc(l.y)} · Chapter ${L.indexOf(l)+1}</p><h2>${esc(TOPICS[l.k])}</h2><p>${esc(l.ln)}</p><ul>${l.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn" id="cl">Close</button>`;
+  dl.showModal()}
+ else if(t.id==="cl")$("dlg").close();
+ else if(t.id==="am"||t.id==="as"||t.id==="av")setA(t.id[1]);});
+document.addEventListener("keydown",e=>{if(!$("tc").hidden&&["Enter"," ","Escape"].includes(e.key)){e.preventDefault();actx();hideCard();return}if(e.key!=="Enter"||e.target.closest("button,dialog"))return;
+ if(S.lv>=0&&(S.ph==="story"||(S.lv>=L.length&&S.ln<END.d.length))){e.preventDefault();next()}});
+
+const st=document.createElement("style");st.textContent=".blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.15}}";document.head.appendChild(st);
+
+function start(d){S=d&&typeof d.lv==="number"?d:fresh();render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
