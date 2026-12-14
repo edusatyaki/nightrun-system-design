@@ -203,6 +203,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tw-grp{display:flex;align-items:center;width:auto;padding-left:10px}.tw-grp img{position:static!important;width:38px;height:38px;margin-left:-10px}
 .tw-grp .ini{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:16px;font-weight:800;border:2px solid #1f1f1f;margin-left:-10px}
 .tm-h em.role{font-style:normal;font-size:13px;color:#9a9aa8;font-weight:600}
+
+.df{margin-top:8px;border:1px solid #2c6e74;border-left:4px solid #2bb3c0;background:#16292c;border-radius:8px;padding:8px 12px}
+.df-h{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#6fe0ea;margin-bottom:4px}
+.df-r{font-size:16px;line-height:1.4;margin:4px 0;color:#d8eef0}.df-r b{color:#fff;margin-right:6px}.df-r b::after{content:" —";color:#6fe0ea;font-weight:400}
+.rx{display:flex;gap:6px;margin-top:6px}.rx span{font-size:14px;background:#33334a;border:1px solid #4a4a66;border-radius:12px;padding:1px 9px;color:#e6e6e6}
+.tm-b.sticker{background:transparent!important;border:none!important;box-shadow:none!important;padding-left:0;padding-right:0}
+.stk{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:4px 10px}
+.se{font-size:64px;line-height:1.05;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.tm.nw .se{animation:stk .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stk{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.sl{font-family:Lexend,sans-serif;font-weight:700;font-size:14px;background:#ffd166;color:#2a1e00;border-radius:10px;padding:2px 10px;transform:rotate(-3deg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -939,6 +950,130 @@ const DEND=[["r","Five years ago this group had 2 members. Now look at us. 🏔�
 ["r","Same as Triund: one step, then the next. Thank you, team. ❤️"]];
 D.forEach((d,i)=>{L[i].d=d;V[i].s=S2[i]});END.d=DEND;
 
+/* Extras per checkpoint: [phase "d"|"s", prefix of an existing line, item].
+   item as array = new message inserted after that line; item as object = merged into that line.
+   Message extras live at index 3: {def:[[term,meaning],...]}, {st:[emoji,label]} (sticker), {re:"😂 3"} (reactions). */
+const ST=(sp,e,t)=>[sp,"",null,{st:[e,t]}];
+const EXTRA=[
+[["d","Two people paid twice",ST("a","🤦‍♂️","WhatsApp chaos")],
+ ["d","Deal! We'll call it",{re:"🎉 2  ❤️ 1"}],
+ ["s","Think of a restaurant",["a","Quick dictionary, so we speak the same language:",null,{def:[["Client","The browser or app in the user's hand. It asks for things."],["Server","A computer that receives requests and sends back answers."],["Database","Where data is stored safely, so it is still there tomorrow."],["DNS","The internet's phone book: turns a name like himalayantreks.in into a server address."]]}]],
+ ["s","Think of a restaurant",["r","So I'm the customer, you're the waiter… who washes the dishes? 🍽️"]],
+ ["s","So I'm the customer",["a","Also me. 🥲 Until we hire someone.",null,{re:"😂 1"}]],
+ ["s","Love it. Buying the domain",ST("a","🚀","Let's gooo")]],
+[["d","Yesterday a UPI payment",{re:"😱 2"}],
+ ["d","That's the worst thing",["a","Also, the spreadsheet has a tab called “final_final_v3_REAL”. 🫠"]],
+ ["d","Also, the spreadsheet",["r","Delete it. Delete it with fire. 🔥🔥",null,{re:"😂 1"}]],
+ ["s","We use a relational database",{def:[["Relational (SQL) database","Stores data in tables with strict rules. Great for money and bookings."]]}],
+ ["s","One table each for trekkers",{def:[["Foreign key","A column that must point to a real row in another table."]]}],
+ ["s","And the big one",{def:[["Transaction","A group of changes saved together as one unit."],["ACID","Atomic (all or nothing), Consistent (always valid), Isolated (no mix-ups), Durable (never lost)."]]}],
+ ["s","NoSQL is great",{def:[["NoSQL","Flexible, non-table databases built for huge, simple data like logs and feeds."]]}],
+ ["s","NoSQL is great",ST("r","🤝","Trust restored")]],
+[["d","The server's brain is completely busy",["r","So basically our server is me during exam week. 😵‍💫",null,{re:"😂 1"}]],
+ ["d","Two guides already asked",ST("a","🔥","Everything is on fire")],
+ ["s","Tonight we scale up",{def:[["Vertical scaling (scale up)","Make one machine bigger: more CPU, more memory."]]}],
+ ["s","Because then any server",{def:[["Stateless server","Remembers nothing between requests, so any server can serve any user."],["Horizontal scaling (scale out)","Add more machines instead of one bigger machine."]]}],
+ ["s","Yes please. I'll write the job post",["r","Job title: “Backend developer. Must love mountains and midnight outages.” 🏔️🌙"]],
+ ["s","Job title:",ST("a","😂","Accurate")]],
+[["d","Welcome Kabir!",ST("k","👋","Hello team")],
+ ["d","We pay for three servers",["k","web-1 is that one friend who does the whole group project. 😅",null,{re:"😂 3"}]],
+ ["s","We put a load balancer in front",{def:[["Load balancer","Like traffic police for servers: spreads incoming requests across many servers."]]}],
+ ["s","The load balancer checks every server",{def:[["Health check","A small “are you alive?” ping sent to each server every few seconds."]]}],
+ ["s","Yes. We just add it to the pool.",["r","A pool party for servers! 🏊‍♂️🎉"]],
+ ["s","A pool party",ST("k","🙄","Riya…")]],
+[["d","But that list hardly changes",["k","We ask the database the same question 5,000 times a minute. It deserves a salary hike. 💸",null,{re:"😂 2"}]],
+ ["s","Two fixes. First, photos",{def:[["CDN","Content Delivery Network: copies of your files kept in many cities, close to users."]]}],
+ ["s","Second: I keep the popular-treks",{def:[["Cache","A fast, temporary copy of data that is read often."],["Redis","An in-memory store. Reading from memory is much faster than from disk."]]}],
+ ["s","Two safety nets",{def:[["TTL (Time To Live)","How long a cached item lives before it expires."],["Cache invalidation","Deleting a cached copy as soon as the real data changes."]]}],
+ ["s","Pages now load",ST("r","⚡","Speeeed")]],
+[["d","Hi all! I already found",["a","Day one?! 😳"]],
+ ["d","Day one?!",["s","Finding bugs is my love language. 💅🐞",null,{re:"😂 2  🐞 1"}]],
+ ["d","That's like reading the whole phone book",{re:"😂 4"}],
+ ["s","We need an index",{def:[["Index","A sorted shortcut the database keeps, like the index of a book, to jump straight to the right rows."]]}],
+ ["s","I'll add a composite index",{def:[["Composite index","One index on two or more columns together, in a fixed order."],["Query plan (EXPLAIN)","The database's plan for how it will find the data."]]}],
+ ["s","Retested: 4 milliseconds",ST("k","🏎️","Zoom zoom")],
+ ["s","Retested: 4 milliseconds",["s","Fine. I'll go find another bug. 😤"]]],
+[["d","So 11 hours of bookings",ST("r","😭","Pain")],
+ ["d","I've spent the whole day",["a","I'm never trusting a single disk again. Not even my laptop's. 💾🙅‍♂️"]],
+ ["s","Hi everyone. I've read",["n","Also, I run on coffee. If production is down, bring coffee. ☕☕☕",null,{re:"☕ 4  😂 2"}]],
+ ["s","The main database, the primary",{def:[["Replication","Keeping live copies of the database on other machines."],["Primary and replica","The primary takes all writes; replicas copy it and serve reads."]]}],
+ ["s","A replica is promoted",{def:[["Failover","Switching to a backup automatically when the main one fails."]]}],
+ ["s","Downtime goes from hours",ST("n","😎","Sleep well tonight")]],
+[["d","At ₹14,000 a booking",["p","One trekker booked FOUR times and asked if he gets a group discount. 😂"]],
+ ["d","One trekker booked FOUR",ST("r","🫠","Melting")],
+ ["d","That's the replicas.",{def:[["Replication lag","The small delay before a replica receives the newest change."]]}],
+ ["s","This is called read-your-writes",{def:[["Read-your-writes consistency","You always see your own changes immediately, even if others see them a moment later."]]}],
+ ["s","Tickets about this dropped",ST("p","🥳","Inbox zero")]],
+[["d","Can't we just buy a bigger database",["v","We could. We could also buy a bigger umbrella for a cyclone. ☂️🌀",null,{re:"😂 3"}]],
+ ["s","We split bookings into 4",{def:[["Sharding","Splitting one big database into smaller ones, each holding part of the data."],["Shard key","The field that decides which shard a row lives in. Here: the trekker's ID."]]}],
+ ["s","We take the trekker's ID",{def:[["Hash function","Turns any input into a number that looks random but is always the same for the same input."]]}],
+ ["s","Yes. And each shard has",["k","Four databases, four times the backups. Neha will need more coffee. ☕"]],
+ ["s","Four databases, four",ST("n","☕","Refill please")]],
+[["d","Uh oh. The Roopkund batch",["r","22 people, 20 sleeping bags. Who's sharing with the yak? 🐃😂"]],
+ ["d","This is the CAP theorem",{def:[["CAP theorem","When the network breaks, a system must choose: Consistency (always correct) or Availability (always answers)."],["Network partition","Parts of the system are running but cannot talk to each other."]]}],
+ ["s","Seats get one leader",{def:[["Leader","The one server allowed to make decisions for some data."]]}],
+ ["s","Tested by cutting the link",ST("s","✂️","I cut the cable (in test!)")],
+ ["s","Tested by cutting the link",["v","Please only cut cables in the test setup, Sneha. 😅",null,{re:"😂 2"}]]],
+[["d","But the trekker only needs to know",["k","Right now it's like waiting for the courier to deliver your thank-you card before you can leave the shop. 📮😂"]],
+ ["s","New design: checkout saves",{def:[["Event","A message that says “something happened”, like SeatBooked."]]}],
+ ["s","A message queue: a reliable",{def:[["Message queue","A waiting line of messages between systems: producers add, consumers take."],["Kafka","A popular, very durable message queue and event log."]]}],
+ ["s","Its messages just wait",{def:[["Dead-letter queue","A side queue for messages that keep failing, so humans can check them."]]}],
+ ["s","Checkout now takes 180",ST("r","🛒💨","Fast checkout")]],
+[["d","Release #812 broke payments",["k","I changed one review emoji and the payment page cried. 😭🙃"]],
+ ["d","Some people say split into 50",["v","And some people say “just rewrite everything”. 🦀",null,{re:"😂 5"}]],
+ ["s","We split slowly",{def:[["Monolith","One big codebase, deployed as one unit."],["Microservice","A small service that owns one business area and its own data, released on its own."]]}],
+ ["s","They stay together as a tidy",{def:[["Modular monolith","One codebase, but split into clean modules with clear boundaries."]]}],
+ ["s","Each team now tests",ST("s","🚢","Ship it")]],
+[["d","Hi all. Rough first day",ST("r","🫂","Welcome to the chaos")],
+ ["d","Many never update.",["p","My uncle still uses the 2019 version. He says it has “better vibes”. 👴📱",null,{re:"😂 4"}]],
+ ["s","Rule one: never break",{def:[["API","The menu of requests other apps can make to our system."],["API versioning","Keep old versions like /v1 working while new ones like /v2 change."]]}],
+ ["s","They switch to gRPC",{def:[["REST","A simple web API style using URLs and JSON. Easy for everyone outside."],["gRPC","A fast way for services to call each other, with a strict, typed contract."]]}],
+ ["s","Old app tested",ST("f","🎯","Nailed it")]],
+[["d","We have 9 services, each",["r","9 doors? My house has 2 and I still lose both keys. 🔑😅"]],
+ ["d","😳 So anyone could post",["d","Someone already did: “10/10, the yak was very professional.” 🐃⭐",null,{re:"😂 6"}]],
+ ["s","We give the system one front door",{def:[["API gateway","The single front door for all requests: checks login, then routes each one to the right service."]]}],
+ ["s","Right. And they move into",{def:[["Private network","Servers that cannot be reached from the internet directly."]]}],
+ ["s","Re-ran the review",ST("d","🔐","Locked")]],
+[["d","Those are bots.",["r","Bots don't even trek! They can't climb! 😤🤖"]],
+ ["d","Bots don't even trek",ST("k","🤖🧗","Bot trying to trek")],
+ ["s","Every user, IP address",{def:[["Rate limiting","Capping how many requests a client can make in a time window."],["Token bucket","Each client gets a bucket of tokens; each request uses one, and the bucket refills slowly."]]}],
+ ["s","Over the limit?",{def:[["HTTP 429","The standard reply that means “Too many requests, slow down”."]]}],
+ ["s","Next early-bird sale",["d","The bots are now emailing us complaints. 😂 Request denied."]]],
+[["d","More cache made things worse",ST("r","🤔","Confused")],
+ ["d","So every time we grow",["n","Basically. Growing pains, but for servers. 😬"]],
+ ["s","We switch to consistent hashing",{def:[["Consistent hashing","Place servers and items on a ring, so adding a server moves only a few items."]]}],
+ ["s","Each server gets about 150",{def:[["Virtual nodes","Many points per server on the ring, so the load spreads evenly."]]}],
+ ["s","Added F: the hit rate",ST("n","🎡","Ring master")]],
+[["d","Problem: their system only accepts",["r","The forest department is stricter than my hostel warden. 😂",null,{re:"😂 3"}]],
+ ["s","Outgoing: all calls to the permit",{def:[["Forward proxy","Sits in front of our servers and makes outgoing calls on their behalf."]]}],
+ ["s","Incoming: a reverse proxy",{def:[["Reverse proxy","Sits in front of our servers and receives incoming traffic for them."]]}],
+ ["s","They registered both IPs",ST("r","🌲📜","Permit approved")]],
+[["d","Our app has a fixed number",["r","So all our staff are stuck in one bank queue and nobody is at the shop. 🏦😩"]],
+ ["s","First, every payment call",{def:[["Timeout","The longest we wait for an answer before giving up."]]}],
+ ["s","Second, a circuit breaker",{def:[["Circuit breaker","Stops calling a failing service for a while, then carefully tests it again."]]}],
+ ["s","Third, payments get their own",{def:[["Bulkhead","Separate pools of workers, so one slow part cannot block the rest."],["Fallback","A simpler backup answer when the main path fails."]]}],
+ ["s","Tested by making payments slow",ST("s","💪","Unbreakable")]],
+[["d","Down for 2 hours 50",ST("r","😵","Dead")],
+ ["d","Down for at most 53",["r","53 minutes a YEAR? I take longer to choose between chai and coffee. ☕🍵",null,{re:"😂 4"}]],
+ ["s","App servers now run in 3",{def:[["Availability zone","A separate data-centre building in the same region, with its own power and network."],["Active-active","All copies serve traffic at the same time."]]}],
+ ["s","We keep a warm standby",{def:[["Disaster recovery","A plan and a backup site to recover if a whole region fails."]]}],
+ ["s","Last drill",ST("n","🧯","Drill passed")]],
+[["d","Averages hide the slow ones",["k","Like saying the class average is 70 when one student got zero. 🙋‍♂️ (It was me.)",null,{re:"😂 5"}]],
+ ["d","Checkout touches 11 services",ST("r","🙈🙉🙊","Not my service")],
+ ["s","Step one: every request",{def:[["Logs","Time-stamped records of what each service did."],["Request ID","A unique ID that follows one request through every service."]]}],
+ ["s","Yes. Step two: metrics",{def:[["Metrics","Numbers over time, like requests per second and error rate."],["p95 / p99","95% or 99% of requests finish within this time."],["SLO","Service Level Objective: the target we promise, like p99 under 1 second."]]}],
+ ["s","Step three: distributed tracing",{def:[["Distributed tracing","A timeline of one request across every service it touched."]]}],
+ ["s","p99 checkout is 900",ST("s","🕵️‍♀️","Case closed")]]
+];
+const EXTRA_END=[["Five years ago",{re:"❤️ 8"}],["Same as Triund",ST("a","🏔️🎉","We made it")]];
+(function(){const put=(arr,pre,it,where)=>{let i=-1;for(let j=arr.length-1;j>=0;j--)if((arr[j][1]||"").startsWith(pre)){i=j;break}
+  if(i<0){console.warn("extra: no line",where,pre);return}
+  if(Array.isArray(it)){let k=i+1;while(k<arr.length&&arr[k]._x)k++;const n=it.slice();n._x=1;arr.splice(k,0,n)}
+  else if(Object.keys(it).length)arr[i][3]=Object.assign(arr[i][3]||{},it)};
+ EXTRA.forEach((xs,c)=>xs.forEach(([ph,pre,it])=>put(ph==="d"?L[c].d:V[c].s,pre,it,c)));
+ EXTRA_END.forEach(([pre,it])=>put(END.d,pre,it,"end"))})();
+function spoken(l){let t=l[1]||"";const x=l[3];if(x&&x.def)t+=(t?" ":"")+x.def.map(([a,b])=>a+": "+b).join(" ");return t}
+
 const KEY="codeexplorer-sd-v1",PTS=[50,30,15,5];
 const AVS={r:"img/riya.jpg",a:"img/arjun.jpg"},MENT=["img/mentor.jpg","img/sir.jpg"];
 const SIDE={cliff:"l",falls:"r",jungle:"l",ridge:"r",sunset:"l",summit:"l",coder:"l"};
@@ -1027,11 +1162,16 @@ function vizPanel(c,end){const v=end?VEND:V[S.lv],T=nowT();let cap,good,dots="";
  return `<section class="vz" aria-label="Live architecture"><div class="vz-hd"><b>Live architecture</b><span class="${good?"ok":S.ph==="solve"?"":"bad"}">${esc(cap)}</span></div><div class="vz-cv">${vizSVG(v,T)}</div>
  <div class="vz-ft"><span class="vz-m ${good?"ok":"bad"}"><i></i>${esc(good?v.m[1]:v.m[0])}</span>${dots?`<span class="vz-st">${dots}</span>`:""}</div></section>`}
 function avHTML(sp){const c=CAST[sp];return c.img?`<img src="${c.img}" alt="">`:`<b class="ini" style="background:${c.c}">${c.n[0]}</b>`}
-function msg(sp,text,time,nw,cont,extra){
+function xtra(x){if(!x)return "";let h="";
+ if(x.def)h+=`<div class="df"><div class="df-h">📘 ${x.def.length>1?"Definitions":"Definition"}</div>${x.def.map(([a,b])=>`<div class="df-r"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`;
+ if(x.re)h+=`<div class="rx">${x.re.split(/\s{2,}/).map(r=>`<span>${esc(r)}</span>`).join("")}</div>`;return h}
+function msg(sp,text,time,nw,cont,extra,x){
  if(sp==="sys")return `<div class="tw-sys${nw?" nw":""}"><span>👥 ${esc(text)}</span></div>`;
- const me=sp==="a",c=CAST[sp];
- return me?`<div class="tm me${nw?" nw":""}"><div class="tm-b"><div class="tm-h"><time>${time}</time></div><p>${esc(text)}</p>${extra||""}</div></div>`
-  :`<div class="tm${nw?" nw":""}${cont?" cont":""}"><span class="tm-av">${cont?"":avHTML(sp)+`<i class="pr"></i>`}</span><div class="tm-b">${cont?"":`<div class="tm-h"><b>${c.n}</b><em class="role">${c.role}</em><time>${time}</time></div>`}<p>${esc(text)}</p>${extra||""}</div></div>`}
+ const me=sp==="a",c=CAST[sp],st=x&&x.st;
+ const body=st?`<div class="stk"><span class="se">${st[0]}</span><span class="sl">${esc(st[1])}</span></div>`:(text?`<p>${esc(text)}</p>`:"");
+ const cls="tm-b"+(st?" sticker":"");
+ return me?`<div class="tm me${nw?" nw":""}"><div class="${cls}"><div class="tm-h"><time>${time}</time></div>${body}${extra||""}${xtra(x)}</div></div>`
+  :`<div class="tm${nw?" nw":""}${cont?" cont":""}"><span class="tm-av">${cont?"":avHTML(sp)+`<i class="pr"></i>`}</span><div class="${cls}">${cont?"":`<div class="tm-h"><b>${c.n}</b><em class="role">${c.role}</em><time>${time}</time></div>`}${body}${extra||""}${xtra(x)}</div></div>`}
 function members(lv){return ["r","a",...Object.keys(JOIN).filter(k=>JOIN[k]<lv||(JOIN[k]===lv&&!(k==="n"&&S.ph!=="solve")))]}
 function chatScreen(c,end){const lv=end?20:S.lv,ph=end?"story":S.ph,v=end?null:V[S.lv],calm=end||c.k===0||c.k===6;
  const top=end?`Summit · ${esc(c.t)}`:`Checkpoint ${S.lv+1} · ${esc(c.t)}`;
@@ -1042,7 +1182,7 @@ function chatScreen(c,end){const lv=end?20:S.lv,ph=end?"story":S.ph,v=end?null:V
  <div class="tw-msgs" id="msgs"><div class="tw-day"><span>${esc(c.y)}</span></div>`;
  if(c.al&&lv>0)h+=`<div class="tm bot"><span class="tm-av bot${calm?" calm":""}">${calm?"✓":"!"}</span><div class="tm-b"><div class="tm-h"><b>HimalayanTreks Monitor</b><em>APP</em><time>${clock(lv,0)}</time></div><div class="tm-card${calm?" calm":""}"><b>${calm?"Update":"Alert"}</b>${esc(c.al)}</div></div></div>`;
  const dl=ph==="story"?S.ln:c.d.length-1;let prev="";
- c.d.slice(0,dl+1).forEach((l,i)=>{h+=msg(l[0],l[1],clock(lv,i+1),ph==="story"&&i===S.ln,prev===l[0]);prev=l[0]==="sys"?"":l[0]});
+ c.d.slice(0,dl+1).forEach((l,i)=>{h+=msg(l[0],l[1],clock(lv,i+1),ph==="story"&&i===S.ln,prev===l[0],"",l[3]);prev=l[0]==="sys"?"":l[0]});
  let next=null;
  if(ph==="story"&&S.ln+1<c.d.length)next=c.d[S.ln+1][0];
  if(!end&&(ph==="decide"||ph==="solve")){const t=clock(lv,c.d.length+1);
@@ -1051,7 +1191,7 @@ function chatScreen(c,end){const lv=end?20:S.lv,ph=end?"story":S.ph,v=end?null:V
    curOrder.map((oi,n)=>{const o=c.o[oi],bad=S.tried.includes(oi);return `<button class="po${bad?" bad":""}" data-o="${oi}"${bad?" disabled":""}><span class="pn">${n+1}</span><span>${esc(o[0])}${bad?`<span class="why">✗ ${esc(o[2])}</span>`:""}</span></button>`}).join("")+`</div></div></div>`;prev="r"}
   else{const ok=c.o.find(o=>o[1]);
    h+=`<div class="tm"><span class="tm-av"><img src="${AVS.r}" alt=""><i class="pr"></i></span><div class="tm-b poll"><div class="tm-h"><b>Riya</b><time>${t}</time></div><div class="pl-h">📊 Poll · ${esc(TOPICS[c.k])}</div><p class="pl-q">${esc(c.q)}</p><div class="pl-win">✓ ${esc(ok[0])}</div></div></div>`;prev="r";
-   v.s.slice(0,S.ln+1).forEach((l,i)=>{h+=msg(l[0],l[1],clock(lv,c.d.length+2+i),i===S.ln,prev===l[0]);prev=l[0]});
+   v.s.slice(0,S.ln+1).forEach((l,i)=>{h+=msg(l[0],l[1],clock(lv,c.d.length+2+i),i===S.ln,prev===l[0],"",l[3]);prev=l[0]});
    if(S.ln+1<v.s.length)next=v.s[S.ln+1][0]}}
  if(end&&S.ln+1<c.d.length)next=c.d[S.ln+1][0];
  let btn;
@@ -1076,7 +1216,7 @@ function shadeFor(){const sh=$("shade");sh.className="shade "+(S.lv<0?"l":"full"
 let AUTO=false,autoT,autoWait=false;
 function autoGo(){clearTimeout(autoT);if(!AUTO||!$("tc").hidden)return;let l=null;
  if(S.lv>=L.length){if(S.ln<END.d.length-1)l=END.d[S.ln]}else if(S.ph==="story")l=L[S.lv].d[S.ln];else if(S.ph==="solve")l=V[S.lv].s[S.ln];
- if(!l){if(S.lv<L.length&&S.ph==="decide")return;AUTO=false;return}if(AU.on.v&&l[0]!=="sys"){autoWait=true;autoT=setTimeout(()=>{if(AUTO){autoWait=false;next()}},4000+l[1].length*90)}else{autoWait=false;autoT=setTimeout(()=>{if(AUTO)next()},Math.min(7500,1500+l[1].length*42))}}
+ if(!l){if(S.lv<L.length&&S.ph==="decide")return;AUTO=false;return}const sp=spoken(l);if(AU.on.v&&l[0]!=="sys"&&sp){autoWait=true;autoT=setTimeout(()=>{if(AUTO){autoWait=false;next()}},4000+sp.length*90)}else{autoWait=false;autoT=setTimeout(()=>{if(AUTO)next()},Math.min(11000,1700+sp.length*45))}}
 function render(){const m=$("main");
  if(S.lv<0){setBg("cliff");m.innerHTML=intro()}
  else if(S.lv>=L.length){setBg(S.ln>=END.d.length?"cliff":END.bg);m.innerHTML=S.ln>=END.d.length?results():chatScreen(END,true)}
@@ -1158,7 +1298,7 @@ function setA(k){AU.on[k]=!AU.on[k];asave();if(k==="v"&&!AU.on.v)hush();if(k==="
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 
 /* ---------- flow ---------- */
-function say(l){if(!l)return;sfx("blip",l[0]);if(l[0]!=="sys")speak(l[0],l[1])}
+function say(l){if(!l)return;sfx("blip",l[0]);const t=spoken(l);if(l[0]!=="sys"&&t)speak(l[0],t)}
 function next(){
  if(S.lv>=L.length){if(S.ln+1<END.d.length){S.ln++;render();say(END.d[S.ln])}else finish();return}
  const c=L[S.lv],v=V[S.lv];
