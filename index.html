@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Code Explorer: System Design Trail</title>
-<meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 20 system design concepts over five years.">
+<meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 28 system design concepts over five years.">
 <meta name="claude:search" content="system design game, code explorer, satyaki das, trekking startup, client-server, scaling, load balancing, caching, sharding, replication, CAP, kafka, microservices, api gateway, rate limiting, consistent hashing, proxies, fault tolerance, high availability, observability">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -108,11 +108,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #dlg h2{font-family:Lexend;font-weight:600;margin:0 0 10px;font-size:38px}
 .map{position:relative;height:540px;border-radius:30px;overflow:hidden;background:#123 center/cover}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
-.mp{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;text-align:center;width:150px}
-.mp .pin{display:block;margin:0 auto}.mp span{display:block;font-size:16px;font-weight:800;line-height:1.15;background:rgba(10,12,16,.8);border-radius:12px;padding:4px 8px;margin-top:2px}
+.mp{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;text-align:center;width:138px}
+.mp .pin{display:block;margin:0 auto}.mp span{display:block;font-size:14px;font-weight:800;line-height:1.15;background:rgba(10,12,16,.8);border-radius:12px;padding:4px 8px;margin-top:2px}
 .mp:disabled{cursor:default;opacity:.65}
 .mp:not(:disabled):hover span{background:var(--dot);color:#111}
-.res{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:18px}
+.res{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:15px}
 .res div{background:rgba(255,255,255,.07);border-radius:16px;padding:10px 14px;font-weight:700;line-height:1.25}
 #rot{display:none;position:fixed;inset:0;z-index:9;background:#0d1114;place-items:center;text-align:center;padding:30px;font-size:18px}
 @media (orientation:portrait) and (max-width:700px){body:not(.anyway) #rot{display:grid}}
@@ -214,6 +214,31 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tm.nw .se{animation:stk .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes stk{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
 .sl{font-family:Lexend,sans-serif;font-weight:700;font-size:14px;background:#ffd166;color:#2a1e00;border-radius:10px;padding:2px 10px;transform:rotate(-3deg)}
+
+.tw-rail button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 0;width:100%;border-left:3px solid transparent}
+.tw-rail button:hover{background:#2a2a2a}.tw-rail button.on{color:#a6a9ff;border-left-color:#7f85f5}
+.tw-tabs button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 0 8px;border-bottom:3px solid transparent}
+.tw-tabs button.on{color:#fff;border-bottom-color:#7f85f5;font-weight:700}.tw-tabs button:hover{color:#fff}
+.tw-pane{padding:14px 22px!important}
+.pn-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}.pn-h b{display:block;font-size:22px;font-family:Lexend,sans-serif}.pn-h small{color:#a0a0b0;font-size:14px}
+.pn-back{background:#33334a;border:1px solid #4a4a66;color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.pn-sub{margin:14px 0 8px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#a0a0b0}
+.pn-note{margin-top:12px;padding:10px 14px;border-radius:8px;background:#2a2a36;color:#c8caff;font-size:15px}
+.pa,.fr{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#262630;border:1px solid #33333f;border-radius:8px;padding:9px 12px;margin-bottom:7px;color:#e6e6e6;font:inherit;cursor:pointer}
+.pa:hover,.fr:hover{border-color:#7f85f5}.pa i,.fr i{font-style:normal;font-size:24px;line-height:1.1}
+.pa b,.fr b{display:block;font-size:16px}.pa small,.fr small{display:block;color:#a0a0b0;font-size:14px;margin-top:2px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tc{display:flex;gap:12px;align-items:center;background:#262630;border:1px solid #33333f;border-radius:10px;padding:10px 12px}
+.tc .tm-av{position:relative;flex:none}.tc b{display:block;font-size:17px}.tc em{display:block;font-style:normal;color:#a6a9ff;font-size:14px;font-weight:700}.tc small{display:block;color:#a0a0b0;font-size:13px}
+.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cy h4{margin:0 0 6px;font-size:15px;color:#a6a9ff}
+.ce{display:block;width:100%;text-align:left;border:1px solid #3a3a48;border-left:4px solid #555;background:#23232e;border-radius:6px;padding:6px 8px;margin-bottom:6px;color:#ddd;font:inherit;cursor:pointer}
+.ce small{display:block;font-size:12px;color:#a0a0b0}.ce b{display:block;font-size:13.5px;line-height:1.25}.ce span{display:block;font-size:12px;color:#9fd8ff}
+.ce.done{border-left-color:#3ccf6e}.ce.done:hover{border-color:#3ccf6e}.ce.now{border-left-color:#ffd166;background:#2f2b1e;cursor:default}.ce.later{opacity:.45;cursor:default}
+.gl{width:100%;border-collapse:collapse;font-size:15px}.gl th{text-align:left;color:#a6a9ff;padding:6px 8px;border-bottom:1px solid #3a3a48}.gl td{padding:6px 8px;border-bottom:1px solid #2c2c36;vertical-align:top}.gl td:first-child{font-weight:700;width:34%}
+.fv{background:#f7f7f9;color:#1d1d24;border-radius:8px;padding:18px 22px}.fv h3{margin:0 0 6px;font-family:Lexend,sans-serif}.fv p{font-size:16px;line-height:1.45}
+.fv .bul span{color:#1d1d24}.fv-dg{background:#1d2129;border-radius:8px;padding:6px;margin:10px 0;text-align:center}.fv-dg svg{height:200px;width:auto;max-width:100%}.fv .note{color:#1d1d24}.fv .df{background:#e7f6f7;border-color:#7cc9d0}.fv .df-h{color:#11707a}.fv .df-r{color:#1d1d24}.fv .df-r b{color:#000}
+.ir{display:flex;gap:12px;align-items:flex-start;background:#262630;border:1px solid #33333f;border-radius:8px;padding:9px 12px;margin-bottom:7px}
+.ir b{display:block;font-size:16px}.ir small{display:block;font-size:14px;color:#d0d0da}.ir em{display:block;font-style:normal;font-size:13px;color:#a0a0b0}
+.ib{flex:none;font-size:12px;font-weight:800;border-radius:10px;padding:2px 9px;margin-top:2px}.ir.ok .ib{background:#1d3325;color:#8fe8ab}.ir.open .ib{background:#3a1d22;color:#ff9b9b}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1074,7 +1099,262 @@ const EXTRA_END=[["Five years ago",{re:"❤️ 8"}],["Same as Triund",ST("a","�
  EXTRA_END.forEach(([pre,it])=>put(END.d,pre,it,"end"))})();
 function spoken(l){let t=l[1]||"";const x=l[3];if(x&&x.def)t+=(t?" ":"")+x.def.map(([a,b])=>a+": "+b).join(" ");return t}
 
-const KEY="codeexplorer-sd-v1",PTS=[50,30,15,5];
+/* ---------- 8 more checkpoints (Hello Interview gaps) + extra definitions ---------- */
+const DF=(...p)=>({def:p});
+TOPICS.push("Blob Storage (S3)","Search (Elasticsearch)","Contention & Locks","Long-Running Tasks","Real-time Updates (WebSockets)","Proximity Search (Geo)","Multi-Step Workflows (Sagas)","Event Streams & Event Sourcing");
+const NEW=[
+{L:{k:20,y:"Year 2 · Oct",bg:"summit",t:"The Yak Video",w:"Kedarkantha base camp",u:900000,al:"Web disks 92% full · uploads timing out · 38 GB of trek videos this week",
+d:[["r","Trekkers love the new feature: upload your trek photos and videos to the trip page! 📸"],
+["k","A little too much. Each video is 200 to 800 MB, and every upload goes through our web servers."],
+["n","Web server disks are 92% full. And while a big upload runs, that worker can't serve anyone else."],
+["p","People on mountain 4G say the upload fails at 90% and starts again from zero. 😩"],
+["r","Someone uploaded a 40-minute video of a yak eating grass."],["p","",null,{st:["🐃","Viral yak"]}],
+["a","Big files should not live on app servers or inside the database. So where should they go?"]],
+q:"Where should trek photos and videos be stored, and how should they get there?",
+o:[["Store files in blob storage like S3. The server gives the phone a presigned URL, the phone uploads directly in chunks, and only the file's key and details go in the database.",1,"Big files never touch app servers, uploads can resume, and the database stays small and fast."],
+["Save videos inside PostgreSQL as binary columns.",0,"Databases are built for small rows. Huge files make backups, replicas and queries slow and expensive."],
+["Buy bigger disks for every web server.",0,"Files get stuck on one server, the others can't see them, and uploads still block app workers."],
+["Email the videos to the guide.",0,"Not durable, not shareable, and email size limits are tiny."]],
+ln:"Blob (object) storage, like Amazon S3 or Google Cloud Storage, keeps big files (images, videos, documents) cheaply and durably. Each file is an object with a key, fetched by URL.",
+pts:["Keep the file in blob storage and only its metadata (owner, key, size) in the database.","Presigned URLs let clients upload or download directly, so big files never pass through app servers.","Multipart (chunked) uploads let a failed upload resume; serve popular files through a CDN."],
+note:"Big files go to blob storage, metadata to the database, uploads via presigned URLs.",dg:{t:"chain",n:["Phone","Presigned\nURL","Blob\nstorage","CDN"]}},
+V:{m:["Disks 92% full · uploads fail at 90%","Direct, resumable uploads · disks fine"],
+s:[["a","We move every file to blob storage, like Amazon S3. It's built for huge files: cheap, almost unlimited, and it keeps several copies safe.","Add blob storage",DF(["Blob storage","Storage for big files (photos, videos, PDFs). Each file is an object with a key, fetched by URL."])],
+["r","So it's a giant locker room, and every file gets its own locker key? 🔑"],["a","Exactly."],
+["k","Upload flow: the phone asks our server for permission. The server signs a presigned URL valid for 15 minutes, and the phone uploads straight to S3.","Presigned URL, direct upload",DF(["Presigned URL","A temporary signed link that lets a client upload or download one file directly, without our servers in the middle."])],
+["n","So our servers never touch the 800 MB. My disks can finally breathe. 😮‍💨",null,{re:"😂 2"}],
+["k","The file goes up in 10 MB chunks. If the network drops at 90%, only the last chunk is sent again.",null,DF(["Multipart upload","Uploading a big file in small pieces, so a failure only repeats one piece."])],
+["p","Mountain 4G users are going to cry happy tears. 🥲"],
+["k","In PostgreSQL we save only the file's key, owner, trek and size. Small rows, fast queries.","Metadata in the database"],
+["a","And popular videos are served through our CDN, close to the viewers.","Serve through a CDN"],
+["s","Uploaded a 700 MB video on hotel Wi-Fi, pulled the cable at 80%, plugged it back in: it resumed. ✅"],
+["r","",null,{st:["🐃🎬","Yak video, now in HD"]}]],
+n:[["ph","Trekker's\nphone","0","2","u"],["w","App server","1.6","1","s"],["dk","Web disk\n92% full","1.6","2.4","x","","s1","s1"],["db","PostgreSQL","3","1","d"],
+["bl","Blob storage\n(S3)","3","3.2","d","s0"],["cdn","CDN","1.6","4.4","i","s3"],["vw","Other\ntrekkers","0","4.4","u","s3"]],
+e:[["ph","w","upload 800 MB","","s1","s1"],["w","dk","","","s1","s1"],["ph","w","1. get URL","s1"],["ph","bl","2. upload chunks","s1"],["w","db","file key + size","s2"],["bl","cdn","","s3"],["cdn","vw","watch","s3"]]}},
+
+{L:{k:21,y:"Year 3 · Jan",bg:"coder",t:"Hamta or Hampta?",w:"Arjun's room, Bengaluru",u:1300000,al:"Search p95 6.2 s · 31% of searches return 0 results · DB CPU 85% from LIKE queries",
+d:[["p","Support again 🙈 People search “hamta pass” and get zero results. The trek is called “Hampta Pass”."],
+["s","I tested more: “kedarkanta”, “valley of flower”, “treks with snow in december”. All zero results. 🫥"],
+["k","Our search is SQL: WHERE name LIKE '%hampta%' over 40,000 treks and 2 million reviews. It's slow, and it only finds exact spellings."],
+["r","So if you spell it wrong, we pretend the trek doesn't exist? 😅",null,{re:"😂 3"}],
+["n","And every search scans the table. The database is at 85% CPU just from searching."],
+["v","Searching text well is a different job from storing bookings. We need a tool built for it."]],
+q:"How should HimalayanTreks search treks and reviews, with typos, ranking and filters?",
+o:[["Add a search engine like Elasticsearch with an inverted index. Copy trek and review changes into it, and use it for fuzzy, ranked search with filters.",1,"Inverted indexes find words instantly, handle typos and ranking, and take search load off the main database."],
+["Add more LIKE queries for every common misspelling.",0,"You can never list every typo, and each LIKE '%…%' still scans the whole table."],
+["Put a normal B-tree index on the name column.",0,"A B-tree helps exact or prefix matches, not words in the middle of text, and not typos."],
+["Load all 40,000 treks into the phone and search there.",0,"Slow downloads, stale data, and the reviews alone are millions of rows."]],
+ln:"A search engine like Elasticsearch builds an inverted index: a map from each word to the documents that contain it. It supports full-text search, typo tolerance (fuzzy matching), ranking and filters.",
+pts:["Text is split into words (tokenized) and cut to roots (stemmed), so trek, treks and trekking match.","The main database stays the source of truth; changes flow to the search index (often by change data capture) with a short delay.","For smaller data, PostgreSQL full-text (GIN) indexes may be enough."],
+note:"Use an inverted index (Elasticsearch) for full-text, fuzzy and ranked search.",dg:{t:"fan",n:["Inverted\nindex","hampta →\n12, 88","pass →\n12, 40","snow →\n7, 88"]}},
+V:{m:["31% of searches: 0 results · p95 6.2 s","Typo-proof search · p95 80 ms"],
+s:[["v","We add Elasticsearch, a search engine. Its secret is the inverted index.","Add a search engine",DF(["Inverted index","A map from every word to the list of documents that contain it, like the index at the back of a book."])],
+["r","Wait, didn't we already learn indexes? 🤔"],
+["k","Different kind! A database index sorts whole values. An inverted index breaks text into words: “hampta”, “pass”, “snow”, and each word points to the treks that mention it."],
+["k","Whenever a trek or review changes in PostgreSQL, the change is streamed into Elasticsearch within a second or two.","Sync changes from the database",DF(["Change data capture (CDC)","Reading a database's change log and sending every insert, update and delete to another system."])],
+["n","So PostgreSQL stays the boss, and Elasticsearch is the fast librarian. 📚"],
+["k","All search requests now go to Elasticsearch, not to PostgreSQL.","Search goes to Elasticsearch"],
+["v","Then fuzzy matching and ranking. “hamta” is one letter away from “hampta”, so it still matches, and popular treks rank higher.","Fuzzy + ranked results",DF(["Fuzzy matching","Finding words close to what was typed, allowing small spelling mistakes."],["Stemming","Cutting words to their root, so trek, treks and trekking match."])],
+["s","Tested 50 misspellings, including “kedarkanta”. 48 found the right trek. ✅"],
+["s","The other 2 were my cat walking on the keyboard. 🐈⌨️",null,{re:"😂 4"}],
+["p","",null,{st:["🔍✨","Found it!"]}]],
+n:[["u","Trekker","0","2","u"],["app","App servers","1.5","2","s"],["db","PostgreSQL","3","2","d","","","s1"],["es","Elasticsearch\n(inverted index)","1.5","4","d","s0"],
+["cdc","Change stream\n(CDC)","3","4","q","s1"],["res","Hampta Pass\n⭐ 4.8 · top hit","0","4","x","s3"]],
+e:[["u","app","search “hamta”"],["app","db","LIKE '%…%'","","s2","s2"],["db","cdc","changes","s1"],["cdc","es","sync","s1"],["app","es","fuzzy query","s2"],["es","res","ranked","s3"]]}},
+
+{L:{k:22,y:"Year 3 · Jun",bg:"sunset",t:"The Last Seat",w:"A rented office, Dehradun",u:2600000,al:"Valley of Flowers batch · 18 seats · 19 confirmed bookings · two payments at 10:00:00.041",
+d:[["p","Weird one. Valley of Flowers had 18 seats. We confirmed 19 bookings. And no network problems this time."],
+["k","Found it. Two trekkers clicked “Book” at the exact same millisecond for the last seat."],
+["k","Both requests read “1 seat left”. Both said “great!”, and both saved a booking."],
+["r","So two people grabbed the same chair at the same time, and we let both sit? 🪑🪑",null,{re:"😂 2"}],
+["v","A classic race condition. And on flash-sale days, thousands click at once."],
+["s","I can repeat it every time with a script that sends 2 requests together. 🐞🐞"]],
+q:"How do we make sure two trekkers can never book the same last seat?",
+o:[["Make “check seats and book” atomic: one transaction that locks the batch row (or a conditional update like seats = seats − 1 WHERE seats > 0), plus a short seat hold while the trekker pays.",1,"Only one request can win the last seat; the other sees “sold out” instead of a double booking."],
+["Check the seat count twice before saving.",0,"Both requests can pass both checks. Checking more often doesn't stop the race."],
+["Wait 2 seconds before saving each booking.",0,"It makes the window bigger, slows everyone, and both can still win."],
+["Fix overbooking later by cancelling the second person.",0,"Angry trekkers, refunds and broken trust. Prevent it instead of cleaning up."]],
+ln:"Contention happens when many requests try to change the same thing at once. Without protection they read the same old value and overwrite each other: a race condition.",
+pts:["Pessimistic locking: lock the row (SELECT … FOR UPDATE) so others wait their turn.","Optimistic locking: save only if the version hasn't changed, otherwise retry.","Across many servers, use a distributed lock (for example in Redis) that expires, like a 10-minute seat hold."],
+note:"Make check-and-update atomic with locks or conditional updates; use expiring holds for reservations.",dg:{t:"chain",n:["Request A","Lock\nseat row","seats − 1","Request B\nwaits"]}},
+V:{m:["19 bookings for 18 seats","Exactly 18 · 0 double bookings"],
+s:[["v","First, let's see the race. Both requests read “1 seat left” before either one writes.","Find the race",DF(["Race condition","When the result depends on which request happens to run first."])],
+["r","Like two people booking the same auto-rickshaw at the same time. 🛺"],
+["k","Fix one: “check and book” become one transaction. We lock the batch row with SELECT … FOR UPDATE, so the second request waits until the first one finishes.","Lock the row in a transaction",DF(["Pessimistic lock","Lock the data first, so others must wait."],["Optimistic lock","Don't lock; save only if the version hasn't changed, otherwise retry."])],
+["v","For a simple counter there's an even shorter way: UPDATE batches SET seats = seats − 1 WHERE seats > 0. The database does it in one atomic step."],
+["n","Fix two: when you pick a seat, we hold it for you in Redis for 10 minutes while you pay. If you don't pay, the hold expires.","Seat hold while paying",DF(["Distributed lock","A lock kept in a shared place (like Redis) that all servers respect. It must expire, so a crashed server can't hold it forever."])],
+["p","Like keeping your towel on a pool chair, except the towel vanishes after 10 minutes. 🏖️",null,{re:"😂 3"}],
+["k","And the request that loses gets a friendly “Sorry, this batch just sold out”, with the next batch's dates.","The loser sees “sold out”"],
+["s","Fired 1,000 requests at the last seat at the same moment. Exactly 1 booking. ✅"],
+["s","",null,{st:["🥇","Only one winner"]}]],
+n:[["A","Trekker A","0","1","u"],["B","Trekker B","0","3.4","u"],["app","Booking\nservice","1.5","2.2","s"],["db","Batch row\nseats_left = 1","3","2.2","d","","","s1"],
+["race","Race! both\nread 1 seat","1.5","0.6","x","s0","s1","s1"],["lock","Row lock\n(FOR UPDATE)","3","0.6","i","s1"],["hold","Redis seat hold\n10 min","3","3.8","q","s2"],["so","B: “sold out”\n+ next dates","1.5","4.4","x","s3"]],
+e:[["A","app","book!"],["B","app","book!"],["app","db","read seats"],["app","lock","","s1"],["app","hold","hold seat","s2"],["app","so","","s3"]]}},
+
+{L:{k:23,y:"Year 3 · Jul",bg:"falls",t:"The Four-Minute Button",w:"Riya's homestay, Old Manali",u:2800000,al:"POST /certificate p95 4 min 10 s · 37% timeouts · web workers busy",
+d:[["r","Trekkers LOVE the new trek certificate with the route map and a highlight video. 🏅"],
+["k","Love it less: making one takes about 4 minutes. It draws the map, stitches video clips and builds a PDF."],
+["n","And it all happens inside the web request. The browser waits, and after 60 seconds the load balancer gives up. 37% fail."],
+["p","So people click the button again… and again. One trekker clicked 11 times. 🙃"],["r","",null,{st:["⏳","Still loading…"]}],
+["k","And while those requests run, those web workers can't serve anyone else."]],
+q:"How should HimalayanTreks handle a job that takes 4 minutes?",
+o:[["Accept the request instantly, put a job in a queue, and let separate worker machines do it. Give the trekker a job ID to check status, and notify them when it's ready.",1,"Web servers stay fast, slow work scales separately, failures are retried, and nobody stares at a spinner."],
+["Raise the load balancer timeout to 10 minutes.",0,"Requests still hold web workers for minutes, and one busy day takes the site down."],
+["Buy a faster server and keep the work in the request.",0,"Maybe 2 minutes instead of 4: still far too long for a web request, and it doesn't scale."],
+["Create the certificate at booking time, before the trek.",0,"The route and videos don't exist yet. The trek hasn't happened."]],
+ln:"Long-running tasks (seconds to hours) should not run inside a web request. Use the async job pattern: accept, queue, process with workers, and report status.",
+pts:["The API replies 202 Accepted with a job ID straight away.","Workers pull jobs from a queue; add workers when the queue grows.","Track status (queued, running, done, failed), retry failures, then notify the user or let the app poll."],
+note:"Accept fast, queue the job, process with workers, report status.",dg:{t:"chain",n:["Request","Job\nqueue","Workers","Notify"]}},
+V:{m:["p95 4 min · 37% timeouts","Reply in 90 ms · ready in ~4 min"],
+s:[["k","New rule: the web server never does the 4-minute work. It saves a job, puts it in a queue, and replies in 90 ms: “Your certificate is being made. Job #4821.”","Accept instantly, return job ID",DF(["Asynchronous job","Work that runs in the background after the request has already been answered."],["202 Accepted","The HTTP reply that means “got it, I'll finish it later”."])],
+["r","Like a tailor: “Give me your measurements, come back on Friday.” 🧵"],
+["n","A separate pool of worker machines picks jobs from the queue. On busy weekends I just add more workers.","Workers do the heavy work",DF(["Worker","A background process that takes jobs from a queue and does them."])],
+["k","Every job has a status: queued, running, done or failed. The app shows a progress bar by checking it.","Track status"],
+["v","If a worker crashes, the job goes back to the queue and is retried. After 3 failures it moves to a dead-letter queue for us to check."],
+["k","When it's ready, the phone gets a push: “Your Hampta Pass certificate is ready! 🏅”","Notify when ready"],
+["p","And no more 11 clicks. The button now says “Being prepared…”. 😌"],
+["s","Requested 500 certificates at once: the site stayed fast, and all 500 arrived within 6 minutes. ✅"],
+["r","",null,{st:["🏅","Certified trekker"]}]],
+n:[["u","Trekker","0","2","u"],["api","Web server","1.5","2","s","","","s0"],["slow","4-min render\ninside request","3","2","x","","s0","s0"],["q","Job queue","1.5","3.8","q","s0"],
+["w","Worker pool\n×20","3","3.8","s","s1"],["st","Job status\nDB","3","0.6","d","s2"],["nt","Push + email\n“ready!”","0","3.8","i","s3"]],
+e:[["u","api","get certificate"],["api","slow","","","s0","s0"],["api","q","job #4821","s0"],["q","w","","s1"],["w","st","done","s2"],["api","st","status?","s2"],["w","nt","","s3"],["nt","u","","s3"]]}},
+
+{L:{k:24,y:"Year 4 · Feb",bg:"cliff",t:"Where Is My Guide?",w:"Hampta Pass trail",u:4600000,al:"API 42,000 req/s · 70% are “any update?” polls · battery complaints up 3×",
+d:[["r","New feature: see your guide's live location on pickup day, and live “seats left” on sale day. 📍"],
+["f","I built it by making the app ask the server “any update?” every 2 seconds."],
+["n","And that's now 70% of all our traffic. 42,000 requests a second, and almost every answer is “nothing new”. 😑"],
+["p","Trekkers also say the app eats their battery. One said his phone got hotter than his Maggi. 🍜🔥",null,{re:"😂 4"}],
+["k","And the dot on the map is still 2 seconds late and jumpy."],
+["v","We keep asking the server again and again. The server should tell us when something changes."]],
+q:"How should live guide locations and seat counts reach trekkers' phones?",
+o:[["Keep an open connection: WebSockets (or Server-Sent Events) from each phone. When a guide moves, publish the update through Redis pub/sub and push it only to phones watching that trek.",1,"Updates arrive instantly, no wasted polling, and pub/sub lets any server deliver to the right phones."],
+["Poll every half second instead of every 2 seconds.",0,"Four times more useless requests and even more battery drain."],
+["Send an SMS for every location change.",0,"Slow, costly and annoying: a guide moves every few seconds."],
+["Show yesterday's location; it's close enough.",0,"Pickup is today. Stale data is the whole problem."]],
+ln:"Real-time updates push changes from server to client as they happen, instead of the client asking again and again (polling).",
+pts:["Polling is simple; long polling waits until there is news.","Server-Sent Events: a one-way server-to-client stream over HTTP. WebSockets: a two-way connection that stays open.","With many servers, use pub/sub (for example Redis) so the server holding a connection gets the update."],
+note:"Push, don't poll: WebSockets or SSE, with pub/sub to route updates.",dg:{t:"fan",n:["Pub/Sub","Phone 1","Phone 2","Phone 3"]}},
+V:{m:["42k req/s of polling · 2 s lag","Instant updates · 70% less traffic"],
+s:[["f","We switch to WebSockets. The phone opens one connection and keeps it open, and the server pushes news the moment it happens.","Open a WebSocket",DF(["WebSocket","A two-way connection that stays open, so server and client can send messages any time."],["Polling","The client asking “anything new?” again and again."])],
+["r","So instead of us asking “are we there yet?” every 2 seconds, the driver just tells us. 🚗😂",null,{re:"😂 5"}],
+["v","One problem: Riya's phone is connected to WebSocket server 3, but the guide's update arrives at server 7. How does server 3 find out?"],
+["n","Pub/sub. The guide's phone publishes its location to a channel in Redis, and every WebSocket server listening on that channel gets it instantly.","Publish via pub/sub",DF(["Pub/sub","Publish/subscribe: senders publish to a channel, and everyone subscribed to it receives the message."])],
+["k","Each phone subscribes only to the trek it's watching, so a Kedarkantha trekker doesn't get Hampta updates.","Only to phones watching this trek"],
+["f","And on weak mountain networks, the app falls back to Server-Sent Events or long polling.","Fallback for weak networks",DF(["Server-Sent Events (SSE)","A one-way stream from server to browser over normal HTTP."],["Long polling","The client asks, and the server waits to answer until there is news."])],
+["p","Battery complaints are down 80%. The Maggi is safe. 🍜"],
+["s","Walked around the office with the guide app: the dot moved on my phone in under a second. ✅"],
+["f","",null,{st:["📍","Live"]}]],
+n:[["ph","Trekker\nphones","0","2","u"],["api","API servers","1.5","0.8","s","","","s0"],["ws","WebSocket\nservers","1.5","2.6","s","s0"],["gd","Guide's phone\n(GPS)","3","4","u"],
+["ps","Redis\npub/sub","3","2.2","q","s1"],["ch","Channel:\ntrek #4821","3","0.6","i","s2"],["fb","SSE / long-poll\nfallback","0","4","i","s3"]],
+e:[["ph","api","any update? (2 s)","","s0","s0"],["gd","api","location","","s1"],["ws","ph","push update","s0"],["gd","ps","location","s1"],["ps","ws","","s1"],["ps","ch","","s2"],["ws","fb","","s3"]]}},
+
+{L:{k:25,y:"Year 4 · Sep",bg:"ridge",t:"Treks Near Me",w:"Co-working loft, Manali",u:6700000,al:"/treks/nearby p95 3.9 s · full scan of 60,000 trailheads · DB CPU 78%",
+d:[["r","Big request: “Show treks and guides within 50 km of me.” Weekend trekkers from Dehradun and Pune keep asking. 🗺️"],
+["k","I built it: for each of 60,000 trailheads, work out the distance to the user, then sort. 3.9 seconds. 🐢"],
+["n","And it runs on every map scroll. The database is at 78% CPU."],
+["v","A normal index sorts one value. A location has two, latitude and longitude, so a plain index can't answer “what's near me?”"],
+["d","Also, please don't store trekkers' exact home locations. Privacy, people. 🔐"],["r","",null,{st:["🫡","Yes sir"]}]],
+q:"How should “treks near me” find nearby trailheads quickly?",
+o:[["Use a geospatial index (PostGIS, Redis GEO or geohashes) so the database jumps straight to points in nearby map cells, then sort just those few by distance.",1,"Only nearby candidates are checked, so it stays fast even with millions of points."],
+["Keep scanning all trailheads, on a bigger database.",0,"Still checks every point, and the cost grows with every new trailhead."],
+["Add a normal index on latitude.",0,"That narrows a band across the whole country, not a small circle around the user."],
+["Ask users to type their city name.",0,"Clumsy, inaccurate at city edges, and misses trailheads just across the border."]],
+ln:"Proximity search finds things near a location. Geospatial indexes divide the map into cells (geohash, quadtree or R-tree), so nearby points are found without scanning everything.",
+pts:["A geohash turns latitude and longitude into a short code; nearby places share the same prefix.","PostGIS (PostgreSQL), Redis GEO and Elasticsearch geo queries support “within X km” searches.","For very small datasets a plain scan is fine; partition by region when data grows huge."],
+note:"Index locations by map cells (geohash, quadtree) to find nearby points fast.",dg:{t:"fan",n:["You are\nhere","Cell\ntt8x","Cell\ntt8y","Cell\ntt8w"]}},
+V:{m:["3.9 s · scans 60,000 points","40 ms · checks ~200 points"],
+s:[["v","We index every trailhead by its map cell. Picture India covered by a grid of squares, each with a short code called a geohash.","Index locations into cells",DF(["Geospatial index","An index built for locations, so “what's near me?” is fast."],["Geohash","A short code for a square on the map. Nearby places share the same starting letters."])],
+["r","Like PIN codes, but for the whole map! 📮"],["v","Exactly, and smarter: a longer code means a smaller square."],
+["k","When you search, we find your cell and the 8 cells around it, and only look at trailheads inside them. About 200 points instead of 60,000.","Search only nearby cells"],
+["k","Then we calculate the real distance for just those 200, and sort.","Sort the few by distance"],
+["n","Rishikesh, Manali and Dehradun are searched all day, so their results sit in Redis for 5 minutes.","Cache popular areas"],
+["d","And we round each user's location to about 1 km before saving anything. Privacy, done. 🔐"],
+["s","Searched from 30 cities: 40 ms each, and every trek was truly within 50 km. ✅"],
+["s","One was 49.9 km away. I checked it with a ruler on the map. 📏😤",null,{re:"😂 3"}],
+["r","",null,{st:["🗺️","Treks near me"]}]],
+n:[["u","Trekker\n(Dehradun)","0","2","u"],["app","Nearby\nservice","1.5","2","s"],["db","Trailheads\n60,000 rows","3","2","d","","","s1"],["geo","Geospatial index\n(PostGIS)","3","0.6","d","s0"],
+["srt","Top 20 by\ndistance","0","4","x","s2"],["c","Redis cache\n(popular areas)","1.5","3.8","q","s3"]],
+e:[["u","app","within 50 km"],["app","db","scan all","","s1","s1"],["app","geo","9 nearby cells","s1"],["app","srt","sorted","s2"],["app","c","","s3"]]}},
+
+{L:{k:26,y:"Year 5 · Jan",bg:"jungle",t:"The Refund Maze",w:"Base camp office, Sankri",u:7600000,al:"1,240 cancellations stuck · refunds without permit release · 312 seats still blocked",
+d:[["p","Cancellations are a mess. 1,240 stuck this week. 😵"],
+["k","Cancelling a trek takes 5 steps across services: cancel the booking, release the seat, cancel the forest permit, refund the payment, tell the guide."],
+["k","If step 3 fails, say the permit system is down, the seat is already released but nobody is refunded. And nobody knows where it stopped."],
+["r","So the trekker loses the seat AND doesn't get the money back? 😱"],
+["n","And if a server restarts in the middle, the whole thing is simply forgotten."],
+["v","A long process across many services needs something that remembers every step, and knows how to continue or undo."]],
+q:"How should a 5-step cancellation across services be made reliable?",
+o:[["Run it as a workflow (saga) in a durable workflow engine like Temporal or AWS Step Functions. Each step is saved and retried, and if it can't succeed, earlier steps are undone with compensating actions.",1,"The workflow survives crashes, resumes from the last finished step, and never leaves a cancellation half done."],
+["One giant database transaction across all 5 services.",0,"Each service has its own database, and outside systems like the bank can't join your transaction."],
+["Do all steps in one API call and hope it works.",0,"A crash in the middle leaves it half done, with no record of where it stopped."],
+["Let support staff finish stuck cancellations by hand.",0,"1,240 a week and growing. People make mistakes and trekkers wait for days."]],
+ln:"Multi-step processes span several services and can take minutes or days. A workflow (saga) splits them into steps, records progress durably, retries failures, and undoes finished steps if the whole process must be abandoned.",
+pts:["Orchestration: one coordinator tells each service what to do next. Choreography: services react to each other's events.","Make every step idempotent, so a retry does no harm.","Compensating actions undo a step (refund for a charge, release for a hold), because there is no global rollback."],
+note:"Use a durable workflow (saga) with retries and compensating actions.",dg:{t:"chain",n:["Cancel\nbooking","Release\nseat","Cancel\npermit","Refund","Notify\nguide"]}},
+V:{m:["1,240 stuck · 312 seats blocked","0 stuck · every step tracked"],
+s:[["v","We move cancellation into a workflow engine, Temporal. It runs the 5 steps in order, like a checklist that can't get lost.","A workflow engine runs the steps",DF(["Workflow engine","A system that runs multi-step processes reliably and remembers exactly where each one is."],["Saga","A long process split into steps, where each step has an undo in case the whole thing must be reversed."])],
+["r","Like a trek leader with a clipboard who never loses the clipboard. 📋"],
+["k","After every step the engine saves progress. If a server restarts, the workflow continues from step 3, not from zero.","Every step is saved"],
+["n","If the permit system is down, the engine retries after 1 minute, then 5, then 30. No human needed.","Retry the failed step",DF(["Idempotent","Safe to repeat: doing it twice has the same effect as doing it once."])],
+["v","So every step must be idempotent. Refunding twice would be a very expensive bug. 💸"],
+["p","Please don't refund twice. Finance will hunt us down. 🏹",null,{re:"😂 4"}],
+["v","And if a step can never succeed, the engine undoes the earlier steps with compensating actions: re-hold the seat and alert support.","Undo with compensation",DF(["Compensating action","A new step that reverses an earlier one, like a refund reversing a charge."])],
+["s","Killed servers at random during 200 cancellations. All 200 finished correctly. ✅"],
+["p","",null,{st:["🧘‍♀️","Support is calm now"]}]],
+n:[["ap","Cancellation\nAPI","0","2.2","s"],["bk","Bookings","1.5","0.4","s"],["pm","Permit service","3","0.4","x","","","s2"],["pay","Payments","3","2.2","s"],["gd","Guide app","1.5","4.4","u"],
+["wf","Workflow engine\n(Temporal)","1.5","2.2","i","s0"],["log","Step history\n(saved)","0","4.2","d","s1"],["cmp","Compensate:\nre-hold seat","3","4.2","q","s3"]],
+e:[["ap","bk","","","s0"],["ap","pm","","","s0","s0"],["ap","pay","","","s0"],["ap","gd","","","s0"],["ap","wf","start","s0"],["wf","bk","1","s0"],["wf","pm","3","s0","s2"],["wf","pm","retry ×3","s2"],["wf","pay","4","s0"],["wf","gd","5","s0"],["wf","log","step 3 of 5","s1"],["wf","cmp","undo","s3"]]}},
+
+{L:{k:27,y:"Year 5 · Jun",bg:"summit",t:"Where Did My Points Go?",w:"Brahmatal summit",u:9200000,al:"Summit Points mismatch · 4,800 wallets wrong · no history of balance changes",
+d:[["r","Our loyalty program, Summit Points, is a hit: 1 point for every km trekked. 🏔️"],
+["p","And a disaster: 4,800 trekkers say their points are wrong. One had 1,200 points yesterday and 300 today. 😟"],
+["k","Our database stores only the current balance. Every change overwrites it, so we have no idea how 1,200 became 300."],
+["n","Two services also update the same balance, and sometimes one overwrites the other."],
+["d","Auditors will ask for the full history of every point given and spent. We don't have one. 🧾"],
+["r","So we're a bank that remembers your balance but threw away your passbook? 😬",null,{re:"😂 2"}]],
+q:"How should Summit Points be stored so every balance can be explained?",
+o:[["Use event sourcing: record every change as an event (PointsEarned, PointsSpent, PointsExpired) in an append-only log like Kafka. Balances are calculated from the events, and the log can be replayed to rebuild or audit any wallet.",1,"Nothing is overwritten, every balance can be explained, and new views can be built by replaying history."],
+["Keep overwriting the balance, and add a nightly backup.",0,"Backups show snapshots, not how and why each change happened in between."],
+["Let support edit balances by hand when people complain.",0,"No audit trail, more mistakes, and support still can't see what happened."],
+["Store the balance in two databases and compare them.",0,"Two copies of a wrong number are still wrong, and there's still no history."]],
+ln:"Event streams are append-only logs of events (Kafka, Kinesis) that many consumers can read and replay. Event sourcing stores state as the full list of events and calculates the current state from them.",
+pts:["Events are facts in the past tense and never change: PointsEarned, PointsSpent.","Replay the log to rebuild state, fix a bug, or build a new view (CQRS read models).","Save snapshots so you don't replay years of events every time."],
+note:"Store every change as an event in an append-only log; derive state by replaying it.",dg:{t:"chain",n:["+200\nearned","−500\nspent","+100\nearned","Balance\n= replay"]}},
+V:{m:["4,800 wrong wallets · no history","Every point explained · 0 mismatches"],
+s:[["v","We stop storing only the balance. Every change becomes an event, PointsEarned, PointsSpent, PointsExpired, written to an append-only log in Kafka.","Record events, not balances",DF(["Event sourcing","Saving every change as an event, and calculating the current state from the full list of events."],["Append-only log","A log where you only add entries at the end. Nothing is edited or deleted."])],
+["r","So, a passbook! Every entry stays forever. 📒"],["v","Exactly a passbook. The balance is just the sum of the entries."],
+["k","The wallet screen reads from a view built by replaying the events. If two services add points at once, both events are kept. Nothing is overwritten.","Balance comes from replaying events",DF(["Event stream","An ordered flow of events that many consumers can read now, and replay later."],["CQRS","One model for writing (events) and separate, ready-made views for reading."])],
+["n","Replaying five years of events for every wallet would be slow, so we save a snapshot every month and replay only the events after it.","Snapshots for speed",DF(["Snapshot","A saved copy of the state at a point in time, so replay can start from there."])],
+["d","And auditors get the full history of every point. My favourite kind of boring. 😌🧾"],
+["k","Then we found the bug: an expiry job ran twice. We fixed it, replayed the events, and all 4,800 wallets were correct again.","Audit and fix with replay"],
+["p","The trekker with 300 points? Back to 1,200, and he sent us a heart. ❤️"],
+["r","",null,{st:["🏆","Points restored"]}]],
+n:[["t","Trek service","0","0.6","s"],["sh","Shop service","0","3.6","s"],["bal","Balance column\n(overwritten)","1.5","1","d","","s0","s0"],["log","Event log\n(Kafka)","1.5","2.6","q","s0"],
+["wl","Wallet view\n(read model)","3","2.6","d","s1"],["snp","Monthly\nsnapshot","3","4.2","d","s2"],["aud","Audit report\n(full history)","3","1","x","s3"]],
+e:[["t","bal","set balance","","s0","s0"],["sh","bal","set balance","","s0","s0"],["t","log","PointsEarned","s0"],["sh","log","PointsSpent","s0"],["log","wl","replay","s1"],["snp","wl","start from","s2"],["log","aud","","s3"]]}}
+];
+/* extra definitions for smaller concepts, applied to the original 20 (old indexes) */
+[[1,"s","One table each for trekkers",["a","We keep it normalized: every fact lives in exactly one place. Later, if a page gets slow, we can copy some data on purpose so it reads faster.",null,DF(["Normalization","Storing each fact once, so copies can't disagree."],["Denormalization","Copying some data on purpose so reads are faster."])]],
+ [2,"s","Tonight we scale up",["a","Rough numbers I keep in my head: one app server handles about 1,000 to 5,000 requests a second, one PostgreSQL about 10,000 simple writes, and Redis about 100,000 reads.",null,DF(["Back-of-the-envelope estimate","Quick rough maths to check whether a design can handle the load."])]],
+ [3,"s","Exactly. It spreads requests",DF(["Layer 4 vs Layer 7","L4 balances raw connections (fast, good for WebSockets). L7 reads HTTP and can route by URL or header."])],
+ [4,"s","Two safety nets",["k","One more trap: if a hot item expires and 5,000 requests miss the cache at once, they all hit the database together. So only one request refreshes it, and the rest wait a moment.",null,DF(["Cache stampede","Many requests miss the cache at the same moment and overload the database."],["Write-through cache","Every write updates the cache and the database together."])]],
+ [9,"s","So we choose per feature",DF(["Eventual consistency","Copies may differ for a moment but become the same soon."],["PACELC","Even with no network break, you trade latency against consistency."])],
+ [12,"s","Done: GET /v2/home",["f","And long lists like reviews come in pages of 20, with a cursor for the next page.",null,DF(["Pagination","Returning a long list in small pages."],["Cursor","A bookmark that says where the next page starts."])]],
+ [13,"s","It handles HTTPS encryption",DF(["JWT (JSON Web Token)","A signed login token the gateway can check without asking the database."],["API key","A secret key that identifies a partner app or service."])]
+].forEach(([c,ph,pre,it])=>{const arr=ph==="d"?L[c].d:V[c].s;let i=-1;for(let j=arr.length-1;j>=0;j--)if((arr[j][1]||"").startsWith(pre)){i=j;break}
+ if(i<0){console.warn("extra2: no line",c,pre);return}
+ if(Array.isArray(it)){let k=i+1;while(k<arr.length&&arr[k]._x)k++;const n=it.slice();n._x=1;arr.splice(k,0,n)}else arr[i][3]=Object.assign(arr[i][3]||{},it)});
+(function(){const i=END.d.findIndex(l=>l[1].startsWith("Every problem taught us"));
+ if(i>=0){END.d[i]=["v","Every problem taught us one design idea. Twenty-eight of them."];
+  END.d.splice(i+1,0,["a","And when someone asks us to design a new system, we follow the same steps every time.",null,DF(["Delivery framework","Requirements, core entities, API, high-level design, then deep dives."],["Functional requirements","What users should be able to do."],["Non-functional requirements","How well it must work: scale, latency, availability, consistency."])])}})();
+/* merge and put in story order */
+(function(){const n0=L.length;NEW.forEach(x=>{L.push(x.L);V.push(x.V)});
+ const ORD=[0,1,2,3,4,5,6,7,20,8,21,9,10,22,23,11,12,13,24,14,15,16,25,17,26,18,27,19];
+ const L2=ORD.map(i=>L[i]),V2=ORD.map(i=>V[i]);L.length=0;V.length=0;L2.forEach(x=>L.push(x));V2.forEach(x=>V.push(x));
+ Object.keys(JOIN).forEach(k=>{JOIN[k]=ORD.indexOf(JOIN[k])})})();
+
+const KEY="codeexplorer-sd-v2",PTS=[50,30,15,5];
 const AVS={r:"img/riya.jpg",a:"img/arjun.jpg"},MENT=["img/mentor.jpg","img/sir.jpg"];
 const SIDE={cliff:"l",falls:"r",jungle:"l",ridge:"r",sunset:"l",summit:"l",coder:"l"};
 const $=id=>document.getElementById(id);
@@ -1119,8 +1399,8 @@ function diagram(dg){const W=600,H=dg.t==="chain"?220:330;let s=`<svg viewBox="0
 /* ---------- HUD ---------- */
 const ICO={map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',m:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',s:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',v:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',fs:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'};
 const ib=(id,ic,lab,pr)=>`<button class="ib" id="${id}" aria-label="${lab}" title="${lab}"${pr!=null?` aria-pressed="${pr}"`:""}><svg viewBox="0 0 24 24">${ICO[ic]}</svg></button>`;
-function hud(){let h="";if(S.lv>=0){const c=cur(),cp=Math.min(S.lv+1,20);
-  h+=`<span class="chip">${S.lv>=L.length?"Summit":`Checkpoint <em>${cp}</em>/20`}</span><span class="chip">${esc(c.y)}</span><span class="chip"><em>${num(c.u)}</em> trekkers</span><span class="chip">★ <em>${S.sc}</em></span>`+ib("mp","map","Trail map and concepts")}
+function hud(){let h="";if(S.lv>=0){const c=cur(),cp=Math.min(S.lv+1,L.length);
+  h+=`<span class="chip">${S.lv>=L.length?"Summit":`Checkpoint <em>${cp}</em>/${L.length}`}</span><span class="chip">${esc(c.y)}</span><span class="chip"><em>${num(c.u)}</em> trekkers</span><span class="chip">★ <em>${S.sc}</em></span>`+ib("mp","map","Trail map and concepts")}
  h+=ib("am","m","Music",AU.on.m)+ib("as","s","Sound effects",AU.on.s)+ib("av","v","Voices",AU.on.v)+ib("fs","fs","Full screen");$("hud").innerHTML=h}
 
 /* ---------- screens ---------- */
@@ -1128,8 +1408,8 @@ function intro(){const sv=load(),has=sv&&sv.lv>=0;
  return `<div class="host"><img src="img/satyaki.jpg" alt="Satyaki Das"><div class="cap"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div></div>
  <div class="ttl"><small>Presenting</small><h2>System Design</h2><h3>Be a Code Explorer</h3>
  <div class="trail" style="position:relative;margin:34px 0 30px;width:760px">${PIN("#f0524f")}<span class="dash"></span>${PIN("#f6a23a")}<span class="dash"></span>${PIN("#24bfe0")}<span class="dash"></span>${PIN("#3ccf6e")}</div>
- <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">HimalayanTreks</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">20 checkpoints, 20 system design concepts.</b></div>
- <div style="display:flex;gap:16px;margin-top:26px">${has?`<button class="btn" id="go">Continue at checkpoint ${Math.min(sv.lv+1,20)}</button><button class="btn g" id="rs">Start over</button>`:`<button class="btn" id="go">Start the trail ▸</button>`}</div></div>`}
+ <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">HimalayanTreks</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">28 checkpoints, 28 system design concepts.</b></div>
+ <div style="display:flex;gap:16px;margin-top:26px">${has?`<button class="btn" id="go">Continue at checkpoint ${Math.min(sv.lv+1,L.length)}</button><button class="btn g" id="rs">Start over</button>`:`<button class="btn" id="go">Start the trail ▸</button>`}</div></div>`}
 const TI={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',vid:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>',ph:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',clip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'};
 const ti=(k,c="")=>`<svg class="ti ${c}" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
 function clock(lv,i){const t=(lv<0?20:lv)*37%180+i*3+(20*60+2);let h=Math.floor(t/60)%24,m=t%60;const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`}
@@ -1173,12 +1453,47 @@ function msg(sp,text,time,nw,cont,extra,x){
  return me?`<div class="tm me${nw?" nw":""}"><div class="${cls}"><div class="tm-h"><time>${time}</time></div>${body}${extra||""}${xtra(x)}</div></div>`
   :`<div class="tm${nw?" nw":""}${cont?" cont":""}"><span class="tm-av">${cont?"":avHTML(sp)+`<i class="pr"></i>`}</span><div class="${cls}">${cont?"":`<div class="tm-h"><b>${c.n}</b><em class="role">${c.role}</em><time>${time}</time></div>`}${body}${extra||""}${xtra(x)}</div></div>`}
 function members(lv){return ["r","a",...Object.keys(JOIN).filter(k=>JOIN[k]<lv||(JOIN[k]===lv&&!(k==="n"&&S.ph!=="solve")))]}
-function chatScreen(c,end){const lv=end?20:S.lv,ph=end?"story":S.ph,v=end?null:V[S.lv],calm=end||c.k===0||c.k===6;
+let PANE="chat",FILE=null;
+function defsUpTo(lv,c,end){const seen=new Map(),add=l=>{if(l[3]&&l[3].def)l[3].def.forEach(([a,b])=>{if(!seen.has(a))seen.set(a,b)})};
+ const done=Math.min(solved(),L.length);for(let i=0;i<done;i++)[...L[i].d,...V[i].s].forEach(add);if(!end&&S.lv<L.length)shown(c,end).forEach(add);if(end)END.d.forEach(add);return [...seen]}
+function shown(c,end){if(end)return c.d.slice(0,S.ln+1);if(S.ph==="story")return c.d.slice(0,S.ln+1);
+ return S.ph==="solve"?c.d.concat(V[S.lv].s.slice(0,S.ln+1)):c.d.concat(V[S.lv].s)}
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function pnHead(t,s,back){return `<div class="pn-h">${back?`<button class="pn-back" data-file="">‹ Back</button>`:""}<div><b>${t}</b><small>${s}</small></div></div>`}
+function paneHTML(c,end){const lv=end?L.length:S.lv,who=sp=>CAST[sp]?CAST[sp].n:"";
+ if(PANE==="act"){const it=[];
+  shown(c,end).forEach(l=>{const x=l[3]||{};
+   if(l[0]==="sys")it.push(["👥",l[1],"Group update"]);
+   if(x.def)it.push(["📘",`${who(l[0])} shared ${x.def.length>1?x.def.length+" definitions":"a definition"}`,x.def.map(d=>d[0]).join(" · ")]);
+   if(x.st)it.push([x.st[0],`${who(l[0])} sent a sticker`,x.st[1]]);
+   if(x.re)it.push(["😂",`Reactions ${x.re} on ${who(l[0])}'s message`,(l[1]||"").slice(0,90)])});
+  if(c.al&&!end)it.push(["🚨","HimalayanTreks Monitor raised an alert",c.al]);
+  const past=[];for(let i=Math.min(lv,L.length)-1;i>=0;i--)past.push(["✅",`Resolved: ${L[i].t}`,`${TOPICS[L[i].k]} · ${L[i].y}`]);
+  const row=([i,t,s])=>`<button class="pa" data-pane="chat"><i>${i}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`;
+  return pnHead("Activity","Newest first · tap to go back to the chat")+(it.reverse().map(row).join("")||"")+(past.length?`<div class="pn-sub">Earlier</div>`+past.map(row).join(""):"")}
+ if(PANE==="team"){const ms=members(lv),later=Object.keys(JOIN).filter(k=>!ms.includes(k)).length;
+  return pnHead("Team HimalayanTreks",`${ms.length} members`)+`<div class="tg">${ms.map(k=>{const m=CAST[k],j=JOIN[k];
+   return `<div class="tc"><span class="tm-av">${avHTML(k)}<i class="pr"></i></span><span><b>${m.full}</b><em>${m.role}</em><small>${j==null?"Co-founder · there from day one":`Joined at checkpoint ${j+1} · ${esc(L[j].y)}`}</small></span></div>`}).join("")}</div>`+
+   (later?`<div class="pn-note">🔒 ${later} more teammate${later>1?"s":""} join later in the story.</div>`:"")}
+ if(PANE==="cal"){const done=solved(),ys={};L.forEach((l,i)=>{const y=l.y.split(" · ")[0];(ys[y]=ys[y]||[]).push(i)});
+  return pnHead("Calendar","Every checkpoint on the timeline · tap a finished one to revise")+`<div class="cg">${Object.entries(ys).map(([y,is])=>`<div class="cy"><h4>${y}</h4>${is.map(i=>{const l=L[i],st=i<done?"done":i===S.lv?"now":"later";
+   return `<button class="ce ${st}"${st==="done"?` data-cal="${i}"`:" disabled"}><small>${esc(l.y.split(" · ")[1])} · CP ${i+1}${st==="done"?" ✓":st==="now"?" · now":""}</small><b>${st==="later"?"🔒 Coming up":esc(l.t)}</b><span>${st==="later"?"":esc(TOPICS[l.k])}</span></button>`}).join("")}</div>`).join("")}</div>`}
+ if(PANE==="files"){const done=Math.min(solved(),L.length);
+  if(FILE==="g"){const ds=defsUpTo(lv,c,end);return pnHead("Glossary.xlsx",`${ds.length} terms so far`,1)+`<table class="gl"><tr><th>Term</th><th>Meaning</th></tr>${ds.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`}
+  if(FILE!==null&&FILE!==""){const i=+FILE,l=L[i],ds=[];[...l.d,...V[i].s].forEach(x=>{if(x[3]&&x[3].def)ds.push(...x[3].def)});
+   return pnHead(`${String(i+1).padStart(2,"0")}-${slug(TOPICS[l.k])}.pdf`,`Design note · ${esc(l.y)} · ${esc(l.t)}`,1)+`<div class="fv"><h3>${esc(TOPICS[l.k])}</h3><p>${esc(l.ln)}</p>${l.pts.map(p=>`<div class="bul"><i></i><span>${esc(p)}</span></div>`).join("")}<div class="fv-dg">${diagram(l.dg)}</div><p class="note"><b>Note:</b> ${esc(l.note)}</p>${ds.length?`<div class="df"><div class="df-h">📘 Definitions from the chat</div>${ds.map(([a,b])=>`<div class="df-r"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`:""}</div>`}
+  const fs=[];for(let i=done-1;i>=0;i--)fs.push(`<button class="fr" data-file="${i}"><i>📄</i><span><b>${String(i+1).padStart(2,"0")}-${slug(TOPICS[L[i].k])}.pdf</b><small>Design note · ${esc(L[i].t)} · ${esc(L[i].y)}</small></span></button>`);
+  return pnHead("Files","Shared in HimalayanTreks")+`<button class="fr" data-file="g"><i>📗</i><span><b>Glossary.xlsx</b><small>Every definition shared in the chat so far</small></span></button>`+(fs.join("")||`<div class="pn-note">Finish a checkpoint to get its design note here.</div>`)}
+ if(PANE==="inc"){const done=solved();const rows=[];for(let i=Math.min(lv,L.length-1);i>=0;i--){const l=L[i];if(!l.al)continue;const ok=i<done;
+   rows.push(`<div class="ir ${ok?"ok":"open"}"><span class="ib">${ok?"Resolved":"Open"}</span><span><b>CP ${i+1} · ${esc(l.t)}</b><small>${esc(l.al)}</small><em>${esc(l.y)} · ${esc(TOPICS[l.k])}</em></span></div>`)}
+  return pnHead("Incidents",`${rows.length} so far`)+rows.join("")}
+ return ""}
+function chatScreen(c,end){const lv=end?L.length:S.lv,ph=end?"story":S.ph,v=end?null:V[S.lv],calm=end||c.k===0||c.k===6;
  const top=end?`Summit · ${esc(c.t)}`:`Checkpoint ${S.lv+1} · ${esc(c.t)}`;
  let h=`<section class="tw" aria-label="Team chat"><div class="tw-top"><span class="tw-dots"><i></i><i></i><i></i></span><span class="tw-srch">${ti("srch")}Search HimalayanTreks</span><span class="tw-me"><img src="${AVS.a}" alt=""><i class="pr"></i></span></div>
- <div class="tw-body"><nav class="tw-rail" aria-hidden="true">${[["bell","Activity"],["chat","Chat",1],["team","Teams"],["cal","Calendar"],["file","Files"]].map(([k,l,on])=>`<span class="${on?"on":""}">${ti(k)}<small>${l}</small></span>`).join("")}</nav>
+ <div class="tw-body"><nav class="tw-rail" aria-label="Apps">${[["bell","Activity","act"],["chat","Chat","chat"],["team","Teams","team"],["cal","Calendar","cal"],["file","Files","files"]].map(([k,l,p])=>`<button class="${PANE===p?"on":""}" data-pane="${p}" aria-label="${l}">${ti(k)}<small>${l}</small></button>`).join("")}</nav>
  <div class="tw-main"><header class="tw-hd"><span class="tw-grp">${members(lv).slice(-4).map(avHTML).join("")}</span><div class="tw-ttl"><b>HimalayanTreks</b><small>${top} · ${esc(c.y)} · ${members(lv).length} members</small></div><span class="tw-act">${ti("vid")}${ti("ph")}</span></header>
- <div class="tw-tabs"><span class="on">Chat</span><span>Files</span><span>Incidents</span><span>+</span></div>
+ <div class="tw-tabs">${[["Chat","chat"],["Files","files"],["Incidents","inc"]].map(([l,p])=>`<button class="${PANE===p?"on":""}" data-pane="${p}">${l}</button>`).join("")}<span>+</span></div>
  <div class="tw-msgs" id="msgs"><div class="tw-day"><span>${esc(c.y)}</span></div>`;
  if(c.al&&lv>0)h+=`<div class="tm bot"><span class="tm-av bot${calm?" calm":""}">${calm?"✓":"!"}</span><div class="tm-b"><div class="tm-h"><b>HimalayanTreks Monitor</b><em>APP</em><time>${clock(lv,0)}</time></div><div class="tm-card${calm?" calm":""}"><b>${calm?"Update":"Alert"}</b>${esc(c.al)}</div></div></div>`;
  const dl=ph==="story"?S.ln:c.d.length-1;let prev="";
@@ -1200,6 +1515,7 @@ function chatScreen(c,end){const lv=end?20:S.lv,ph=end?"story":S.ph,v=end?null:V
  else if(ph==="decide")btn=`<span class="tw-hint">Vote in the poll · keys 1–4</span>`;
  else btn=S.ln+1<v.s.length?`<button class="tw-send" id="nx">Next step ▸</button>`:`<button class="tw-send" id="nx">Learn the concept ▸</button>`;
  if(next==="sys")next=null;
+ if(PANE!=="chat"){const mi=h.indexOf('<div class="tw-msgs" id="msgs">');h=h.slice(0,mi)+'<div class="tw-msgs tw-pane" id="pane">'+paneHTML(c,end);next=null}
  h+=`</div><div class="tw-typing">${next?`<span class="dots"><i></i><i></i><i></i></span>${CAST[next].n} is typing…`:""}</div>
  <div class="tw-cmp"><span class="tw-in">Type a message</span>${ph!=="decide"||end?`<button class="tw-skip" id="au">${AUTO?"❚❚ Pause":"▶ Auto-play"}</button>`:""}<span class="tw-ic">${ti("smile")}${ti("clip")}</span>${btn}</div></div></div></section>`;
  return h+vizPanel(c,end)}
@@ -1209,7 +1525,7 @@ function learnScreen(c){const ok=c.o.find(o=>o[1]),st=S.stars[S.lv]||0;
  <div class="col" style="left:960px;top:250px;width:600px"><div class="card dg nw" style="animation-delay:.2s">${diagram(c.dg)}</div><div class="card note nw" style="animation-delay:.28s"><b>Note:</b>${esc(c.note)}</div></div>
  <div class="bar"><button class="btn" id="nc">${S.lv+1<L.length?"Next checkpoint ▸":"Climb to the summit ▸"}</button><span class="hint">Enter ↵</span></div>`}
 function results(){const tot=S.stars.reduce((a,b)=>a+(b||0),0);
- return `<div class="pill" style="left:40px;top:104px"><img class="av" src="${AVS.r}" alt=""><div><h1>You reached the summit</h1><p><span class="k">${S.sc} / 1000 points</span> · ${tot} / 60 stars · 20 concepts unlocked</p></div></div>
+ return `<div class="pill" style="left:40px;top:104px"><img class="av" src="${AVS.r}" alt=""><div><h1>You reached the summit</h1><p><span class="k">${S.sc} / ${L.length*50} points</span> · ${tot} / ${L.length*3} stars · ${L.length} concepts unlocked</p></div></div>
  <div class="card" style="position:absolute;left:40px;right:40px;top:250px"><div class="res">${L.map((l,i)=>`<div>${i+1}. ${esc(TOPICS[l.k])}<br>${stars(S.stars[i]||0)}</div>`).join("")}</div></div>
  <div class="bar"><button class="btn" id="rs">Climb again</button><button class="btn g" id="mp2">Revise on the trail map</button></div>`}
 function shadeFor(){const sh=$("shade");sh.className="shade "+(S.lv<0?"l":"full")}
@@ -1228,16 +1544,16 @@ function render(){const m=$("main");
 /* ---------- title card ---------- */
 let tcT;
 function showCard(){const end=S.lv>=L.length,c=cur();$("tcb").firstElementChild.style.backgroundImage=`url(img/${c.bg}.jpg)`;
- let p="";for(let i=0;i<20;i++)p+=(i?"<u></u>":"")+`<i class="${i<S.lv?"d":i===S.lv?"c":""}"></i>`;
- $("tcs").innerHTML=`<div class="tcin"><small>${end?"FINAL CLIMB":`CHECKPOINT ${String(S.lv+1).padStart(2,"0")} / 20`}</small><h2>${esc(c.t)}</h2>${end?"":`<span class="tp">${esc(TOPICS[c.k])}</span>`}<p>${esc(c.y)} · ${esc(c.w)}</p><div class="prog">${p}</div><p class="tap">Tap or press Enter</p></div>`;
+ let p="";for(let i=0;i<L.length;i++)p+=(i?"<u></u>":"")+`<i class="${i<S.lv?"d":i===S.lv?"c":""}"></i>`;
+ $("tcs").innerHTML=`<div class="tcin"><small>${end?"FINAL CLIMB":`CHECKPOINT ${String(S.lv+1).padStart(2,"0")} / ${L.length}`}</small><h2>${esc(c.t)}</h2>${end?"":`<span class="tp">${esc(TOPICS[c.k])}</span>`}<p>${esc(c.y)} · ${esc(c.w)}</p><div class="prog">${p}</div><p class="tap">Tap or press Enter</p></div>`;
  $("tc").hidden=false;hush();sfx("whoosh");clearTimeout(tcT);tcT=setTimeout(hideCard,4600)}
 function hideCard(){if($("tc").hidden)return;$("tc").hidden=true;clearTimeout(tcT);autoGo();const c=cur();if(S.ph==="story"&&S.ln===0)say(c.d[0])}
 
 /* ---------- dialogs ---------- */
 function openDlg(h){$("dbox").innerHTML=h+`<div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn g" id="cl">Close</button></div>`;if(!$("dlg").open)$("dlg").showModal()}
-function mapHTML(){const done=solved();const P=L.map((l,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?90-col*19.5:12+col*19.5;return [x,30+row*22.3]});
+function mapHTML(){const done=solved();const PR=7,NR=Math.ceil(L.length/PR),P=L.map((l,i)=>{const row=Math.floor(i/PR),col=i%PR,x=row%2?91-col*13.6:9+col*13.6;return [x,28+row*(66/Math.max(1,NR-1))]});
  let path=P.map((p,i)=>(i?"L":"M")+p[0]*14+","+(p[1]*5.4)).join(" ");
- return `<h2>The trail</h2><p style="margin:0 0 14px;color:var(--mu)">${done} of 20 checkpoints cleared. Tap a cleared checkpoint to revise it.</p><div class="map" style="background-image:url(img/ridge.jpg)"><svg viewBox="0 0 1400 540" preserveAspectRatio="none"><rect width="1400" height="540" fill="rgba(0,0,0,.45)"/><path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="12 10" opacity=".8"/></svg>
+ return `<h2>The trail</h2><p style="margin:0 0 14px;color:var(--mu)">${done} of ${L.length} checkpoints cleared. Tap a cleared checkpoint to revise it.</p><div class="map" style="background-image:url(img/ridge.jpg)"><svg viewBox="0 0 1400 540" preserveAspectRatio="none"><rect width="1400" height="540" fill="rgba(0,0,0,.45)"/><path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="12 10" opacity=".8"/></svg>
  ${L.map((l,i)=>{const [x,y]=P[i],d=i<done;return `<button class="mp" data-t="${i}" style="left:${x}%;top:${y}%"${d?"":" disabled"}>${PIN(d?DC[i%5]:"#777")}<span>${i+1}. ${esc(TOPICS[l.k])}${d?`<br>${stars(S.stars[i]||0)}`:""}</span></button>`}).join("")}</div>`}
 function revise(i){const l=L[i];openDlg(`<p style="margin:0;color:var(--or);font-weight:800">Checkpoint ${i+1} · ${esc(l.t)}</p><h2>${esc(TOPICS[l.k])}</h2><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start"><div><p style="margin-top:0">${esc(l.ln)}</p>${l.pts.map(p=>`<div class="bul"><i></i><span>${esc(p)}</span></div>`).join("")}</div><div><div class="card dg" style="padding:10px">${diagram(l.dg)}</div><p class="note"><b>Note:</b>${esc(l.note)}</p></div></div>`)}
 
@@ -1299,7 +1615,7 @@ if("speechSynthesis" in window)speechSynthesis.getVoices();
 
 /* ---------- flow ---------- */
 function say(l){if(!l)return;sfx("blip",l[0]);const t=spoken(l);if(l[0]!=="sys"&&t)speak(l[0],t)}
-function next(){
+function next(){PANE="chat";FILE=null;
  if(S.lv>=L.length){if(S.ln+1<END.d.length){S.ln++;render();say(END.d[S.ln])}else finish();return}
  const c=L[S.lv],v=V[S.lv];
  if(S.ph==="story"){if(S.ln+1<c.d.length){S.ln++;render();say(c.d[S.ln])}else{hush();sfx("tick");S.ph="decide";render();speak("r",c.q)}}
@@ -1312,6 +1628,9 @@ function nextCh(){hush();S.lv++;S.ph="story";S.ln=0;S.tried=[];render();showCard
 function begin(){const sv=load();S=sv&&sv.lv>=0?sv:{...fresh(),lv:0};render();startMusic();if(S.lv<L.length&&S.ph==="story")showCard();else if(S.lv>=L.length&&S.ln<END.d.length)showCard()}
 
 document.addEventListener("click",e=>{actx();if(e.target.closest("#tc")){hideCard();return}const t=e.target.closest("button");if(!t)return;const id=t.id;
+ if(t.dataset.pane!==undefined){PANE=t.dataset.pane;FILE=null;sfx("tick");render();return}
+ if(t.dataset.file!==undefined){FILE=t.dataset.file===""?null:t.dataset.file;render();return}
+ if(t.dataset.cal!==undefined){revise(+t.dataset.cal);return}
  if(id==="go")begin();
  else if(id==="rs"){hush();S={...fresh(),lv:0};if($("dlg").open)$("dlg").close();render();startMusic();showCard()}
  else if(id==="nx")next();
