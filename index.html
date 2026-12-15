@@ -7,7 +7,7 @@
 <meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 28 system design concepts over five years.">
 <meta name="claude:search" content="system design game, code explorer, satyaki das, trekking startup, client-server, scaling, load balancing, caching, sharding, replication, CAP, kafka, microservices, api gateway, rate limiting, consistent hashing, proxies, fault tolerance, high availability, observability">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Patrick+Hand+SC&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--card:rgba(12,16,20,.80);--pill:rgba(38,38,38,.74);--or:#f6a23a;--dot:#ffb950;--ye:#ffd166;--cy:#24bfe0;--ring:#c8e04b;--ok:#3ccf6e;--bad:#f0524f;--tx:#f4f1ea;--mu:#c4c0b6;--s:1}
 *{box-sizing:border-box}
@@ -184,18 +184,20 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .vz-m{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}.vz-m i{width:14px;height:14px;border-radius:50%;flex:none}
 .vz-m.bad{color:#ff9b9b}.vz-m.bad i{background:#f0524f;animation:pu 1.2s infinite}.vz-m.ok{color:#8fe8ab}.vz-m.ok i{background:#3ccf6e}
 .vz-st{display:flex;gap:6px}.vz-st i{width:26px;height:8px;border-radius:4px;background:#3a3a46}.vz-st i.d{background:#7f85f5}
-.vn text{font-family:Lexend,sans-serif;font-weight:600;font-size:15px;text-anchor:middle;dominant-baseline:central}
-.vn rect{stroke:rgba(255,255,255,.25);stroke-width:1.5}
-.vn.hot rect:first-child{stroke:#ff4d4d;stroke-width:4;animation:hotp 1s ease-in-out infinite}
-@keyframes hotp{50%{stroke-opacity:.35}}
-.vb{fill:#f0524f;stroke:#fff;stroke-width:2}.vbt{fill:#fff;font-size:15px;font-weight:800;text-anchor:middle;dominant-baseline:central}
-.vn.nw{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.vn.nw rect:first-child{stroke:#ffd166;stroke-width:4}
+.vz-cv.vz-arch,.vz-cv.vz-be{background:#0b0b0c;border-radius:12px;margin:0 12px}
+.vt{font-family:"Patrick Hand SC","Patrick Hand",cursive;font-weight:400;text-anchor:middle;dominant-baseline:central;letter-spacing:.5px}
+.vnote{fill:#0f1012;stroke:#8a8e96;stroke-width:1.6;stroke-dasharray:7 5}.vnote.r{stroke:#ff5a5a;fill:#1d0f10}
+.vn.hot .vnote{animation:hotp 1s ease-in-out infinite}
+@keyframes hotp{50%{stroke-opacity:.35;opacity:.7}}
+.vn.hot>g{animation:hotp 1s ease-in-out infinite}
+.vb{fill:#f0524f;stroke:#0b0b0c;stroke-width:2}.vbt{fill:#fff;font-size:14px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.vn.nw{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.vnew{fill:#ffd166}.vnewt{fill:#1b1405;font-size:12px!important;font-weight:800;text-anchor:middle;dominant-baseline:central}
-.ve{stroke:#dfe3ea;stroke-width:2.5;stroke-dasharray:8 6;animation:flow 1s linear infinite}
-.ve.hot{stroke:#ff6b6b;stroke-width:3}.ve.nw{stroke:#ffd166;stroke-width:3.5}
-@keyframes flow{to{stroke-dashoffset:-14}}
-.vl rect{fill:#0f1318;stroke:#4a4f58}.vl text{fill:#dfe3ea;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.vnew{fill:#ffd166}.vnewt{fill:#1b1405;font-size:11px!important;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.ve{stroke:#9a9ea6;stroke-width:2}
+.ve.hot{stroke:#ff6b6b;stroke-dasharray:6 5;animation:flow 1s linear infinite}.ve.nw{stroke:#ffd166;stroke-width:2.6;stroke-dasharray:6 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+.vl rect{fill:#0b0b0c;stroke:#3a3d44}.vl text{fill:#b9bcc3;font-family:"Patrick Hand SC","Patrick Hand",cursive;font-size:13px;text-anchor:middle;dominant-baseline:central}
 .vl.hot rect{stroke:#ff6b6b}.vl.hot text{fill:#ff9b9b}
 
 .tw-sys{display:flex;justify-content:center;margin:10px 0}.tw-sys span{background:#2a2a36;border:1px solid #3d3d52;color:#c8caff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:14px}
@@ -278,13 +280,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .wb-phone{align-self:center;width:210px;height:380px;border-radius:30px;background:#111;padding:12px}.wb-scr{height:100%;border-radius:20px;background:#fff;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
 .wb-scr>b{font-family:Lexend,sans-serif;color:#0d5c3b}.wb-pt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.wb-pt span{width:44px;height:38px;border-radius:8px;background-size:cover}.wb-pt em{margin-left:auto;font-style:normal;color:#0d5c3b}
 .wb-crash{margin:auto;text-align:center;font-size:40px}.wb-crash b{display:block;font-size:17px}.wb-crash small{display:block;font-size:12px;color:#b42318}
-.be{height:100%;display:flex;flex-direction:column;justify-content:space-between}
-.be-l{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center;background:#1b1f26;border:1px solid #2c313a;border-radius:10px;padding:8px 10px}
-.be-l>b{font-family:Lexend,sans-serif;font-size:15px}.be-l>div{display:flex;flex-wrap:wrap;gap:6px}
-.be-c{position:relative;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;border-radius:8px;padding:5px 9px}
-.be-c.nw{outline:3px solid #ffd166;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.be-c em{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:10px;font-weight:800;background:#ffd166;color:#2a1e00;border-radius:6px;padding:0 5px}
-.be-lock,.be-none{font-size:13px;color:#8b909a;border:1px dashed #444a55;border-radius:8px;padding:4px 8px}
-.be-a{text-align:center;color:#5b5fc7;font-size:16px;line-height:1;margin:-2px 0}
+.be{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:4px 2px}
+.be-l{display:grid;grid-template-columns:62px 1fr;gap:4px;align-items:center;border:1.5px dashed #33363c;border-radius:10px;padding:3px 8px}
+.be-l>b{font-family:"Patrick Hand SC",cursive;font-weight:400;font-size:18px;color:#d6d8dd;letter-spacing:.3px}.be-l>div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.be-c{position:relative;min-width:46px;padding:0 1px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.be-c svg{flex:none;width:36px;height:31px}.be-c i{font-style:normal;font-family:"Patrick Hand SC",cursive;font-size:12.5px;line-height:1.05;white-space:nowrap;color:var(--c);text-align:center;letter-spacing:.3px}
+.be-c.nw{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.be-c em{position:absolute;top:-6px;right:0;font-style:normal;font-size:9.5px;font-weight:800;background:#ffd166;color:#2a1e00;border-radius:6px;padding:0 4px;z-index:1}
+.be-lock,.be-none{font-family:"Patrick Hand SC",cursive;font-size:14px;color:#80848c;border:1.5px dashed #3a3d44;border-radius:8px;padding:3px 8px}
+.be-a{text-align:center;color:#9a9ea6;font-size:14px;line-height:1;margin:-4px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -549,7 +552,7 @@ s:[["a","We move bookings out of the spreadsheet into PostgreSQL.","Pick a SQL d
 ["r","So a booking can never point to a batch that doesn't exist?","Constraints protect the data"],
 ["a","Right. And seat + payment are saved in one ACID transaction: both, or neither.","ACID transaction"]],
 n:[["b","Browser","0","1","u"],["w","Web server","1.5","1","s"],["sh","Spreadsheet","3","1","x","","s0","s0"],["pg","PostgreSQL","3","1","d","s0"],
-["t1","trekkers","0","3.2","d","s1"],["t2","batches","1","3.2","d","s1"],["t3","bookings","2","3.2","d","s1"],["t4","payments","3","3.2","d","s1"],
+["t1","trekkers","0","3.2","d","s1"],["t2","batches","1","4.4","d","s1"],["t3","bookings","2","3.2","d","s1"],["t4","payments","3","3.2","d","s1"],
 ["tx","BEGIN … COMMIT\nall or nothing","2.5","4.6","i","s3"]],
 e:[["b","w","HTTPS"],["w","sh","","","s0","s0"],["w","pg","SQL","s0"],["pg","t3","","s1"],["t3","t1","FK","s1"],["t3","t2","FK","s1"],["t4","t3","FK","s1"],["tx","t3","","s3"],["tx","t4","","s3"]]},
 
@@ -668,7 +671,7 @@ s:[["a","Every user, IP and API key gets a token bucket: 10 booking attempts a m
 ["a","Over the limit? 429 Too Many Requests, with Retry-After: 30.","Reply 429"],
 ["r","And the password guessing on login?","Login abuse"],
 ["a","Login gets a stricter limit: 5 tries a minute per account and IP.","Stricter limits where it matters"]],
-n:[["bt","Bots\n9,000 req/s","0","1","x","","","s2"],["tr","Trekkers","0","3.8","u"],["gw","API gateway","1.5","2.4","i"],["bk","Booking\nservice","3","2.4","s","","","s2"],
+n:[["bt","Bots\n9,000 req/s","0","0.2","x","","","s2"],["tr","Trekkers","0","3.8","u"],["gw","API gateway","1.5","2.4","i"],["bk","Booking\nservice","3","2.4","s","","","s2"],
 ["tb","Token bucket\nper user/IP/key","1.5","0.5","i","s0"],["rd","Redis\ncounters","3","0.5","d","s1"],["lg","Login:\n5 tries/min","1.5","4.4","i","s4"]],
 e:[["bt","gw","flood","","","s2"],["tr","gw"],["gw","bk"],["gw","tb","","s0"],["tb","rd","","s1"],["gw","bt","429 Retry-After","s2"]]},
 
@@ -679,7 +682,7 @@ s:[["a","We stop using hash(key) % N. Nodes and keys go on a hash ring instead."
 ["r","So now we can add node F safely?","Grow the cluster"],
 ["a","Yes. Only the keys between E and F move, about one sixth. Everything else stays warm.","Only ~1/N keys move"]],
 n:[["ap","App servers","0","2.4","s"],["md","hash(key) % N\nN: 5 → 6","1.4","2.4","i","","s0","s0"],["rg","Hash ring\n+ virtual nodes","1.4","2.4","i","s0"],
-["A","Cache A","2.2","0.3","d"],["B","Cache B","2.2","1.35","d"],["C","Cache C","2.2","2.4","d"],["D","Cache D","2.2","3.45","d"],["E","Cache E","2.2","4.5","d"],["F","Cache F","3","2.4","d","s4"],["db","DB 100% CPU","0","4.4","d","","s0","s0"]],
+["A","Cache A","2.2","0.3","d"],["B","Cache B","2.2","1.35","d"],["C","Cache C","2.2","2.4","d"],["D","Cache D","2.2","3.45","d"],["E","Cache E","2.2","4.5","d"],["F","Cache F","3.1","1.3","d","s4"],["db","DB 100% CPU","0","4.4","d","","s0","s0"]],
 e:[["ap","md","","","s0"],["ap","rg","","s0"],["md","db","misses","","s0","s0"],["rg","A","","s1"],["rg","C","","s1"],["rg","E","","s1"],["rg","F","~1/6 keys","s4"]]},
 
 {m:["Permit API rejecting every call","Permits issued in 2 s"],
@@ -1496,22 +1499,69 @@ function stepOf(v,ln){let k=-1;for(let i=0;i<=ln&&i<v.s.length;i++)if(v.s[i][2])
 const NSTEP=v=>v.s.filter(l=>l[2]).length;
 function nowT(){if(S.lv>=L.length)return 999;return S.ph==="story"?S.ln:S.ph==="decide"?10:S.ph==="solve"?20+stepOf(V[S.lv],S.ln):999}
 const VC={u:"#1f9fc0",s:"#2fa85a",d:"#d9822b",i:"#7d5bd6",x:"#5d636c",q:"#e8b83a"};
-function vizSVG(v,T){const X=c=>70+(+c)*160,Y=r=>50+(+r)*105,W=124,H=58,vis=(on,off)=>tcode(on,-1)<=T&&T<tcode(off,999),
+/* ---------- sketch-style icons (dark canvas, line icons, hand lettering) ---------- */
+const ICOL={u:"#5cc8e6",s:"#5cc8e6",d:"#6fd6c8",c:"#f2c14e",i:"#b49cff",q:"#f2c14e",x:"#c9ccd1"};
+function kindOf(t,l){l=l||"";
+ if(/redis|cache [a-f]$|^cache/i.test(l))return"cache";
+ if(/hash|ring/i.test(l)&&t!=="s")return"router";
+ if(/worker/i.test(l))return"server";
+ if(t==="u")return /browser/i.test(l)?"browser":"phone";
+ if(t==="s")return"server";
+ if(t==="d")return"db";
+ if(t==="q")return"queue";
+ if(t==="x")return"note";
+ if(/cdn|dns|region/i.test(l))return"globe";
+ if(/zone|standby/i.test(l))return"server";
+ if(/🔒|lock|private|auth|token|login|breaker|bulkhead|timeout|rate|paused/i.test(l))return"shield";
+ if(/log|metric|trace|explain|audit/i.test(l))return"chart";
+ return"router"}
+/* draws an icon centred on (0,0), about 56 wide and 42 tall */
+function SKI(k,c,red){const st=red?"#ff5a5a":c,S=`fill="none" stroke="${st}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
+ switch(k){
+ case"phone":return`<rect x="-15" y="-22" width="30" height="44" rx="6" ${S}/><rect x="-10" y="-14" width="20" height="16" rx="2" fill="#1b2a33"/><path d="M-10,2 L-3,-7 L2,-1 L5,-4 L10,2z" fill="${st}" opacity=".75"/><circle cx="-5" cy="-10" r="2" fill="#f2c14e"/><path d="M-9,8 h18 M-9,13 h12" ${S} stroke-width="2"/><path d="M-4,18 h8" ${S} stroke-width="2"/>`;
+ case"browser":return`<rect x="-26" y="-19" width="52" height="38" rx="5" ${S}/><path d="M-26,-10 h52" ${S}/><circle cx="-20" cy="-14.5" r="1.6" fill="${st}"/><circle cx="-15" cy="-14.5" r="1.6" fill="${st}"/><path d="M-20,14 L-9,0 L-2,8 L4,3 L20,14z" fill="${st}" opacity=".7"/><circle cx="12" cy="-3" r="3" fill="#f2c14e"/>`;
+ case"server":return`<rect x="-26" y="-21" width="52" height="18" rx="4" ${S}/><rect x="-26" y="3" width="52" height="18" rx="4" ${S}/><circle cx="-18" cy="-12" r="2.2" fill="${st}"/><circle cx="-11" cy="-12" r="2.2" fill="${st}"/><circle cx="-18" cy="12" r="2.2" fill="${st}"/><circle cx="-11" cy="12" r="2.2" fill="${st}"/><path d="M-3,-15 h21 M-3,-9 h21 M-3,9 h21 M-3,15 h21" ${S} stroke-width="2"/>`;
+ case"db":return`<path d="M-20,-15 v30 a20,7 0 0 0 40,0 v-30" fill="${red?"#4a1d1d":"#1d3d3b"}" stroke="${st}" stroke-width="2.6"/><path d="M-20,2 a20,7 0 0 0 40,0 v13 a20,7 0 0 1 -40,0z" fill="${st}" opacity=".35"/><ellipse cx="0" cy="-15" rx="20" ry="7" fill="#0b0b0c" stroke="${st}" stroke-width="2.6"/>`;
+ case"cache":{const f=red?"#ff5a5a":"#d8412f",dk=red?"#a32a2a":"#9e2a1f";let s="";
+  [12,2,-8].forEach(y=>{s+=`<path d="M-22,${y} L0,${y+9} L22,${y} L22,${y+6} L0,${y+15} L-22,${y+6}z" fill="${dk}"/><path d="M-22,${y} L0,${y-9} L22,${y} L0,${y+9}z" fill="${f}" stroke="#0b0b0c" stroke-width="1"/>`});
+  return s+`<circle cx="-7" cy="-8" r="3" fill="#fff" opacity=".9"/><path d="M4,-11 l6,3 l-6,3z" fill="#fff" opacity=".9"/>`}
+ case"queue":return`<rect x="-28" y="-12" width="56" height="24" rx="12" ${S}/><rect x="-19" y="-6" width="9" height="12" rx="2" fill="${st}"/><rect x="-6" y="-6" width="9" height="12" rx="2" fill="${st}" opacity=".7"/><rect x="7" y="-6" width="9" height="12" rx="2" fill="${st}" opacity=".45"/><path d="M-28,-19 h56 M22,-23 l6,4 l-6,4" ${S} stroke-width="2"/>`;
+ case"globe":return`<circle r="20" ${S}/><ellipse rx="8.5" ry="20" ${S} stroke-width="2"/><path d="M-20,0 h40 M-17,-10 h34 M-17,10 h34" ${S} stroke-width="2"/>`;
+ case"shield":return`<path d="M0,-22 L18,-15 V0 C18,12 9,18 0,22 C-9,18 -18,12 -18,0 V-15z" ${S}/><rect x="-7" y="-3" width="14" height="11" rx="2" fill="${st}"/><path d="M-4,-3 v-4 a4,4 0 0 1 8,0 v4" ${S} stroke-width="2"/>`;
+ case"chart":return`<rect x="-24" y="-19" width="48" height="38" rx="5" ${S}/><path d="M-15,10 v-6 M-6,10 v-14 M3,10 v-9 M12,10 v-18" ${S} stroke-width="4"/>`;
+ default:return`<circle r="20" ${S}/><path d="M-12,0 h9 M-3,0 L9,-10 M-3,0 L11,0 M-3,0 L9,10" ${S} stroke-width="2.2"/><path d="M5,-12 l5,2 l-2,5 M8,-3 l3,3 l-3,3 M5,12 l5,-2 l-2,-5" ${S} stroke-width="2"/>`}}
+function icoSVG(k,c,sz){return`<svg viewBox="-30 -26 60 52" width="${sz}" height="${sz*52/60}" aria-hidden="true">${SKI(k,c)}</svg>`}
+
+function vizSVG(v,T){const X=c=>70+(+c)*160,Y=r=>50+(+r)*105,vis=(on,off)=>tcode(on,-1)<=T&&T<tcode(off,1e9),
  hot=h=>{h=(h||"").trim();if(!h)return false;return h[0]==="!"?T>=tcode(h.slice(1)):T<tcode(h)},nb={};
- let s=`<svg viewBox="0 0 620 600" role="img" aria-label="Architecture diagram"><defs><marker id="va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#dfe3ea"/></marker><marker id="vr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#ff6b6b"/></marker></defs>`;
- v.n.forEach(n=>{if(vis(n[5],n[6]))nb[n[0]]={x:X(n[2]),y:Y(n[3]),n}});
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;v.n.forEach(n=>{const x=X(n[2]),y=Y(n[3]),m=Math.max(...n[1].split("\n").map(t=>t.length));x0=Math.min(x0,x-Math.max(62,m*4.6));x1=Math.max(x1,x+Math.max(62,m*4.6));y0=Math.min(y0,y-56);y1=Math.max(y1,y+60)});
+ let vw=Math.max(x1-x0,420),vh=Math.max(y1-y0,400);const ar=620/600;if(vw/vh>ar)vh=vw/ar;else vw=vh*ar;const vx=(x0+x1)/2-vw/2,vy=(y0+y1)/2-vh/2;
+ let s=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Architecture diagram"><defs><marker id="va" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#9a9ea6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="vr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#ff6b6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="vy" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`;
+ v.n.forEach(n=>{if(!vis(n[5],n[6]))return;const ls=n[1].toUpperCase().split("\n"),k=kindOf(n[4],n[1]),x=X(n[2]),y=Y(n[3]);
+  const fs=Math.min(15,150/(Math.max(...ls.map(t=>t.length))*.6));
+  /* box used to clip arrows: icon on top, label underneath; notes are a dashed card */
+  const b=k==="note"?{l:x-62,r:x+62,t:y-29,bt:y+29}:{l:x-34,r:x+34,t:y-34,bt:y+8+ls.length*fs*1.15+4};
+  nb[n[0]]={x,y,n,ls,k,fs,b}});
  let lab="";
- v.e.forEach(e=>{const A=nb[e[0]],B=nb[e[1]];if(!A||!B||!vis(e[3],e[4]))return;const dx=B.x-A.x,dy=B.y-A.y;if(!dx&&!dy)return;
-  const k=Math.min(dx?(W/2+6)/Math.abs(dx):1e9,dy?(H/2+6)/Math.abs(dy):1e9),h=hot(e[5]),nw=T>=20&&tcode(e[3],-1)===T;
-  const x1=A.x+dx*k,y1=A.y+dy*k,x2=B.x-dx*k,y2=B.y-dy*k;
-  s+=`<line class="ve${h?" hot":""}${nw?" nw":""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${h?"vr":"va"})"/>`;
-  const l=(e[2]||"").trim();if(l){const mx=(x1+x2)/2,my=(y1+y2)/2,w=l.length*7.4+16;lab+=`<g class="vl${h?" hot":""}"><rect x="${mx-w/2}" y="${my-12}" width="${w}" height="24" rx="12"/><text x="${mx}" y="${my+1}">${esc(l)}</text></g>`}});
+ const cyOf=P=>P.k==="note"?P.y:P.y-13,pairs={};const pc={};v.e.forEach(e=>{if(nb[e[0]]&&nb[e[1]]&&vis(e[3],e[4])){const k=[e[0],e[1]].sort().join("|");pc[k]=(pc[k]||0)+1}});const edgePt=(P,dx,dy)=>{const cx=P.x,cy=cyOf(P);let t=1e9;
+  if(dx>0)t=Math.min(t,(P.b.r-cx)/dx);if(dx<0)t=Math.min(t,(P.b.l-cx)/dx);if(dy>0)t=Math.min(t,(P.b.bt-cy)/dy);if(dy<0)t=Math.min(t,(P.b.t-cy)/dy);return[cx+dx*t,cy+dy*t]};
+ v.e.forEach(e=>{const A=nb[e[0]],B=nb[e[1]];if(!A||!B||!vis(e[3],e[4]))return;
+  const ax=A.x,ay=cyOf(A),bx=B.x,by=cyOf(B),dx=bx-ax,dy=by-ay;if(!dx&&!dy)return;const pk=[e[0],e[1]].sort().join("|"),pn=pairs[pk]=(pairs[pk]||0)+1;
+  const h=hot(e[5]),nw=T>=20&&tcode(e[3],-1)===T;let[x1,y1]=edgePt(A,dx,dy),[x2,y2]=edgePt(B,-dx,-dy);
+  const L2=Math.hypot(x2-x1,y2-y1),g=Math.min(7,L2/4),ux=(x2-x1)/(L2||1),uy=(y2-y1)/(L2||1);x1+=ux*g;y1+=uy*g;x2-=ux*g;y2-=uy*g;if(pn>1){const sg=e[0]<e[1]?1:-1,o=(pn-1)*20*sg;x1+=-uy*o;y1+=ux*o;x2+=-uy*o;y2+=ux*o}
+  s+=`<line class="ve${h?" hot":""}${nw?" nw":""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${h?"vr":nw?"vy":"va"})"/>`;
+  const l=(e[2]||"").trim();if(l){const cf=pn>1?.76:.24,f=pc[pk]>1?(e[0]<e[1]?cf:1-cf):.5,mx=x1+(x2-x1)*f,my=y1+(y2-y1)*f,w=l.length*6.6+14;lab+=`<g class="vl${h?" hot":""}"><rect x="${mx-w/2}" y="${my-11}" width="${w}" height="22" rx="6"/><text x="${mx}" y="${my+1}">${esc(l)}</text></g>`}});
  s+=lab;
- Object.values(nb).forEach(({x,y,n})=>{const h=hot(n[7]),nw=T>=20&&tcode(n[5],-1)===T,ls=n[1].split("\n");
-  s+=`<g class="vn${h?" hot":""}${nw?" nw":""}" style="transform-origin:${x}px ${y}px"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="16" fill="${VC[n[4]]}"/>`+
-  `<text x="${x}" y="${y-(ls.length-1)*8.5}" fill="${n[4]==="q"?"#1b1405":"#fff"}">${ls.map((t,i)=>`<tspan x="${x}" dy="${i?17:0}">${esc(t)}</tspan>`).join("")}</text>`+
-  (h?`<circle cx="${x+W/2-4}" cy="${y-H/2+4}" r="11" class="vb"/><text x="${x+W/2-4}" y="${y-H/2+5}" class="vbt">!</text>`:"")+
-  (nw?`<rect x="${x-W/2+8}" y="${y-H/2-11}" width="42" height="20" rx="10" class="vnew"/><text x="${x-W/2+29}" y="${y-H/2}" class="vnewt">NEW</text>`:"")+`</g>`});
+ Object.values(nb).forEach(({x,y,n,ls,k,fs,b})=>{const h=hot(n[7]),nw=T>=20&&tcode(n[5],-1)===T,c=ICOL[k==="cache"?"c":n[4]];
+  let g=`<g class="vn${h?" hot":""}${nw?" nw":""}" style="transform-origin:${x}px ${y}px">`;
+  if(k==="note"){g+=`<rect x="${b.l}" y="${b.t}" width="${b.r-b.l}" height="${b.bt-b.t}" rx="10" class="vnote${h?" r":""}"/>`+
+   `<text class="vt" x="${x}" y="${y-(ls.length-1)*fs*.58}" fill="${h?"#ff8a8a":"#d6d8dd"}" style="font-size:${fs}px">${ls.map((t,i)=>`<tspan x="${x}" dy="${i?fs*1.15:0}">${esc(t)}</tspan>`).join("")}</text>`}
+  else{g+=`<g transform="translate(${x},${y-13})">${SKI(k,c,h)}</g>`+
+   `<text class="vt" x="${x}" y="${y+8+fs*.6}" fill="${h?"#ff8a8a":c}" style="font-size:${fs}px">${ls.map((t,i)=>`<tspan x="${x}" dy="${i?fs*1.15:0}">${esc(t)}</tspan>`).join("")}</text>`}
+  const bx=k==="note"?b.r-6:x+28,by=k==="note"?b.t+4:y-34;
+  g+=(h?`<circle cx="${bx}" cy="${by}" r="10" class="vb"/><text x="${bx}" y="${by+1}" class="vbt">!</text>`:"")+
+   (nw?`<rect x="${x-21}" y="${b.t-17}" width="42" height="17" rx="8" class="vnew"/><text x="${x}" y="${b.t-8}" class="vnewt">NEW</text>`:"")+`</g>`;
+  s+=g});
  return s+"</svg>"}
 /* ---------- right panel tabs: Live fix · Website · Backend ---------- */
 let VZT="arch";
@@ -1559,13 +1609,14 @@ const BEL=[["Clients",[["Browser",0],["Mobile app",12],["Partner apps",12]]],
 ["Async",[["Kafka queue",10],["Job workers",23],["Redis pub/sub",24],["Event log",27]]],
 ["Data",[["PostgreSQL",6],["Indexes",9],["Replicas",5],["Shards ×4",4],["Seat leader",7],["Redis cache",3],["Hash ring",15],["Seat locks",22],["Elasticsearch",21],["S3 blobs",20],["PostGIS",25]]],
 ["Ops",[["Multi-zone",18],["Standby region",18],["Logs · metrics · traces",19]]]];
+const BET={Clients:"u",Edge:"i",Services:"s",Async:"q",Data:"d",Ops:"i"};
 const BEC={Clients:"#1f9fc0",Edge:"#7d5bd6",Services:"#2fa85a",Async:"#c9971f",Data:"#d9822b",Ops:"#5d636c"};
 function backendHTML(c,end){const pos=k=>L.findIndex(l=>l.k===k),lv=end?L.length:S.lv,fixing=!end&&(S.ph==="solve"||S.ph==="learn");
  let have=0,tot=0;
  const rows=BEL.map(([lay,cs])=>{const chips=cs.map(([n,k])=>{tot++;const p=pos(k),on=p<lv||(p===lv&&fixing),nw=p===lv&&fixing;if(on)have++;
-   return on?`<span class="be-c${nw?" nw":""}" style="--c:${BEC[lay]}">${nw?"<em>NEW</em>":""}${esc(n)}</span>`:""}).join("");
+   const ty=BET[lay],kk=kindOf(ty,n),cc=ICOL[kk==="cache"?"c":ty];return on?`<span class="be-c${nw?" nw":""}" style="--c:${cc}">${nw?"<em>NEW</em>":""}${icoSVG(kk,cc,26)}<i>${esc(n)}</i></span>`:""}).join("");
   const lock=cs.filter(([n,k])=>!(pos(k)<lv||(pos(k)===lv&&fixing))).length;
-  return `<div class="be-l"><b style="color:${BEC[lay]}">${lay}</b><div>${chips||`<span class="be-none">nothing yet</span>`}${lock?`<span class="be-lock">🔒 ${lock} later</span>`:""}</div></div>`}).join(`<div class="be-a">↓</div>`);
+  return `<div class="be-l"><b>${lay}</b><div>${chips||`<span class="be-none">nothing yet</span>`}${lock?`<span class="be-lock">🔒 ${lock} later</span>`:""}</div></div>`}).join(`<div class="be-a">↓</div>`);
  return {html:`<div class="be">${rows}</div>`,have,tot}}
 function vizPanel(c,end){const v=end?VEND:V[S.lv],T=nowT();let cap,good,dots="";
  if(end){cap="Five years later";good=true}
