@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Code Explorer: System Design Trail</title>
-<meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 28 system design concepts over five years.">
+<meta name="description" content="A slide-style story game by Satyaki Das: two friends build a trekking startup and learn 38 system design concepts over five years.">
 <meta name="claude:search" content="system design game, code explorer, satyaki das, trekking startup, client-server, scaling, load balancing, caching, sharding, replication, CAP, kafka, microservices, api gateway, rate limiting, consistent hashing, proxies, fault tolerance, high availability, observability">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Patrick+Hand+SC&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -108,8 +108,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #dlg h2{font-family:Lexend;font-weight:600;margin:0 0 10px;font-size:38px}
 .map{position:relative;height:540px;border-radius:30px;overflow:hidden;background:#123 center/cover}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
-.mp{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;text-align:center;width:138px}
-.mp .pin{display:block;margin:0 auto}.mp span{display:block;font-size:14px;font-weight:800;line-height:1.15;background:rgba(10,12,16,.8);border-radius:12px;padding:4px 8px;margin-top:2px}
+.mp{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;text-align:center;width:124px}
+.mp .pin{display:block;margin:0 auto}.mp span{display:block;font-size:13px;font-weight:800;line-height:1.15;background:rgba(10,12,16,.8);border-radius:12px;padding:4px 8px;margin-top:2px}
 .mp:disabled{cursor:default;opacity:.65}
 .mp:not(:disabled):hover span{background:var(--dot);color:#111}
 .res{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:15px}
@@ -1435,6 +1435,309 @@ const OPT=[
 ["Logs with request IDs, p95/p99 metrics with alerts, and distributed tracing across services.","Add print statements around every call in checkout and redeploy, then read the server logs when someone complains.","Alert only on CPU usage.","Watch the average latency chart more closely, with a bigger dashboard on the office TV."]];
 L.forEach((c,i)=>{if(!OPT[i]||!c.o[0][1])return console.warn("opts: check",i);OPT[i].forEach((t,j)=>c.o[j][0]=t)});
 
+/* ---------- 10 more checkpoints (gaps vs designed-to-scale course) ---------- */
+TOPICS.push("Latency, Throughput & Napkin Math","Unique IDs at Scale","Storage Engines (B-tree vs LSM)","Consensus & Leader Election","Service Discovery","Batch & Stream Processing","Authentication","Authorization","Encryption & Secrets","Testing & CI/CD");
+const NEW10=[
+/* k28 napkin math, after k7 */
+{after:7,L:{k:28,y:"Year 3 · Mar",bg:"ridge",t:"Count Before You Climb",w:"Office whiteboard, Bengaluru",u:1800000,al:"Diwali sale in 3 weeks · 10× traffic expected · nobody knows the limit",
+d:[["r","Big news! 🎉 Diwali early-bird sale in 3 weeks. Marketing expects 10 times our normal traffic."],
+["k","Will our servers survive? I think… probably? 😬"],
+["n","“Probably” is not a plan. Last time we guessed, the site died at 9 PM."],
+["p","Also, people already say the site feels “slow”. Slow how? Nobody has a number."],
+["a","Then let's count before we climb. How many people, how many requests, how fast?"],
+["v","Two numbers matter here: latency and throughput.",null,DF(["Latency","How long one request takes, from click to answer."],["Throughput","How many requests the system can handle every second."])]],
+q:"How should the team prepare for a sale with 10 times the traffic?",
+o:[["Do napkin math to estimate peak requests per second, then load-test the system at that number.",1,"Round-number estimates tell you what to build, and a load test proves it before real users arrive."],
+["Add 10 times more servers of every kind the week before the sale, since traffic will be 10 times higher.",0,"Expensive and still a guess: the database or a partner API may break long before the web servers do."],
+["Wait and watch the dashboards on sale day, and add servers the moment CPU goes above 80%.",0,"New servers take minutes to start; a sale spike hits in seconds."],
+["Measure only the average response time, since that shows how fast the site feels.",0,"The average hides the slowest users. p95 and p99 show what people actually complain about."]],
+ln:"Latency is how long one request takes; throughput is how many requests a system handles per second. Napkin (back-of-the-envelope) math estimates load and capacity with round numbers before you build.",
+pts:["Watch p95 and p99 latency, not the average: the slowest users matter most.","Peak traffic is often 3 to 10 times the daily average. Plan for the peak.","Know rough costs: memory read ~100 ns, SSD read ~100 µs, Chennai to Mumbai round trip ~30 ms."],
+note:"Estimate peak load with round numbers before you build, then load-test it.",dg:{t:"chain",n:["2M visitors","÷ 3,600 s","× 5 peak","≈ 2,800\nreq/s"]}},
+V:{m:["Sale in 3 weeks · capacity unknown","Plan: 3,000 req/s, load-tested"],
+s:[["v","Napkin math. 2 million visitors expected in the first hour. That's about 550 per second on average.","Average load",DF(["Napkin math","Quick estimates with round numbers, done before building anything."])],
+["k","But they don't arrive evenly. At 9 PM sharp it's maybe 5 times that. So we plan for about 2,800 per second.","Peak = 5 × average",DF(["Peak load","The busiest moment, often several times the average."])],
+["r","So we design for rush hour, not for the lunch break. 🚦"],
+["k","One server handles about 300 requests per second. 2,800 divided by 300 is 10 servers. We run 12, plus spare.","12 servers + spare"],
+["n","And the latency goal: p95 under 300 ms. The average can lie. The slowest 5% are the ones who tweet. 😅",null,DF(["p95 latency","95% of requests are faster than this; the slowest 5% are slower."])],
+["v","Last step: we don't trust the math blindly. We load-test with fake traffic at 3,000 requests per second.","Load test at 3,000 req/s",DF(["Load test","Sending fake traffic to find where the system breaks, before real users do."])],
+["s","Load test done. At 3,000 per second, p95 was 210 ms. At 4,500 the database started crying. 😭",null,{re:"😂 3"}],
+["a","Good. Now we know our real limit, before the trekkers find it for us."],
+["r","",null,{st:["🧮📈","Math saves the day"]}]],
+n:[["tr","Trekkers\n2M in 1 hour","0","2.2","u"],["q","Will it survive?\n10× traffic","1.5","2.2","x","","s0","s0"],["sv","Web servers\n(how many?)","3","2.2","s","","s2","s1"],
+["avg","Average\n550 / s","1.5","0.8","x","s0"],["pk","Peak\n2,800 / s","1.5","2.2","x","s1"],["sv2","12 servers\n+ spare","3","2.2","s","s2"],["lt","Load test\n3,000 req/s","3","4","i","s3"]],
+e:[["tr","q","10× traffic","","s0"],["q","sv","","","s0"],["tr","avg","2M ÷ 3,600 s","s0"],["avg","pk","× 5 at 9 PM","s1"],["pk","sv2","÷ 300 per server","s2"],["lt","sv2","fake traffic","s3"]]}},
+
+/* k29 unique IDs, after k4 (sharding) */
+{after:4,L:{k:29,y:"Year 3 · Jan",bg:"sunset",t:"Two Bookings, One ID",w:"Support desk, Bengaluru",u:1200000,al:"Duplicate booking IDs across shards · 37 trekkers see someone else's trip",
+d:[["k","Weird bug. Two different trekkers both got booking ID HT-58213. One for Hampta, one for Kedarkantha. 😳"],
+["p","One of them called asking why her ticket says Kedarkantha. She booked Hampta."],
+["k","Since sharding, each of the 4 shards makes its own IDs with an auto-increment counter. Shard A and shard C both reached 58213 on the same day.",null,DF(["Auto-increment","A database counter that gives each new row the next number: 1, 2, 3…"])],
+["r","So our four databases are counting on their own, like four cashiers sharing one receipt book? 🙃"],
+["n","And we can't ask one central database for every ID. That's one slow, fragile choke point again."],
+["v","We need IDs that are unique everywhere, made by any server without asking anyone, and roughly sorted by time."]],
+q:"How should HimalayanTreks create booking IDs now that bookings live on 4 shards?",
+o:[["Snowflake-style IDs: a timestamp, a machine ID and a counter packed into one 64-bit number.",1,"Any server can make IDs alone, they never clash, and they sort roughly by time."],
+["Keep auto-increment, but start each shard at a different number: shard A at 1, shard B at 1 million, and so on.",0,"Works until a shard runs past its range, and adding a fifth shard means renumbering."],
+["One central database that hands out the next ID to every server, for every booking.",0,"Every booking now waits on one machine. It's a bottleneck and a single point of failure."],
+["Use the trekker's phone number plus the trek date as the booking ID.",0,"Two bookings by one person on one date clash, and it leaks personal data in every link."]],
+ln:"In a distributed system, IDs must be unique without one central counter. Common choices are random UUIDs or Snowflake-style IDs (time + machine + sequence), which are also roughly sorted by time.",
+pts:["Snowflake: 41 bits of milliseconds, 10 bits of machine ID, 12 bits of sequence: 4,096 IDs per millisecond per machine.","Random UUIDs need no coordination but are long and unordered, which slows database indexes.","Show customers a short public code, and keep the internal ID separate."],
+note:"Make IDs unique without a central counter: time + machine + sequence (Snowflake), or UUIDs.",dg:{t:"chain",n:["Timestamp\n41 bits","Machine\n10 bits","Sequence\n12 bits","Booking ID"]}},
+V:{m:["2 bookings share ID HT-58213","Unique IDs on every shard"],
+s:[["v","We stop letting databases count. Each app server makes its own IDs, Snowflake style.","ID generator in each server",DF(["Snowflake ID","A 64-bit ID made of the time, a machine number and a counter, so any server can make unique IDs on its own."])],
+["k","The first 41 bits are the time in milliseconds. That alone keeps IDs roughly in time order.","Part 1: the timestamp"],
+["r","Like writing the date at the start of every receipt. 🧾"],
+["k","Then 10 bits for the machine number, so server 7 and server 8 can never clash. Then a 12-bit counter for IDs made in the same millisecond.","Machine ID + sequence",DF(["Sequence number","A small counter that restarts every millisecond, for IDs made at the same instant."])],
+["n","4,096 IDs per millisecond per server. Even Diwali can't use that up. 😄"],
+["s","What if a server's clock jumps backwards?"],
+["v","Good catch, Sneha. The generator waits until the clock catches up, so it never repeats an ID.",null,DF(["Clock skew","When computer clocks disagree or jump, which can break time-based IDs."])],
+["p","And trekkers still see a short code like HT-7Q4K, made from the long number.","Short public code"],
+["s","Generated 10 million IDs across 40 servers. Zero duplicates. ✅"],
+["r","",null,{st:["🆔✨","One of a kind"]}]],
+n:[["ap","App servers","0","2.2","s"],["ac","Shard A\ncounter 58213","1.5","0.8","d","","s0","s0"],["cc","Shard C\ncounter 58213","1.5","3.6","d","","s0","s0"],["dup","Same ID\nHT-58213!","3","2.2","x","","s0","s0"],
+["gen","ID generator\n(Snowflake)","1.5","2.2","i","s0"],["id","time · machine\n· sequence","3","0.8","x","s1"],["sa","Shards A–D","3","2.2","d","s2"],["pc","Public code\nHT-7Q4K","1.5","4","x","s3"]],
+e:[["ap","ac","new booking","","s0"],["ap","cc","new booking","","s0"],["ac","dup","","","s0"],["cc","dup","","","s0"],["ap","gen","next ID","s0"],["gen","id","","s1"],["gen","sa","save","s2"],["gen","pc","","s3"]]}},
+
+/* k32 service discovery, after k12 */
+{after:12,L:{k:32,y:"Year 3 · Dec",bg:"ridge",t:"Who Moved My Service?",w:"Neha's desk, Bengaluru",u:3900000,al:"340 failed checkouts · “connection refused” to Payments at 10.0.3.17",
+d:[["n","We now run Bookings, Payments and Guides as separate services that scale up and down on their own. Nice, right? 😎"],
+["k","Not nice. Checkout failed 340 times last night with “connection refused”."],
+["k","Bookings calls Payments at 10.0.3.17, written in a config file. Payments scaled down at 2 AM and that server was gone."],
+["p","Trekkers saw “Payment service unavailable”. One of them sent us a poem about it. 📝"],
+["f","And when new Payments servers start, nobody tells Bookings they exist. They just sit there idle."],
+["r","So our services are calling old phone numbers from a diary? ☎️"],
+["v","Exactly. Servers come and go every few minutes now. Hard-coded addresses can't keep up."]],
+q:"How should Bookings find healthy Payments servers when servers change all the time?",
+o:[["A service registry: servers register themselves, health checks remove dead ones, and callers look up healthy servers by name.",1,"Addresses are always current, and dead servers drop out on their own."],
+["Update the config file by hand every time a server starts or stops.",0,"Servers change every few minutes; people can't keep up, especially at 2 AM."],
+["Never scale down, so the IP addresses never change.",0,"Expensive, and servers still crash and get replaced with new addresses."],
+["Send every internal call through the public internet and our CDN, so the CDN keeps track of where the servers are.",0,"A CDN caches content for users; it doesn't know which internal servers are healthy."]],
+ln:"Service discovery lets services find each other by name. Instances register in a registry (Consul, etcd, or Kubernetes DNS), health checks remove dead ones, and callers or a load balancer pick a healthy instance.",
+pts:["Client-side discovery: the caller asks the registry and picks an instance. Server-side: a load balancer does it.","Health checks and short leases remove crashed instances automatically.","In Kubernetes, a name like payments.internal resolves to healthy pods through DNS."],
+note:"Find services by name through a registry with health checks, not by hard-coded IPs.",dg:{t:"fan",n:["Service\nregistry","payments →\n10.0.3.21","payments →\n10.0.3.22","guides →\n10.0.4.9"]}},
+V:{m:["340 failed checkouts · “connection refused”","Services find each other by name"],
+s:[["v","We add a service registry. Think of it as a live phone book for our services.","Add a service registry",DF(["Service registry","A live list of which servers run each service, and where."])],
+["n","When a Payments server starts, it registers itself: “I'm payments, at 10.0.3.21, port 8080.”","Servers register themselves"],
+["k","Every 10 seconds the registry checks each server's health. Miss three checks and it's removed from the list.","Health checks remove dead ones",DF(["Health check","A small regular request that proves a server is alive and working."])],
+["r","So the phone book deletes people who stop picking up. Harsh, but fair. 😂",null,{re:"😂 3"}],
+["k","Bookings now asks for “payments” by name, gets the healthy addresses, and spreads calls across them.","Call by name",DF(["Service discovery","Finding where a service is running by asking for it by name."])],
+["f","In Kubernetes this is built in. payments.internal just works through DNS."],
+["s","Killed two Payments servers during a test checkout. Bookings switched to the others in 8 seconds. ✅"],
+["p","No poems this week. I'm almost disappointed. 🥲"]],
+n:[["bk","Bookings svc","0","2.2","s"],["cfg","Config file\n10.0.3.17","0","4","x","","s3"],["old","10.0.3.17\n(scaled away)","1.5","2.2","x","","s0","s0"],
+["reg","Service registry","1.5","2.2","i","s0"],["p1","Payments\n10.0.3.21","3","1","s","s1"],["p2","Payments\n10.0.3.22","3","3.4","s","s1"]],
+e:[["bk","old","connection refused","","s0","s0"],["cfg","bk","","","s3"],["p1","reg","register","s1"],["p2","reg","register","s1"],["reg","p1","health ✓","s2"],["reg","p2","health ✓","s2"],["bk","reg","where is payments?","s3"]]}},
+
+/* k30 storage engines, after k14 */
+{after:14,L:{k:30,y:"Year 4 · Apr",bg:"summit",t:"A Million Pings",w:"Kedarkantha base camp",u:5300000,al:"GPS ping writes p95 900 ms · 12,500 writes/s · guides stuck on “Sending location…”",
+d:[["f","Live guide tracking is a hit. Every guide phone sends a GPS ping every 2 seconds. 📍"],
+["n","That's 25,000 guides on the trail at peak. 12,500 writes per second, just into the pings table."],
+["k","PostgreSQL is struggling. Every insert also updates a B-tree index, which means jumping around the disk. Writes take 900 ms."],
+["p","Guides see “Sending location…” spinning forever. One guide now just shouts his location. 📢"],
+["r","Can't we just buy a faster disk? 🙂"],
+["v","We could, but the real issue is the storage engine. Ours is built for reading and updating, not for a firehose of new rows."]],
+q:"Which storage fits 12,500 GPS pings per second, written once and read by guide and time?",
+o:[["A write-optimized store built on an LSM tree, like Cassandra, partitioned by guide and day.",1,"LSM trees turn random writes into fast sequential ones, and partitions make “guide X today” a small read."],
+["Keep PostgreSQL and add five more indexes to the pings table, so every kind of map query is fast later.",0,"Every extra index makes each write slower. That's the exact problem we have."],
+["Keep all pings in Redis only, forever, since memory is the fastest storage there is.",0,"Memory is expensive and limited; months of pings won't fit, and a restart can lose them."],
+["Write each ping as its own small file in blob storage.",0,"Blob storage is for big files. Billions of tiny files are slow to write, list and read."]],
+ln:"A storage engine decides how a database lays data on disk. B-trees update pages in place: great for reads and updates. LSM trees write to memory and a log, flush sorted files, and merge them later: great for heavy writes.",
+pts:["LSM tree: writes go to a commit log and an in-memory table, then flush as sorted files (SSTables) that compaction merges.","Writes are fast and sequential; reads may check several files, helped by Bloom filters.","Cassandra, ScyllaDB and RocksDB use LSM trees; PostgreSQL and MySQL use B-trees."],
+note:"B-trees for read-heavy data with updates, LSM trees for write-heavy streams.",dg:{t:"chain",n:["Write","Memtable\n(memory)","SSTable\nfiles","Compaction"]}},
+V:{m:["Ping writes 900 ms · guides stuck","12,500 writes/s at 5 ms"],
+s:[["v","Pings go to a new store built on an LSM tree, Cassandra. It's made for exactly this: lots of writes, read by time.","Add an LSM store",DF(["LSM tree","Log-structured merge tree: writes go to memory first, then to sorted files that are merged later."],["B-tree","A sorted tree updated in place on disk; great for reads and updates."])],
+["k","Each ping is appended to a commit log and an in-memory table. No jumping around the disk, so a write takes about 1 ms.","Writes go to memory + log",DF(["Memtable","The in-memory part of an LSM tree that collects new writes."])],
+["r","So instead of filing every paper in the right drawer, we drop it in an inbox and sort later? 📥"],
+["k","Exactly! When the memtable fills up, it's written to disk as one sorted file. Later, compaction merges small files into bigger ones.","Flush and compact",DF(["SSTable","A sorted file on disk that is never changed after it's written."],["Compaction","Merging many small sorted files into fewer big ones in the background."])],
+["n","And we partition by guide and day, so “where was guide 118 today?” reads one small partition.","Partition by guide + day"],
+["v","Bookings and payments stay in PostgreSQL. Right engine for the right job."],
+["s","Simulated 15,000 pings per second for an hour. p95 write: 5 ms. ✅"],
+["p","The shouting guide has been told he can stop now. 📢🙅",null,{re:"😂 4"}]],
+n:[["gp","Guide phones\n12,500 pings/s","0","2.2","u"],["pg","PostgreSQL\n(bookings)","1.6","0.8","d","","","s0"],["slow","900 ms\nper write","3","0.8","x","","s0","s0"],
+["ls","Cassandra\n(LSM tree)","1.6","3.2","d","s0"],["mt","Memtable\n+ commit log","3","3.2","i","s1"],["ss","Sorted files\n(SSTables)","3","4.6","d","s2"],["pk","guide 118 ·\ntoday","1.6","4.6","x","s3"]],
+e:[["gp","pg","pings","","s0"],["pg","slow","","","s0"],["gp","ls","pings","s0"],["ls","mt","append","s1"],["mt","ss","flush","s2"],["ss","pk","one partition","s3"]]}},
+
+/* k34 authentication, after k30 */
+{after:30,L:{k:34,y:"Year 4 · May",bg:"jungle",t:"Who Are You, Really?",w:"Security war room, Bengaluru",u:5500000,al:"212 accounts taken over · passwords stored as MD5 · login cookies never expire",
+d:[["d","🚨 212 trekker accounts were logged in from the same server last night. The password was correct every time."],
+["k","Correct passwords? How?"],
+["d","Another website got hacked and leaked emails and passwords. People reuse passwords, so attackers tried them here.",null,DF(["Credential stuffing","Trying leaked username and password pairs from one site on other sites."])],
+["d","And our users table stores passwords as MD5. Today that's almost like plain text. 😬"],
+["r","MD5 sounds like a robot from a space movie. Is it bad? 🤖",null,{re:"😂 3"}],
+["v","Very bad. And our login cookie never expires. Steal it once and you're in forever."],
+["p","Trekkers are asking why someone booked a Roopkund trek in their name."]],
+q:"How should HimalayanTreks fix login and keep accounts safe?",
+o:[["Hash passwords with bcrypt, add OTP or Google sign-in, use short-lived tokens and rate-limit logins.",1,"Leaked hashes become useless, a stolen password alone isn't enough, and stolen tokens expire fast."],
+["Encrypt the passwords with one secret key, so support can decrypt and read them out when a user forgets.",0,"If that key leaks, every password leaks. Passwords should be hashed, never readable."],
+["Force everyone to change their password every week, with 20 characters and symbols.",0,"People write them down or reuse patterns. It doesn't stop credential stuffing."],
+["Hide the login page behind a secret URL so attackers can't find it.",0,"Attackers find it in minutes. Hiding isn't security."]],
+ln:"Authentication proves who a user is. Store only slow, salted password hashes (bcrypt, Argon2), add a second factor, and use short-lived session tokens. OAuth and OpenID Connect let users sign in with a trusted provider.",
+pts:["Never store passwords; store slow salted hashes so a leaked table is useless.","MFA (an OTP or a passkey) stops attackers who know the password.","Short-lived access tokens plus refresh tokens limit the damage of a stolen token."],
+note:"Hash passwords slowly, add a second factor, keep tokens short-lived.",dg:{t:"chain",n:["Password","Salt +\nbcrypt","Hash in\nDB","OTP ✓"]}},
+V:{m:["212 accounts taken over","Hashed passwords · OTP · short tokens"],
+s:[["d","First, passwords. We store a bcrypt hash with a random salt. It's slow on purpose: a billion guesses take years, not minutes.","bcrypt + salt",DF(["Hash","A one-way scramble: easy to compute, impossible to reverse."],["Salt","Random data added to each password before hashing, so the same password gives different hashes."])],
+["r","So even if someone steals the table, they get scrambled eggs, not eggs. 🍳",null,{re:"😂 4"}],
+["d","Old hashes are upgraded the next time each user logs in. And the 212 hacked accounts must reset their password."],
+["d","Second, a second factor. New device? We send an OTP to the phone. Or you sign in with Google, using OAuth.","OTP + Google sign-in",DF(["MFA","Multi-factor authentication: a password plus something you have, like your phone."],["OAuth / OpenID Connect","Standards that let you sign in with an account from a trusted provider like Google."])],
+["k","Third, tokens. After login the auth service gives a token valid for 15 minutes, plus a refresh token. The forever-cookie is gone.","Short-lived tokens",DF(["Refresh token","A longer-lived token used only to get a new short access token."])],
+["n","And the gateway limits logins to 5 tries per minute per account. Credential stuffing becomes very slow stuffing.","Rate-limit logins"],
+["s","Tried 1,000 leaked passwords on a test account. Blocked after 5, and a new device asked for an OTP. ✅"],
+["p","",null,{st:["🔐👍","Locked tight"]}]],
+n:[["at","Attacker\nleaked passwords","0","0.8","x","","","s3"],["us","Trekker","0","3.4","u"],["au","Auth service","1.6","2.2","s"],
+["db","Users table\nMD5","3","2.2","d","","s0","s0"],["db2","Users table\nbcrypt + salt","3","2.2","d","s0"],["otp","OTP / Google\nsign-in","1.6","4.2","i","s1"],["tk","Token\n15 min","3","4","x","s2"],["rl","Login limit\n5 tries/min","1.6","0.5","i","s3"]],
+e:[["at","au","stolen passwords","","","s3"],["us","au","log in"],["au","db","","","s0"],["au","db2","check hash","s0"],["au","otp","2nd factor","s1"],["au","tk","issue","s2"],["rl","au","","s3"]]}},
+
+/* k35 authorization, after k15 */
+{after:15,L:{k:35,y:"Year 4 · Jul",bg:"ridge",t:"Any Guide, Any Booking",w:"Support desk, Bengaluru",u:6100000,al:"Guides can open other guides' bookings by changing the link · trekker phone numbers exposed",
+d:[["p","A guide named Tashi called. He changed the number in his bookings link from 118 to 119… and saw another guide's trekkers. Names, phones, everything. 😨"],
+["d","I tried it. guide=119, 120, 121… every guide's data opens.",null,DF(["IDOR","Insecure direct object reference: changing an ID in a request reaches someone else's data."])],
+["k","We check that the user is logged in. We never check whether the booking belongs to them. 🫠"],
+["d","Also, every support agent can refund any amount, and interns can delete treks."],
+["r","So we check tickets at the door, but inside every room is unlocked? 🚪"],
+["v","Authentication says who you are. Authorization says what you're allowed to do. We only built the first one."]],
+q:"How should HimalayanTreks decide what each user may see and do?",
+o:[["Check permissions on the server for every request: roles plus ownership checks, and deny by default.",1,"The server decides every time, so changing a link or a request can't reach someone else's data."],
+["Hide the guide ID and use long random-looking links, so nobody can guess other guides' pages.",0,"Links get shared and leaked. Without a server check, anyone holding the link gets in."],
+["Hide the buttons a user shouldn't click in the app's screens.",0,"Attackers call the API directly. Hidden buttons protect nothing."],
+["Trust the role the app sends with each request, like role=admin.",0,"Anyone can edit a request and send role=admin."]],
+ln:"Authorization decides what an authenticated user may do. Check it on the server for every request, using roles (RBAC) or attributes (ABAC) plus ownership checks. Deny by default and give least privilege.",
+pts:["IDOR: changing an ID in a request reaches someone else's data when ownership isn't checked.","RBAC: permissions belong to roles (trekker, guide, support, admin), and users get roles.","Least privilege: each role gets only what it needs; sensitive actions are logged."],
+note:"Authentication = who you are; authorization = what you may do. Check on the server, every time.",dg:{t:"fan",n:["Policy\ncheck","Trekker:\nown bookings","Guide:\nown treks","Support:\nrefund ≤ ₹10k"]}},
+V:{m:["Any guide can open any guide's trekkers","Every request checked · deny by default"],
+s:[["d","We add a permission check to every request, on the server. Not in the app screen. On the server.","Server-side permission check",DF(["Authorization","Deciding what a logged-in user is allowed to see and do."])],
+["d","Roles first: trekker, guide, support, admin. Each role gets a short list of permissions.","Roles (RBAC)",DF(["RBAC","Role-based access control: permissions are given to roles, and users get roles."])],
+["r","So the intern role gets… coffee machine access? ☕",null,{re:"😂 4"}],
+["d","Pretty much. Least privilege. Support can refund up to ₹10,000; more needs a manager.",null,DF(["Least privilege","Giving each person or service only the access they really need."])],
+["k","Then ownership: a guide opens booking 5531 only if it belongs to one of his treks. Otherwise: 403.","Ownership check",DF(["403 Forbidden","The HTTP reply that means: we know who you are, but you're not allowed."])],
+["v","And deny by default. A new endpoint with no rule refuses everyone until someone writes one.","Deny by default"],
+["s","Changed guide=118 to 119: 403 Forbidden. Tried a ₹50,000 refund as support: needs approval. ✅"],
+["p","Tashi says thank you, and he promises to stop exploring links. 😇"]],
+n:[["gd","Guide 118","0","2.2","u"],["ap","Guides svc","1.5","2.2","s"],["db","Bookings DB","3","2.2","d"],["leak","Guide 119's\ntrekkers + phones","3","4","x","","s2","s2"],
+["pc","Permission\ncheck","1.5","0.6","i","s0"],["rl","trekker · guide\n· support · admin","3","0.6","x","s1"],["fb","403 Forbidden","1.5","4","x","s2"]],
+e:[["gd","ap","?guide=119"],["ap","db",""],["db","leak","","","s2","s2"],["ap","pc","allowed?","s0"],["pc","rl","roles","s1"],["ap","fb","not yours","s2"]]}},
+
+/* k33 batch & stream, after k25 */
+{after:25,L:{k:33,y:"Year 4 · Oct",bg:"sunset",t:"The Nine-Hour Report",w:"Finance corner, Bengaluru",u:6900000,al:"Monthly payout query ran 9 h on the primary · bookings slow · “trending now” impossible",
+d:[["n","The monthly guide payout report ran last night. It took 9 hours. On the primary database. 😵"],
+["p","And during those 9 hours, bookings were slow. 47 complaints."],
+["k","It's one giant SQL query: every booking of the month, joined with payments, refunds and reviews, for 3,400 guides."],
+["r","Also, marketing wants “trending treks right now” on the home page. Not tomorrow. Now. 🔥"],
+["k","That means running a heavy query every minute. The database would melt. 🫠"],
+["v","We're mixing two kinds of work into the database that serves bookings: big reports, and live counting. Each needs its own place."]],
+q:"How should HimalayanTreks handle monthly reports and live trending treks?",
+o:[["Batch jobs on a data warehouse for the monthly report, and a stream processor on Kafka for live trends.",1,"Heavy analytics move off the booking database; batch suits big history, streaming suits live numbers."],
+["Run the monthly report on the primary at 3 AM, when fewer people are booking.",0,"It still runs for hours on the database that takes bookings, and the trending need isn't solved."],
+["Run the trending query every minute on a read replica, and give the monthly report its own bigger replica.",0,"Replicas are copies of a database built for bookings. Heavy analytics still crawl and still lag."],
+["Ask each guide to calculate their own payout in a spreadsheet.",0,"Slow, error-prone, and guides would argue about every rupee."]],
+ln:"Batch processing works on a large, fixed dataset in one go (nightly reports, ML training). Stream processing handles events continuously as they arrive (live counts, alerts). Both keep heavy analytics off the main database.",
+pts:["Batch: Spark or SQL on a data warehouse (BigQuery, Snowflake), run on a schedule; huge throughput, hours of delay.","Stream: Kafka with Flink or Kafka Streams, counting in time windows; seconds of delay.","Analytics read copies of the data (events or CDC), never the booking primary."],
+note:"Big reports as batch jobs on a warehouse; live numbers as stream jobs on events.",dg:{t:"fan",n:["Kafka\nevents","Stream job\n(live)","Warehouse\n(batch)","Dashboards"]}},
+V:{m:["Payout report 9 h on the primary","Report 12 min · trends live in 5 s"],
+s:[["v","Every booking, payment and review already flows through Kafka. We use those events and leave the primary alone.","Use the event stream"],
+["k","Path one, batch. Events are copied into a data warehouse every hour. The payout report runs there at night, on its own machines.","Batch: data warehouse",DF(["Batch processing","Processing a big, fixed set of data in one go, like a nightly report."],["Data warehouse","A database built for big analytical queries over lots of history."])],
+["r","So the accountant gets her own office instead of working at the ticket counter. 🧾",null,{re:"😂 2"}],
+["k","The report now takes 12 minutes. Bookings don't even notice."],
+["n","Path two, stream. A stream job reads Kafka live and counts bookings per trek in 10-minute windows.","Stream: live counts",DF(["Stream processing","Handling each event as it arrives and keeping running results."],["Time window","A slice of time, like the last 10 minutes, over which events are counted."])],
+["f","And the home page reads the top 10 from Redis, updated every 5 seconds.","Trending on the home page"],
+["s","Booked 30 test Brahmatal treks. It jumped to #1 trending in 4 seconds. ✅"],
+["r","",null,{st:["🔥📊","Trending now"]}]],
+n:[["bk","Bookings svc","0","2.2","s"],["pg","Primary DB","1.5","0.8","d","","","s0"],["rep","Payout report\n9 hours","3","0.8","x","","s1","s1"],
+["kf","Kafka events","1.5","2.2","q","s0"],["wh","Data warehouse\n(nightly batch)","3","2.2","d","s1"],["st","Stream job\n10-min windows","1.5","3.8","i","s2"],["rd","Redis top 10","3","3.8","d","s3"],["hp","Home page\ntrending","1.5","5","u","s3"]],
+e:[["bk","pg","writes"],["pg","rep","heavy query","","s1","s1"],["bk","kf","events","s0"],["kf","wh","hourly copy","s1"],["kf","st","live","s2"],["st","rd","top 10","s3"],["rd","hp","","s3"]]}},
+
+/* k36 encryption & secrets, after k26 */
+{after:26,L:{k:36,y:"Year 5 · Feb",bg:"coder",t:"The Key on GitHub",w:"Dev's desk, Bengaluru",u:7900000,al:"Payment API key public on GitHub for 6 days · 38 fake refunds · backups unencrypted",
+d:[["d","🚨 Our payment gateway's secret API key is on public GitHub. It's been there for 6 days."],
+["k","My fault. 😞 I pushed a test script with the key written inside."],
+["d","Someone used it to issue 38 fake refunds. ₹3.1 lakh gone before the gateway blocked it."],
+["n","And the same key sits in 14 config files on 60 servers. Nobody knows who else has seen it."],
+["d","While checking, I found more: database backups aren't encrypted, and two internal services talk in plain HTTP."],
+["r","So our house key was taped to the front door, and the windows were open too? 🔑🪟",null,{re:"😂 2"}],
+["v","We need a proper home for secrets, and encryption wherever data moves or rests."]],
+q:"How should HimalayanTreks handle secrets and protect its data?",
+o:[["A secrets manager with key rotation, TLS between services, and encryption at rest with managed keys.",1,"Keys never sit in code, leaked keys are replaced fast, and stolen traffic or disks can't be read."],
+["Delete the GitHub repository and get a new key from the gateway, but keep it in the config files as before.",0,"The next leak is one copy-paste away, and backups and internal traffic are still exposed."],
+["Base64-encode the keys in the code so nobody can read them at a glance.",0,"Base64 is not encryption. Anyone can decode it in one second."],
+["Encrypt everything with one master password that every engineer knows and types in when servers start.",0,"Everyone knowing one password means it will leak, and it can't be changed without downtime."]],
+ln:"Secrets (API keys, passwords, certificates) belong in a secrets manager, not in code. Encrypt data in transit with TLS and at rest with keys held in a key management service (KMS). Rotate keys regularly, and right after any leak.",
+pts:["Secrets managers (Vault, AWS Secrets Manager) give each service only its own secrets, and log every read.","TLS, and mutual TLS between services, encrypts data in transit.","Envelope encryption: data keys encrypt the data; a master key in KMS encrypts the data keys."],
+note:"Keep secrets out of code; encrypt in transit (TLS) and at rest (KMS); rotate keys.",dg:{t:"chain",n:["Service","Secrets\nmanager","Short-lived\nkey","Gateway"]}},
+V:{m:["Payment key leaked · ₹3.1 lakh lost","Keys in a vault · rotated · encrypted"],
+s:[["d","Step zero, done 10 minutes ago: I rotated the key. The old one is dead and the fake refunds have stopped.","Rotate the leaked key",DF(["Key rotation","Replacing a secret with a new one and switching the old one off."])],
+["d","Now every secret lives in a secrets manager, Vault. Services fetch their own keys when they start. No keys in code or config files.","Secrets manager",DF(["Secrets manager","A secure service that stores keys and passwords, controls who can read them, and logs every read."])],
+["k","And a scanner checks every git push. A key in the code blocks the push."],
+["r","A bouncer for GitHub. I like it. 🕶️",null,{re:"😂 3"}],
+["n","In transit: every call between services now uses TLS, even inside our network. Mutual TLS, so both sides prove who they are.","TLS everywhere",DF(["TLS","Encryption for data moving over a network; the S in HTTPS."],["Mutual TLS","Both sides show certificates, so each knows exactly who it's talking to."])],
+["d","At rest: databases and backups are encrypted with keys kept in a key management service. Stolen disk, useless disk.","Encrypt at rest",DF(["Encryption at rest","Data on disk is encrypted, so stolen disks or backups can't be read."])],
+["s","Pushed a fake key to a test branch: blocked in 2 seconds. Backups unreadable without KMS. ✅"],
+["a","And Kabir buys samosas for the whole team. Rules are rules. 🥟"]],
+n:[["gh","Public GitHub\nkey inside!","0","0.8","x","","s0","s0"],["svc","Payments svc","0","2.6","s"],["cfg","14 config files\nwith the key","1.5","0.8","x","","s1","s1"],["gw","Payment gateway","3","2.6","x"],
+["vt","Secrets manager\n(Vault)","1.5","0.8","i","s1"],["db","Encrypted DB\n+ backups","0","4.4","d","s3"],["kms","KMS\nmaster key","1.5","4.4","i","s3"]],
+e:[["gh","svc","","","s0"],["cfg","svc","","","s1"],["svc","gw","plain key","","s2","s0"],["svc","gw","TLS · rotated key","s2"],["vt","svc","fetch key","s1"],["kms","db","encrypt","s3"]]}},
+
+/* k31 consensus, after k18 */
+{after:18,L:{k:31,y:"Year 5 · Apr",bg:"jungle",t:"Two Bosses at Midnight",w:"Neha's desk, Bengaluru",u:8700000,al:"Trek reminders sent 2–3 times · two schedulers both think they are leader",
+d:[["p","Hundreds of trekkers got the “Your trek starts tomorrow” SMS twice. Some got it three times. 📩📩📩"],
+["n","It's the reminder scheduler. It runs on 3 servers for safety, but only one should send. Each one decides “am I the leader?” by itself."],
+["n","After a network blip at 11 PM, two of them both thought they were the leader. Both sent everything."],
+["k","Same thing happened last month with the nightly payout job. It ran twice. 😬"],
+["r","So we hired three managers for safety, and now they all shout orders at once? 📣📣",null,{re:"😂 3"}],
+["v","Picking one leader among machines, safely, even when the network is flaky, is a famously hard problem. We shouldn't invent our own."]],
+q:"How should the 3 scheduler servers agree on exactly one leader?",
+o:[["Leader election with a consensus store like etcd (Raft): a lease, plus a fencing token on every send.",1,"A majority vote means a network split can't create two leaders, and old leaders' late sends are rejected."],
+["Each server makes itself leader if its IP address is the lowest one it can see on the network.",0,"During a network split each side sees a different lowest IP, so you get two leaders again."],
+["Run the scheduler on one single server, so there can never be a second leader.",0,"No duplicates, but when that server dies no reminders go out at all."],
+["Let all three send, and ask trekkers to ignore duplicates.",0,"Annoying, costly SMS bills, and it breaks jobs like payouts completely."]],
+ln:"Consensus algorithms such as Raft and Paxos let a group of machines agree on a value, like who the leader is, as long as a majority is alive and connected. Tools like etcd and ZooKeeper offer this as a service.",
+pts:["A majority (quorum) must agree, so a network split can never produce two valid leaders.","The leader holds a lease that it must keep renewing; if it expires, a new election starts.","Fencing tokens: each new leader gets a higher number, and actions from older numbers are rejected."],
+note:"Use a consensus system (Raft via etcd or ZooKeeper) for leader election, with leases and fencing tokens.",dg:{t:"fan",n:["etcd\n(Raft)","Node 1\nleader","Node 2\nfollower","Node 3\nfollower"]}},
+V:{m:["Reminders sent 2–3 times","Exactly one leader · one SMS"],
+s:[["v","We stop letting each server decide. They ask etcd, a small cluster that uses the Raft consensus algorithm.","Add etcd (Raft)",DF(["Consensus","Machines agreeing on one value, like who the leader is, even if some of them fail."],["Raft","A popular consensus algorithm: nodes vote, and a majority picks the leader."])],
+["n","etcd runs on 5 nodes. A decision needs a majority, 3 of 5. If the network splits, only the side with 3 can decide.","Majority (quorum)",DF(["Quorum","The minimum number of votes needed for a decision, usually a majority."])],
+["r","Like our group decisions. Arjun and I can't outvote everyone anymore. 😤",null,{re:"😂 4"}],
+["k","The scheduler that wins gets a 10-second lease and keeps renewing it. If it freezes, the lease runs out and another one takes over.","Leader lease",DF(["Lease","A time-limited right to be leader that must be renewed again and again."])],
+["v","Last guard: a fencing token. Each new leader gets a bigger number, and the SMS service rejects anything with an older number.","Fencing token",DF(["Fencing token","A number that grows with each new leader, so an old leader's late actions are rejected."])],
+["s","Cut the network between schedulers during the 11 PM run. One leader, one SMS each. ✅"],
+["p","Trekkers now get exactly one reminder. One of them says he misses the other two. 😂"]],
+n:[["s1","Scheduler 1","0","1.4","s","","","s2"],["s2","Scheduler 2","0","2.8","s","","","s2"],["s3","Scheduler 3","0","4.2","s"],["et","etcd (Raft)\n5 nodes","2","0.4","i","s0"],
+["sms","SMS service","3","2.8","s"],["dup","Same SMS × 3","3","4.4","x","","s3","s3"],["ft","Fencing token\nterm 42","2","4.4","x","s3"]],
+e:[["s1","sms","I'm leader!","","s2"],["s2","sms","I'm leader!","","s2"],["sms","dup","","","s3"],["s1","et","vote","s0"],["s2","et","vote","s0"],["s3","et","vote","s0"],["et","s2","lease 10 s","s2"],["s2","sms","token 42","s3"],["ft","sms","","s3"]]}},
+
+/* k37 testing & CI/CD, after k27 */
+{after:27,L:{k:37,y:"Year 5 · Aug",bg:"sunset",t:"Friday Night Deploy",w:"Office, Bengaluru · 7:40 PM",u:9800000,al:"v5.12 hid the Pay button on small screens · released to all users · rollback takes 40 min",
+d:[["p","It's Friday 7:40 PM and the Pay button is gone on Android. Just… gone. 😶"],
+["k","We released version 5.12 at 7 PM. A CSS change hid the button on small screens, and it went to all 9 million users at once."],
+["s","I tested it on my phone before the release. My phone is big. 📱😭",null,{re:"😂 2"}],
+["n","Rolling back takes 40 minutes: someone has to rebuild the old version by hand and copy it to 60 servers."],
+["r","40 minutes without a Pay button on a Friday night. That's ₹18 lakh of bookings. 💸"],
+["a","Our releases are manual, tested by one person on one phone, and go to everyone at once. That's three problems."]],
+q:"How should HimalayanTreks test and release changes safely?",
+o:[["CI with automated tests on every change, canary rollouts behind feature flags, and one-click rollback.",1,"Bugs are caught early, the few that slip through hurt only a small group, and undoing takes a minute."],
+["Freeze all releases on Fridays and weekends, and release only on Tuesday mornings when everyone is in the office.",0,"Bugs still reach everyone at once; they just break things on a Tuesday instead."],
+["Hire two more testers to check each release by hand on more phones.",0,"Manual testing is slow and still misses screens. It doesn't make rollback faster."],
+["Release less often, once a quarter, with all changes bundled into one big version.",0,"Big releases are riskier: more changes at once and harder to find what broke."]],
+ln:"Continuous integration (CI) builds and tests every change automatically; continuous delivery (CD) ships passing builds through one pipeline. Safe rollouts (canary, blue-green, feature flags) limit the blast radius and make rollback instant.",
+pts:["Test pyramid: many fast unit tests, fewer integration tests, a few end-to-end tests (including small screens).","Canary: send 1–5% of users to the new version, watch error and payment metrics, then widen or roll back.","Feature flags switch a feature off without a deploy; blue-green keeps the old version ready to switch back."],
+note:"Automate tests, roll out gradually, and make rollback one click.",dg:{t:"chain",n:["Commit","Tests\n(CI)","Canary\n5%","100%"]}},
+V:{m:["Pay button missing for 9M users","Canary at 5% · rollback in 1 min"],
+s:[["a","Problem one, testing. Every commit now runs a CI pipeline: unit tests, API tests, and screenshots on 12 screen sizes.","CI: tests on every commit",DF(["Continuous integration (CI)","Automatically building and testing every change as soon as it's pushed."],["Test pyramid","Many fast unit tests, fewer integration tests, and a few end-to-end tests."])],
+["s","My big phone is no longer the whole test plan. I feel lighter. 🪶",null,{re:"😂 3"}],
+["n","Problem two, releasing. The pipeline builds once and deploys that same package everywhere. No more hand-made builds.","CD: one build, automated deploy",DF(["Continuous delivery (CD)","Every change that passes the tests can be released automatically through the same pipeline."])],
+["a","Problem three, blast radius. A new version goes to 5% of users first. If errors or failed payments rise, it stops by itself.","Canary release",DF(["Canary release","Releasing to a small share of users first and watching the numbers before going wider."],["Blast radius","How many users get hurt if something goes wrong."])],
+["k","Risky features also hide behind feature flags, so we can switch one off in seconds without a new deploy.",null,DF(["Feature flag","A switch that turns a feature on or off for some or all users, without a new release."])],
+["n","And rollback is one click: the old version keeps running next to the new one. Blue-green.","One-click rollback",DF(["Blue-green deployment","Running the old (blue) and new (green) versions side by side and switching traffic between them."])],
+["s","Released a build with the Pay button hidden, on purpose, as a test canary. It stopped itself at 5% in 3 minutes. ✅"],
+["r","Friday releases are allowed again. Friday samosas are mandatory. 🥟"]],
+n:[["dv","Git push\n(v5.12)","0","1","x"],["all","9M users\nat once","3","1","u","","s0","s0"],["ci","CI tests\n12 screen sizes","1.5","1","i","s0"],["cd","Deploy pipeline\n(one build)","1.5","2.6","i","s1"],
+["cn","Canary 5%","3","2.6","u","s2"],["rest","Everyone else\n(old version)","3","4.2","u","s2"],["rb","Rollback\n1 click","1.5","4.2","i","s3"]],
+e:[["dv","all","manual, all at once","","s0","s0"],["dv","ci","","s0"],["ci","cd","pass ✓","s1"],["cd","cn","5% first","s2"],["cd","rest","","s2"],["rb","rest","switch back","s3"]]}}];
+/* merge in story order and keep JOIN pointing at the same checkpoints */
+(function(){const jk={};Object.keys(JOIN).forEach(s=>{jk[s]=L[JOIN[s]].k});
+ NEW10.forEach(x=>{const i=L.findIndex(l=>l.k===x.after);L.splice(i+1,0,x.L);V.splice(i+1,0,x.V)});
+ Object.keys(jk).forEach(s=>{JOIN[s]=L.findIndex(l=>l.k===jk[s])});
+ END.d.forEach(l=>{if(l[1]==="Every problem taught us one design idea. Twenty-eight of them.")l[1]="Every problem taught us one design idea. Thirty-eight of them."})})();
+
 const KEY="codeexplorer-sd-v2",PTS=[50,30,15,5];
 const AVS={r:"img/riya.jpg",a:"img/arjun.jpg"},MENT=["img/mentor.jpg","img/sir.jpg"];
 const SIDE={cliff:"l",falls:"r",jungle:"l",ridge:"r",sunset:"l",summit:"l",coder:"l"};
@@ -1489,7 +1792,7 @@ function intro(){const sv=load(),has=sv&&sv.lv>=0;
  return `<div class="host"><img src="img/satyaki.jpg" alt="Satyaki Das"><div class="cap"><b>Satyaki Das</b><span>Educator · Innovation in Education</span></div></div>
  <div class="ttl"><small>Presenting</small><h2>System Design</h2><h3>Be a Code Explorer</h3>
  <div class="trail" style="position:relative;margin:34px 0 30px;width:760px">${PIN("#f0524f")}<span class="dash"></span>${PIN("#f6a23a")}<span class="dash"></span>${PIN("#24bfe0")}<span class="dash"></span>${PIN("#3ccf6e")}</div>
- <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">HimalayanTreks</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">28 checkpoints, 28 system design concepts.</b></div>
+ <div class="card" style="font-size:25px">Riya knows the Himalayan trails. Arjun knows code. Together they start <b style="color:var(--ye)">HimalayanTreks</b>, a website to book treks with local guides. Over five years it grows from 12 trekkers to 12 million. Every problem they hit is a checkpoint: pick the right fix, then learn the concept behind it. <b style="color:var(--or)">38 checkpoints, 38 system design concepts.</b></div>
  <div style="display:flex;gap:16px;margin-top:26px">${has?`<button class="btn" id="go">Continue at checkpoint ${Math.min(sv.lv+1,L.length)}</button><button class="btn g" id="rs">Start over</button>`:`<button class="btn" id="go">Start the trail ▸</button>`}</div></div>`}
 const TI={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',vid:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>',ph:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',clip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'};
 const ti=(k,c="")=>`<svg class="ti ${c}" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
@@ -1512,8 +1815,8 @@ function kindOf(t,l){l=l||"";
  if(t==="x")return"note";
  if(/cdn|dns|region/i.test(l))return"globe";
  if(/zone|standby/i.test(l))return"server";
- if(/🔒|lock|private|auth|token|login|breaker|bulkhead|timeout|rate|paused/i.test(l))return"shield";
- if(/log|metric|trace|explain|audit/i.test(l))return"chart";
+ if(/🔒|lock|private|auth|token|login|breaker|bulkhead|timeout|rate|paused|secret|vault|kms|permission|policy/i.test(l))return"shield";
+ if(/log|metric|trace|explain|audit|test|plan|ci\/cd/i.test(l))return"chart";
  return"router"}
 /* draws an icon centred on (0,0), about 56 wide and 42 tall */
 function SKI(k,c,red){const st=red?"#ff5a5a":c,S=`fill="none" stroke="${st}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
@@ -1534,7 +1837,7 @@ function icoSVG(k,c,sz){return`<svg viewBox="-30 -26 60 52" width="${sz}" height
 
 function vizSVG(v,T){const X=c=>70+(+c)*160,Y=r=>50+(+r)*105,vis=(on,off)=>tcode(on,-1)<=T&&T<tcode(off,1e9),
  hot=h=>{h=(h||"").trim();if(!h)return false;return h[0]==="!"?T>=tcode(h.slice(1)):T<tcode(h)},nb={};
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;v.n.forEach(n=>{const x=X(n[2]),y=Y(n[3]),m=Math.max(...n[1].split("\n").map(t=>t.length));x0=Math.min(x0,x-Math.max(62,m*4.6));x1=Math.max(x1,x+Math.max(62,m*4.6));y0=Math.min(y0,y-56);y1=Math.max(y1,y+60)});
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;v.n.forEach(n=>{const x=X(n[2]),y=Y(n[3]),m=Math.max(...n[1].split("\n").map(t=>t.length));x0=Math.min(x0,x-Math.max(70,m*4.8));x1=Math.max(x1,x+Math.max(70,m*4.8));y0=Math.min(y0,y-56);y1=Math.max(y1,y+60)});
  let vw=Math.max(x1-x0,420),vh=Math.max(y1-y0,400);const ar=620/600;if(vw/vh>ar)vh=vw/ar;else vw=vh*ar;const vx=(x0+x1)/2-vw/2,vy=(y0+y1)/2-vh/2;
  let s=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Architecture diagram"><defs><marker id="va" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#9a9ea6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="vr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#ff6b6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="vy" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2,1 L10,6 L2,11" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`;
  v.n.forEach(n=>{if(!vis(n[5],n[6]))return;const ls=n[1].toUpperCase().split("\n"),k=kindOf(n[4],n[1]),x=X(n[2]),y=Y(n[3]);
@@ -1570,7 +1873,7 @@ const TREKS=[["Hampta Pass","cliff","8,500","5 days","⭐ 4.8"],["Kedarkantha","
 const WEBK={0:["/book/hampta-pass","form"],1:["/checkout","checkout"],2:["/","home"],3:["/treks/hampta-pass","gallery"],4:["/my-trips","mytrips"],5:["/","status"],6:["/booking/HT-1042","receipt"],
 7:["/treks/roopkund","seats"],8:["/my-trips","mytrips"],9:["/guide/bookings","guide"],10:["/checkout/done","sms"],11:["/","home"],12:["app://home","phone"],13:["app://home","phone"],14:["/sale/everest-base-camp","sale"],
 15:["/","home"],16:["/permits/HT-1042","permit"],17:["/checkout/pay","pay"],18:["status.himalayantreks.in","status"],19:["/checkout","checkout"],20:["/trips/HT-1042/upload","upload"],21:["/search?q=hamta","search"],
-22:["/treks/valley-of-flowers","seats"],23:["/trips/HT-1042/certificate","cert"],24:["/trips/HT-1042/live","live"],25:["/near-me","near"],26:["/trips/HT-1042/cancel","cancel"],27:["/wallet","wallet"]};
+22:["/treks/valley-of-flowers","seats"],23:["/trips/HT-1042/certificate","cert"],24:["/trips/HT-1042/live","live"],25:["/near-me","near"],26:["/trips/HT-1042/cancel","cancel"],27:["/wallet","wallet"],28:["/","home"],29:["/my-trips/HT-58213","ids"],30:["/trips/HT-1042/live","live"],31:["/messages","remind"],32:["/checkout/pay","checkout"],33:["/guide/earnings","earn"],34:["/login","login"],35:["/guide/bookings?guide=119","idor"],36:["/checkout/pay","leak"],37:["/checkout","deploy"]};
 function cardsHTML(n){return `<div class="wb-cards">${TREKS.slice(0,n||4).map(t=>`<div class="wb-card"><span style="background-image:url(img/${t[1]}.jpg)"></span><b>${t[0]}</b><small>${t[3]} · ${t[4]}</small><em>₹${t[2]}</em></div>`).join("")}</div>`}
 function widget(kind,ok,k){const B=(t,c)=>`<button class="wb-btn ${c||""}" tabindex="-1">${t}</button>`,row=(a,b,c)=>`<div class="wb-row"><span>${a}</span><b class="${c||""}">${b}</b></div>`;
  switch(kind){
@@ -1594,6 +1897,13 @@ function widget(kind,ok,k){const B=(t,c)=>`<button class="wb-btn ${c||""}" tabin
  case "live":return `<div class="wb-map"><i class="dot${ok?" on":""}"></i><span>${ok?"● Live · guide 400 m away":"Updated 2 s ago… (jumpy)"}</span></div>`;
  case "near":return `<div class="wb-box"><h5>📍 Treks near Dehradun · 50 km</h5>${ok?[["Nag Tibba","38 km"],["Kedarkantha base","46 km"],["Benog Tibba","22 km"]].map(([a,b])=>row(a,b)).join("")+`<small class="wb-ms g">40 ms</small>`:`<div class="wb-empty">⏳ Searching 60,000 trailheads… 3.9 s</div>`}</div>`;
  case "cancel":return `<div class="wb-box"><h5>Cancel booking HT-1042</h5>${["Cancel booking","Release seat","Cancel permit","Refund ₹8,500","Tell the guide"].map((s,i)=>`<div class="wb-step ${ok||i<2?"d":i===2?"x":""}">${ok||i<2?"✓":i===2?"✗":"…"} ${s}</div>`).join("")}</div>`;
+ case "ids":return `<div class="wb-box"><h5>My trip</h5>${ok?row("Booking","HT-7Q4K · Hampta Pass","g")+row("Trekker","You ✓","g"):row("Booking","HT-58213 · Kedarkantha ❓","r")+row("Trekker","Someone else's trip","r")}</div>`;
+ case "remind":return `<div class="wb-box"><h5>📩 Messages</h5>${Array(ok?1:3).fill(`<div class="wb-li">Your Hampta Pass trek starts tomorrow, 6 AM.</div>`).join("")}<small class="wb-ms ${ok?"g":"r"}">${ok?"1 reminder ✓":"Same SMS × 3 😵"}</small></div>`;
+ case "earn":return `<div class="wb-box"><h5>Guide earnings · March</h5>${ok?row("Payout","₹48,200","g")+row("Trending now","🔥 Brahmatal #1"):`<div class="wb-empty">⏳ Report generating… 9 h</div>`}</div>`;
+ case "login":return `<div class="wb-box"><h5>Log in</h5>${ok?B("Continue with Google","sec")+row("New device","OTP sent to •••• 4821","g"):row("Last login","2:14 AM · unknown server","r")+row("Booked","Roopkund ❓ (not you)","r")}</div>`;
+ case "idor":return `<div class="wb-box"><h5>Guide 119 · bookings</h5>${ok?`<div class="wb-ok">🔒 403 Forbidden<small>These bookings belong to another guide.</small></div>`:["Ananya R. · 98•• ••• 210","Rohit K. · 99•• ••• 774","Meera S. · 90•• ••• 315"].map(x=>`<div class="wb-li">${x}</div>`).join("")+`<small class="wb-ms r">Opened by guide 118 😨</small>`}</div>`;
+ case "leak":return `<div class="wb-box"><h5>Pay ₹8,500</h5>${ok?`<div class="wb-ok">🔒 Payments secure<small>Keys rotated · encrypted end to end</small></div>`:`<div class="wb-bad">Refund ₹8,500 issued ❓<small>You never asked for this refund</small></div>`}</div>`;
+ case "deploy":return `<div class="wb-box"><h5>Checkout · Hampta Pass</h5>${row("Amount","₹8,500")}${ok?B("Pay ₹8,500")+`<small class="wb-ms g">v5.12 · canary 5% · healthy</small>`:`<div class="wb-empty">(the Pay button should be here) 😶<small>v5.12 · all users</small></div>`}</div>`;
  case "wallet":return `<div class="wb-box"><h5>🏔️ Summit Points</h5>${ok?[["+500","Hampta Pass trek"],["+800","Kedarkantha trek"],["−200","Rain jacket"],["+100","Review bonus"]].map(([a,b])=>row(b,a,a[0]==="+"?"g":"r")).join("")+row("Balance","1,200","g"):`${row("Balance","300 ❓","r")}<div class="wb-empty">No history available</div>`}</div>`}
  return ""}
 function webHTML(c,end,ok){const k=end?2:c.k,[url,kind]=WEBK[k]||["/","home"],app=kind==="phone",lv=end?L.length:S.lv;
@@ -1604,11 +1914,11 @@ function webHTML(c,end,ok){const k=end?2:c.k,[url,kind]=WEBK[k]||["/","home"],ap
  ${banner}${kind==="home"||end?`<div class="wb-hero" style="background-image:url(img/${(end?END:c).bg}.jpg)"><b>Book Himalayan treks with local guides</b><small>Verified guides · instant booking · ${users} trekkers</small></div>${cardsHTML()}`:`${widget(kind,ok,k)}${kind==="phone"?"":cardsHTML(3)}`}</div></div>`}
 /* backend structure: layers and components unlocked by topic k */
 const BEL=[["Clients",[["Browser",0],["Mobile app",12],["Partner apps",12]]],
-["Edge",[["DNS",0],["CDN",3],["Load balancer",2],["API gateway",13],["Rate limiter",14],["Reverse proxy",16],["Forward proxy",16]]],
-["Services",[["Web app",0],["Stateless ×N",1],["Bookings svc",11],["Payments svc",11],["Guides svc",11],["Search svc",21],["WebSocket svc",24],["Nearby svc",25],["Workflow engine",26],["Circuit breakers",17],["Read-your-writes",8]]],
-["Async",[["Kafka queue",10],["Job workers",23],["Redis pub/sub",24],["Event log",27]]],
-["Data",[["PostgreSQL",6],["Indexes",9],["Replicas",5],["Shards ×4",4],["Seat leader",7],["Redis cache",3],["Hash ring",15],["Seat locks",22],["Elasticsearch",21],["S3 blobs",20],["PostGIS",25]]],
-["Ops",[["Multi-zone",18],["Standby region",18],["Logs · metrics · traces",19]]]];
+["Edge",[["DNS",0],["CDN",3],["Load balancer",2],["API gateway",13],["Rate limiter",14],["Auth (OTP, OAuth)",34],["Reverse proxy",16],["Forward proxy",16]]],
+["Services",[["Web app",0],["Stateless ×N",1],["Bookings svc",11],["Payments svc",11],["Guides svc",11],["Search svc",21],["WebSocket svc",24],["Nearby svc",25],["Workflow engine",26],["Circuit breakers",17],["Read-your-writes",8],["ID generator",29],["Service registry",32],["Permissions",35],["Leader election",31]]],
+["Async",[["Kafka queue",10],["Job workers",23],["Redis pub/sub",24],["Event log",27],["Stream jobs",33]]],
+["Data",[["PostgreSQL",6],["Indexes",9],["Replicas",5],["Shards ×4",4],["Seat leader",7],["Redis cache",3],["Hash ring",15],["Seat locks",22],["Elasticsearch",21],["S3 blobs",20],["PostGIS",25],["LSM store",30],["Warehouse",33]]],
+["Ops",[["Multi-zone",18],["Standby region",18],["Logs · metrics · traces",19],["Capacity plan",28],["Secrets vault",36],["CI/CD",37]]]];
 const BET={Clients:"u",Edge:"i",Services:"s",Async:"q",Data:"d",Ops:"i"};
 const BEC={Clients:"#1f9fc0",Edge:"#7d5bd6",Services:"#2fa85a",Async:"#c9971f",Data:"#d9822b",Ops:"#5d636c"};
 function backendHTML(c,end){const pos=k=>L.findIndex(l=>l.k===k),lv=end?L.length:S.lv,fixing=!end&&(S.ph==="solve"||S.ph==="learn");
@@ -1739,7 +2049,7 @@ function hideCard(){if($("tc").hidden)return;$("tc").hidden=true;clearTimeout(tc
 
 /* ---------- dialogs ---------- */
 function openDlg(h){$("dbox").innerHTML=h+`<div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn g" id="cl">Close</button></div>`;if(!$("dlg").open)$("dlg").showModal()}
-function mapHTML(){const done=solved();const PR=7,NR=Math.ceil(L.length/PR),P=L.map((l,i)=>{const row=Math.floor(i/PR),col=i%PR,x=row%2?91-col*13.6:9+col*13.6;return [x,28+row*(66/Math.max(1,NR-1))]});
+function mapHTML(){const done=solved();const PR=L.length>30?10:7,NR=Math.ceil(L.length/PR),SX=PR>7?9.8:13.6,X0=PR>7?6:9,P=L.map((l,i)=>{const row=Math.floor(i/PR),col=i%PR,x=row%2?100-X0-col*SX:X0+col*SX;return [x,28+row*(66/Math.max(1,NR-1))]});
  let path=P.map((p,i)=>(i?"L":"M")+p[0]*14+","+(p[1]*5.4)).join(" ");
  return `<h2>The trail</h2><p style="margin:0 0 14px;color:var(--mu)">${done} of ${L.length} checkpoints cleared. Tap a cleared checkpoint to revise it.</p><div class="map" style="background-image:url(img/ridge.jpg)"><svg viewBox="0 0 1400 540" preserveAspectRatio="none"><rect width="1400" height="540" fill="rgba(0,0,0,.45)"/><path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="12 10" opacity=".8"/></svg>
  ${L.map((l,i)=>{const [x,y]=P[i],d=i<done;return `<button class="mp" data-t="${i}" style="left:${x}%;top:${y}%"${d?"":" disabled"}>${PIN(d?DC[i%5]:"#777")}<span>${i+1}. ${esc(TOPICS[l.k])}${d?`<br>${stars(S.stars[i]||0)}`:""}</span></button>`}).join("")}</div>`}
